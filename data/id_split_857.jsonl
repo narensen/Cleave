@@ -1,0 +1,857 @@
+{"instance_id": "astropy__astropy-12907", "split": "swe_lite", "repo": "astropy/astropy", "lang": "python", "id_present": true, "matched": ["separability_matrix", "separable"]}
+{"instance_id": "astropy__astropy-14182", "split": "swe_lite", "repo": "astropy/astropy", "lang": "python", "id_present": false, "matched": []}
+{"instance_id": "astropy__astropy-14365", "split": "swe_lite", "repo": "astropy/astropy", "lang": "python", "id_present": true, "matched": ["serr", "table_id"]}
+{"instance_id": "astropy__astropy-14995", "split": "swe_lite", "repo": "astropy/astropy", "lang": "python", "id_present": true, "matched": ["multiply", "operand"]}
+{"instance_id": "astropy__astropy-6938", "split": "swe_lite", "repo": "astropy/astropy", "lang": "python", "id_present": true, "matched": ["fitsrec", "fitsrec.py"]}
+{"instance_id": "astropy__astropy-7746", "split": "swe_lite", "repo": "astropy/astropy", "lang": "python", "id_present": true, "matched": ["InconsistentAxisTypesError", "Wcsprm", "_array_converter", "_denormalize_sky", "_normalize_sky", "_return_list_of_arrays", "axes", "origin"]}
+{"instance_id": "django__django-10914", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["FILE_UPLOAD_HANDLERS", "FILE_UPLOAD_PERMISSIONS"]}
+{"instance_id": "django__django-10924", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["CharField", "FilePathField", "description"]}
+{"instance_id": "django__django-11001", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["SQLCompiler", "expressions", "get_order_by", "order_by", "ordering", "query", "seen", "without_ordering"]}
+{"instance_id": "django__django-11019", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["Media", "MediaOrderConflictWarning", "Widget", "definition", "media", "widget", "widgets", "widgets.py"]}
+{"instance_id": "django__django-11039", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["connection", "executor", "migration", "output_transaction", "sqlmigrate"]}
+{"instance_id": "django__django-11049", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["DurationField", "Field", "description"]}
+{"instance_id": "django__django-11099", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["ASCIIUsernameValidator", "UnicodeUsernameValidator", "regex", "validators"]}
+{"instance_id": "django__django-11133", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["HttpResponse", "content", "response"]}
+{"instance_id": "django__django-11179", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["deletion", "dependencies", "instances"]}
+{"instance_id": "django__django-11283", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["Migration"]}
+{"instance_id": "django__django-11422", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["StatReloader", "autoreload"]}
+{"instance_id": "django__django-11564", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["Settings", "settings"]}
+{"instance_id": "django__django-11583", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["StatReloader", "_error_files", "autoreload", "autoreload.py", "django_main_thread", "iter_all_python_module_files", "iter_modules_and_files", "main_func"]}
+{"instance_id": "django__django-11620", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["text", "tried"]}
+{"instance_id": "django__django-11630", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["description"]}
+{"instance_id": "django__django-11742", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["Field", "choices", "description"]}
+{"instance_id": "django__django-11797", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": false, "matched": []}
+{"instance_id": "django__django-11815", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": false, "matched": []}
+{"instance_id": "django__django-11848", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["http", "parse_http_date", "year"]}
+{"instance_id": "django__django-11905", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["Lookup", "lookup"]}
+{"instance_id": "django__django-11910", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["dependencies", "field", "new_name"]}
+{"instance_id": "django__django-11964", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["Choices", "IntegerChoices", "TextChoices", "choices"]}
+{"instance_id": "django__django-11999", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["CharField", "__str__", "choices", "description"]}
+{"instance_id": "django__django-12113", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": false, "matched": []}
+{"instance_id": "django__django-12125", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["module", "serialize"]}
+{"instance_id": "django__django-12184", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["description", "urlconf"]}
+{"instance_id": "django__django-12284", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["CharField", "choices", "description"]}
+{"instance_id": "django__django-12286", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["E004", "translation"]}
+{"instance_id": "django__django-12308", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["display_for_field"]}
+{"instance_id": "django__django-12453", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["BaseDatabaseCreation", "_get_database_display_str", "create_test_db", "creation", "creation.py", "deserialize_db_from_string", "serialize_db_to_string"]}
+{"instance_id": "django__django-12470", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["ordering", "query", "select"]}
+{"instance_id": "django__django-12497", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["ForeignKey", "ManyToManyField", "description", "field", "hint", "symmetrical"]}
+{"instance_id": "django__django-12589", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["Query", "annotation", "field", "join", "query"]}
+{"instance_id": "django__django-12700", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["SafeExceptionReporterFilter", "cleanse_setting", "cleansed", "get_safe_settings"]}
+{"instance_id": "django__django-12708", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["_delete_composed_index", "constraints", "fields", "schema", "schema.py"]}
+{"instance_id": "django__django-12747", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": false, "matched": []}
+{"instance_id": "django__django-12856", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["fields", "order"]}
+{"instance_id": "django__django-12908", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["QuerySet", "annotate", "count", "distinct", "last", "order_by", "queryset", "union"]}
+{"instance_id": "django__django-12915", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["ASGIStaticFilesHandler", "StaticFilesHandlerMixin", "__call__", "handlers", "handlers.py"]}
+{"instance_id": "django__django-12983", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["slugify", "text"]}
+{"instance_id": "django__django-13028", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["Query", "__str__", "_add_q", "add_q", "build_filter", "check_filterable", "child_clause", "clause"]}
+{"instance_id": "django__django-13033", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["column", "descending", "field", "order_by", "ordering", "query", "select"]}
+{"instance_id": "django__django-13158", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["Query", "query", "select"]}
+{"instance_id": "django__django-13220", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["NON_FIELD_ERRORS", "ValidationError", "exceptions", "messages"]}
+{"instance_id": "django__django-13230", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["Feed", "description", "feed", "item_extra_kwargs"]}
+{"instance_id": "django__django-13265", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["added", "deleted", "field", "indexes", "order_with_respect_to"]}
+{"instance_id": "django__django-13315", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["field", "form", "formfield", "limit_choices_to"]}
+{"instance_id": "django__django-13321", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["__getitem__", "_get_session", "_legacy_decode", "_session", "base.py", "decode", "encode", "encoded_data"]}
+{"instance_id": "django__django-13401", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["Field", "IntegerField", "__eq__", "__hash__", "__lt__", "creation_counter", "description"]}
+{"instance_id": "django__django-13447", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["_build_app_dict", "app_index", "app_list", "context"]}
+{"instance_id": "django__django-13448", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["create_test_db", "creation", "creation.py", "get_objects", "queryset", "serialize_db_to_string", "settings_dict"]}
+{"instance_id": "django__django-13551", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["PasswordResetTokenGenerator", "_make_hash_value", "tokens"]}
+{"instance_id": "django__django-13590", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["Query", "lookups", "query", "resolve_lookup_value", "resolved"]}
+{"instance_id": "django__django-13658", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["ManagementUtility", "execute_from_command_line", "parser", "subcommand", "usage"]}
+{"instance_id": "django__django-13660", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["Command", "handle", "python", "shell", "shell.py"]}
+{"instance_id": "django__django-13710", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["classes", "description", "form", "inline", "verbose_name", "verbose_name_plural"]}
+{"instance_id": "django__django-13757", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["HasKey", "KeyTransform", "KeyTransformIsNull", "description", "json", "lookup"]}
+{"instance_id": "django__django-13768", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["Signal", "receiver", "receivers", "send_robust"]}
+{"instance_id": "django__django-13925", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": false, "matched": []}
+{"instance_id": "django__django-13933", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["ModelChoiceField", "ModelMultipleChoiceField", "choice", "choices", "default_error_messages", "hidden_widget", "message", "queryset"]}
+{"instance_id": "django__django-13964", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["DEFERRED", "Deferred", "field", "order", "parents", "related"]}
+{"instance_id": "django__django-14016", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": false, "matched": []}
+{"instance_id": "django__django-14017", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["__and__", "__invert__", "_combine", "query_utils", "query_utils.py"]}
+{"instance_id": "django__django-14155", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["ResolverMatch", "__repr__", "description"]}
+{"instance_id": "django__django-14238", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["AutoField", "AutoFieldMeta", "BigAutoField", "SmallAutoField", "__init__.py", "__subclasscheck__", "_subclasses", "description"]}
+{"instance_id": "django__django-14382", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["templates", "templates.py", "validate_name"]}
+{"instance_id": "django__django-14411", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["ReadOnlyPasswordHashWidget", "widget"]}
+{"instance_id": "django__django-14534", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["BoundField", "BoundWidget", "attrs", "auto_id", "boundfield", "build_widget_attrs", "field", "id_for_label"]}
+{"instance_id": "django__django-14580", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["module", "serialize"]}
+{"instance_id": "django__django-14608", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["form", "forms", "formsets", "messages"]}
+{"instance_id": "django__django-14667", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["Query", "field", "query", "select"]}
+{"instance_id": "django__django-14672", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["ForeignObjectRel", "ManyToManyRel", "__hash__", "identity", "limit_choices_to", "reverse_related", "reverse_related.py"]}
+{"instance_id": "django__django-14730", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["ManyToManyField", "description", "field", "related", "related_name", "symmetrical"]}
+{"instance_id": "django__django-14752", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["AutocompleteJsonView", "admin_site", "autocomplete", "context", "get_queryset", "has_perm", "model_admin", "process_request"]}
+{"instance_id": "django__django-14787", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["method_decorator"]}
+{"instance_id": "django__django-14855", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["get_admin_url", "readonly_fields", "url_name"]}
+{"instance_id": "django__django-14915", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["ModelChoiceIteratorValue", "attrs", "fields", "widget"]}
+{"instance_id": "django__django-14997", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["Expressions", "Table", "__str__", "expressions", "params"]}
+{"instance_id": "django__django-14999", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["RenameModel"]}
+{"instance_id": "django__django-15061", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["ChoiceWidget", "MultiWidget", "add_id_index", "id_for_label"]}
+{"instance_id": "django__django-15202", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["__call__", "validators", "validators.py"]}
+{"instance_id": "django__django-15213", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["BooleanField", "description"]}
+{"instance_id": "django__django-15252", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["applied", "applied_migrations", "apply_migration", "executor", "executor.py", "migrate", "table"]}
+{"instance_id": "django__django-15320", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["Subquery", "as_sql", "query"]}
+{"instance_id": "django__django-15347", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["MessageDecoder", "MessageEncoder", "cookie", "decode", "message", "messages"]}
+{"instance_id": "django__django-15388", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": false, "matched": []}
+{"instance_id": "django__django-15400", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["SimpleLazyObject", "__radd__", "_setup", "_wrapped", "empty", "new_method_proxy", "other"]}
+{"instance_id": "django__django-15498", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": false, "matched": []}
+{"instance_id": "django__django-15695", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["RenameIndex", "database_backwards", "database_forwards", "deconstruct"]}
+{"instance_id": "django__django-15738", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["added", "constraints", "field", "unique_together"]}
+{"instance_id": "django__django-15781", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["BaseCommand", "help"]}
+{"instance_id": "django__django-15789", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["html", "json_script", "template"]}
+{"instance_id": "django__django-15790", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["E003", "check_for_template_tags_with_the_same_name", "libraries", "templates"]}
+{"instance_id": "django__django-15814", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["Query", "__iter__", "cur_model", "last", "opts", "query", "query.py", "select"]}
+{"instance_id": "django__django-15819", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["Command", "inspectdb", "relations"]}
+{"instance_id": "django__django-15851", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["dbname"]}
+{"instance_id": "django__django-15902", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["ManagementForm", "form", "forms"]}
+{"instance_id": "django__django-15996", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["EnumSerializer", "flags"]}
+{"instance_id": "django__django-16041", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["empty_form", "form"]}
+{"instance_id": "django__django-16046", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["numberformat", "numberformat.py", "str_number"]}
+{"instance_id": "django__django-16139", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["PasswordResetForm", "ReadOnlyPasswordHashField", "UserChangeForm", "fields", "forms", "password", "user"]}
+{"instance_id": "django__django-16229", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["field", "initial"]}
+{"instance_id": "django__django-16255", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["Site", "Sitemap", "__init__.py", "get_latest_lastmod", "lastmod", "site"]}
+{"instance_id": "django__django-16379", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["FileBasedCache", "_is_expired", "_key_to_file", "filebased", "filebased.py", "fname", "has_key"]}
+{"instance_id": "django__django-16400", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["app_label"]}
+{"instance_id": "django__django-16408", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": false, "matched": []}
+{"instance_id": "django__django-16527", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["admin_modify", "admin_modify.py", "change", "has_add_permission", "has_change_permission", "is_popup", "save_as"]}
+{"instance_id": "django__django-16595", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["AddField", "AlterField", "field", "fields", "is_same_field_operation", "reduce"]}
+{"instance_id": "django__django-16816", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["field"]}
+{"instance_id": "django__django-16820", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": false, "matched": []}
+{"instance_id": "django__django-16873", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["autoescape", "defaultfilters", "join", "last"]}
+{"instance_id": "django__django-16910", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["Query", "join", "lookup", "query", "relation", "select", "select_related"]}
+{"instance_id": "django__django-17051", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["QuerySet", "bulk_create", "instance", "query", "queryset", "unique_fields", "update_fields", "using"]}
+{"instance_id": "django__django-17087", "split": "swe_lite", "repo": "django/django", "lang": "python", "id_present": false, "matched": []}
+{"instance_id": "matplotlib__matplotlib-18869", "split": "swe_lite", "repo": "matplotlib/matplotlib", "lang": "python", "id_present": true, "matched": ["__version__", "version"]}
+{"instance_id": "matplotlib__matplotlib-22711", "split": "swe_lite", "repo": "matplotlib/matplotlib", "lang": "python", "id_present": true, "matched": ["RangeSlider", "Slider", "Widget", "_format", "_max_in_bounds", "_min_in_bounds", "axis", "color"]}
+{"instance_id": "matplotlib__matplotlib-22835", "split": "swe_lite", "repo": "matplotlib/matplotlib", "lang": "python", "id_present": true, "matched": ["Artist", "artist", "artist.py", "format_cursor_data", "neighbors"]}
+{"instance_id": "matplotlib__matplotlib-23299", "split": "swe_lite", "repo": "matplotlib/matplotlib", "lang": "python", "id_present": true, "matched": ["backend", "get_backend", "rc_context", "version"]}
+{"instance_id": "matplotlib__matplotlib-23314", "split": "swe_lite", "repo": "matplotlib/matplotlib", "lang": "python", "id_present": true, "matched": ["scatter", "visible"]}
+{"instance_id": "matplotlib__matplotlib-23476", "split": "swe_lite", "repo": "matplotlib/matplotlib", "lang": "python", "id_present": true, "matched": ["Figure", "__setstate__", "figure", "figure.py", "version"]}
+{"instance_id": "matplotlib__matplotlib-23562", "split": "swe_lite", "repo": "matplotlib/matplotlib", "lang": "python", "id_present": true, "matched": ["Poly3DCollection", "art3d", "get_facecolor"]}
+{"instance_id": "matplotlib__matplotlib-23563", "split": "swe_lite", "repo": "matplotlib/matplotlib", "lang": "python", "id_present": true, "matched": ["Line3D", "art3d", "art3d.py", "draw"]}
+{"instance_id": "matplotlib__matplotlib-23913", "split": "swe_lite", "repo": "matplotlib/matplotlib", "lang": "python", "id_present": true, "matched": ["Legend", "legend"]}
+{"instance_id": "matplotlib__matplotlib-23964", "split": "swe_lite", "repo": "matplotlib/matplotlib", "lang": "python", "id_present": true, "matched": ["_print_figure", "_print_ps", "backend_ps", "backend_ps.py", "curr_stream", "draw", "draw_text", "dsc_comments"]}
+{"instance_id": "matplotlib__matplotlib-23987", "split": "swe_lite", "repo": "matplotlib/matplotlib", "lang": "python", "id_present": true, "matched": ["Figure", "backend", "constrained", "engine", "figsize", "figure", "layout", "subplots"]}
+{"instance_id": "matplotlib__matplotlib-24149", "split": "swe_lite", "repo": "matplotlib/matplotlib", "lang": "python", "id_present": true, "matched": ["Axes", "_axes", "_axes.py", "_convert_dx", "bottom", "color", "height", "width"]}
+{"instance_id": "matplotlib__matplotlib-24265", "split": "swe_lite", "repo": "matplotlib/matplotlib", "lang": "python", "id_present": true, "matched": ["library"]}
+{"instance_id": "matplotlib__matplotlib-24334", "split": "swe_lite", "repo": "matplotlib/matplotlib", "lang": "python", "id_present": true, "matched": ["Axis", "axis", "set_ticks", "ticklabels"]}
+{"instance_id": "matplotlib__matplotlib-24970", "split": "swe_lite", "repo": "matplotlib/matplotlib", "lang": "python", "id_present": true, "matched": ["colors", "colors.py", "dtype", "mask_bad"]}
+{"instance_id": "matplotlib__matplotlib-25079", "split": "swe_lite", "repo": "matplotlib/matplotlib", "lang": "python", "id_present": true, "matched": ["LogNorm", "Norm", "__call__", "autoscale", "colors", "colors.py", "norm", "to_rgba"]}
+{"instance_id": "matplotlib__matplotlib-25311", "split": "swe_lite", "repo": "matplotlib/matplotlib", "lang": "python", "id_present": false, "matched": []}
+{"instance_id": "matplotlib__matplotlib-25332", "split": "swe_lite", "repo": "matplotlib/matplotlib", "lang": "python", "id_present": true, "matched": ["labels"]}
+{"instance_id": "matplotlib__matplotlib-25433", "split": "swe_lite", "repo": "matplotlib/matplotlib", "lang": "python", "id_present": true, "matched": ["Figure", "axes", "backend", "current", "draw", "figure", "manager", "show"]}
+{"instance_id": "matplotlib__matplotlib-25442", "split": "swe_lite", "repo": "matplotlib/matplotlib", "lang": "python", "id_present": true, "matched": ["OffsetBox", "_check_still_parented", "canvas", "disconnect", "offsetbox", "offsetbox.py", "on_release"]}
+{"instance_id": "matplotlib__matplotlib-25498", "split": "swe_lite", "repo": "matplotlib/matplotlib", "lang": "python", "id_present": true, "matched": ["Colorbar", "_process_values", "_uniform_y", "cmap", "colorbar", "colorbar.py", "colors", "draw_all"]}
+{"instance_id": "matplotlib__matplotlib-26011", "split": "swe_lite", "repo": "matplotlib/matplotlib", "lang": "python", "id_present": true, "matched": ["Axis", "axis"]}
+{"instance_id": "matplotlib__matplotlib-26020", "split": "swe_lite", "repo": "matplotlib/matplotlib", "lang": "python", "id_present": true, "matched": ["AxesGrid", "_tick_only", "axes_class", "axes_grid", "axes_grid.py", "axis", "bottom_off", "set_label_mode"]}
+{"instance_id": "mwaskom__seaborn-2848", "split": "swe_lite", "repo": "mwaskom/seaborn", "lang": "python", "id_present": false, "matched": []}
+{"instance_id": "mwaskom__seaborn-3010", "split": "swe_lite", "repo": "mwaskom/seaborn", "lang": "python", "id_present": true, "matched": ["PolyFit", "__call__", "_fit_predict", "gridsize", "order", "regression", "regression.py"]}
+{"instance_id": "mwaskom__seaborn-3190", "split": "swe_lite", "repo": "mwaskom/seaborn", "lang": "python", "id_present": true, "matched": ["ContinuousBase", "Scale", "_identity", "_setup", "axis", "convert_units", "forward", "normalize"]}
+{"instance_id": "mwaskom__seaborn-3407", "split": "swe_lite", "repo": "mwaskom/seaborn", "lang": "python", "id_present": true, "matched": ["Grid", "axisgrid", "axisgrid.py", "diag_kind", "diag_kws", "dropna", "grid", "grid_kws"]}
+{"instance_id": "pallets__flask-4045", "split": "swe_lite", "repo": "pallets/flask", "lang": "python", "id_present": true, "matched": ["Blueprint", "blueprints", "endpoint"]}
+{"instance_id": "pallets__flask-4992", "split": "swe_lite", "repo": "pallets/flask", "lang": "python", "id_present": true, "matched": ["from_file", "from_mapping"]}
+{"instance_id": "pallets__flask-5063", "split": "swe_lite", "repo": "pallets/flask", "lang": "python", "id_present": false, "matched": []}
+{"instance_id": "psf__requests-1963", "split": "swe_lite", "repo": "psf/requests", "lang": "python", "id_present": true, "matched": ["Session", "method", "post", "request", "resolve_redirects", "session"]}
+{"instance_id": "psf__requests-2148", "split": "swe_lite", "repo": "psf/requests", "lang": "python", "id_present": true, "matched": ["CONTENT_CHUNK_SIZE", "Response", "chunk", "content", "generate", "iter_content", "models.py", "text"]}
+{"instance_id": "psf__requests-2317", "split": "swe_lite", "repo": "psf/requests", "lang": "python", "id_present": true, "matched": ["method", "sessions", "sessions.py"]}
+{"instance_id": "psf__requests-2674", "split": "swe_lite", "repo": "psf/requests", "lang": "python", "id_present": true, "matched": ["proxy"]}
+{"instance_id": "psf__requests-3362", "split": "swe_lite", "repo": "psf/requests", "lang": "python", "id_present": false, "matched": []}
+{"instance_id": "psf__requests-863", "split": "swe_lite", "repo": "psf/requests", "lang": "python", "id_present": true, "matched": ["Request", "hooks", "method", "register_hook", "request", "send"]}
+{"instance_id": "pydata__xarray-3364", "split": "swe_lite", "repo": "pydata/xarray", "lang": "python", "id_present": true, "matched": ["concat", "datasets"]}
+{"instance_id": "pydata__xarray-4094", "split": "swe_lite", "repo": "pydata/xarray", "lang": "python", "id_present": true, "matched": ["DataArray", "compat", "coords", "dataarray", "dataset", "stack", "to_unstacked_dataset", "unstack"]}
+{"instance_id": "pydata__xarray-4248", "split": "swe_lite", "repo": "pydata/xarray", "lang": "python", "id_present": false, "matched": []}
+{"instance_id": "pydata__xarray-4493", "split": "swe_lite", "repo": "pydata/xarray", "lang": "python", "id_present": true, "matched": ["Variable", "array", "chunk", "compute", "dimensions", "dims", "other", "size"]}
+{"instance_id": "pydata__xarray-5131", "split": "swe_lite", "repo": "pydata/xarray", "lang": "python", "id_present": true, "matched": ["DatasetGroupBy", "GroupBy", "first", "groupby", "grouped", "groups"]}
+{"instance_id": "pylint-dev__pylint-5859", "split": "swe_lite", "repo": "pylint-dev/pylint", "lang": "python", "id_present": true, "matched": ["notes"]}
+{"instance_id": "pylint-dev__pylint-6506", "split": "swe_lite", "repo": "pylint-dev/pylint", "lang": "python", "id_present": true, "matched": ["_config_initialization", "config_initialization", "config_initialization.py", "unrecognized_options"]}
+{"instance_id": "pylint-dev__pylint-7080", "split": "swe_lite", "repo": "pylint-dev/pylint", "lang": "python", "id_present": false, "matched": []}
+{"instance_id": "pylint-dev__pylint-7114", "split": "swe_lite", "repo": "pylint-dev/pylint", "lang": "python", "id_present": false, "matched": []}
+{"instance_id": "pylint-dev__pylint-7228", "split": "swe_lite", "repo": "pylint-dev/pylint", "lang": "python", "id_present": true, "matched": ["version"]}
+{"instance_id": "pylint-dev__pylint-7993", "split": "swe_lite", "repo": "pylint-dev/pylint", "lang": "python", "id_present": true, "matched": ["template", "text", "text.py"]}
+{"instance_id": "pytest-dev__pytest-11143", "split": "swe_lite", "repo": "pytest-dev/pytest", "lang": "python", "id_present": true, "matched": ["AssertionRewriter", "_rewrite_test", "call", "exec_module", "is_rewrite_disabled", "rewrite", "rewrite.py", "rewrite_asserts"]}
+{"instance_id": "pytest-dev__pytest-11148", "split": "swe_lite", "repo": "pytest-dev/pytest", "lang": "python", "id_present": true, "matched": ["importlib", "mode", "module"]}
+{"instance_id": "pytest-dev__pytest-5103", "split": "swe_lite", "repo": "pytest-dev/pytest", "lang": "python", "id_present": true, "matched": ["builtin", "form"]}
+{"instance_id": "pytest-dev__pytest-5221", "split": "swe_lite", "repo": "pytest-dev/pytest", "lang": "python", "id_present": true, "matched": ["code", "scope"]}
+{"instance_id": "pytest-dev__pytest-5227", "split": "swe_lite", "repo": "pytest-dev/pytest", "lang": "python", "id_present": true, "matched": ["DEFAULT_LOG_FORMAT", "logging"]}
+{"instance_id": "pytest-dev__pytest-5413", "split": "swe_lite", "repo": "pytest-dev/pytest", "lang": "python", "id_present": true, "matched": ["cache", "message"]}
+{"instance_id": "pytest-dev__pytest-5495", "split": "swe_lite", "repo": "pytest-dev/pytest", "lang": "python", "id_present": true, "matched": ["diff", "extra", "right"]}
+{"instance_id": "pytest-dev__pytest-5692", "split": "swe_lite", "repo": "pytest-dev/pytest", "lang": "python", "id_present": true, "matched": ["Junit", "testcase"]}
+{"instance_id": "pytest-dev__pytest-6116", "split": "swe_lite", "repo": "pytest-dev/pytest", "lang": "python", "id_present": true, "matched": ["collect"]}
+{"instance_id": "pytest-dev__pytest-7168", "split": "swe_lite", "repo": "pytest-dev/pytest", "lang": "python", "id_present": true, "matched": ["SafeRepr", "_format_repr_exception", "exc_info", "repr", "repr_instance", "saferepr", "saferepr.py"]}
+{"instance_id": "pytest-dev__pytest-7220", "split": "swe_lite", "repo": "pytest-dev/pytest", "lang": "python", "id_present": true, "matched": ["session"]}
+{"instance_id": "pytest-dev__pytest-7373", "split": "swe_lite", "repo": "pytest-dev/pytest", "lang": "python", "id_present": true, "matched": ["MarkEvaluator", "_istrue", "cached_eval", "evaluate", "evaluate.py"]}
+{"instance_id": "pytest-dev__pytest-7432", "split": "swe_lite", "repo": "pytest-dev/pytest", "lang": "python", "id_present": true, "matched": ["Skip", "Xfail", "pytest_runtest_makereport", "skipped", "skipping", "skipping.py"]}
+{"instance_id": "pytest-dev__pytest-7490", "split": "swe_lite", "repo": "pytest-dev/pytest", "lang": "python", "id_present": true, "matched": ["Xfail", "raises", "reason", "xfailed"]}
+{"instance_id": "pytest-dev__pytest-8365", "split": "swe_lite", "repo": "pytest-dev/pytest", "lang": "python", "id_present": true, "matched": ["basetemp", "mktemp", "tmp_path_factory", "tmpdir", "tmpdir_factory", "user"]}
+{"instance_id": "pytest-dev__pytest-8906", "split": "swe_lite", "repo": "pytest-dev/pytest", "lang": "python", "id_present": true, "matched": ["Class", "Function", "Module", "function", "module", "python", "reason"]}
+{"instance_id": "pytest-dev__pytest-9359", "split": "swe_lite", "repo": "pytest-dev/pytest", "lang": "python", "id_present": false, "matched": []}
+{"instance_id": "scikit-learn__scikit-learn-10297", "split": "swe_lite", "repo": "scikit-learn/scikit-learn", "lang": "python", "id_present": true, "matched": ["Ridge", "RidgeClassifierCV", "alpha", "n_samples", "ridge"]}
+{"instance_id": "scikit-learn__scikit-learn-10508", "split": "swe_lite", "repo": "scikit-learn/scikit-learn", "lang": "python", "id_present": true, "matched": ["LabelEncoder", "dtype", "label", "label.py", "transform"]}
+{"instance_id": "scikit-learn__scikit-learn-10949", "split": "swe_lite", "repo": "scikit-learn/scikit-learn", "lang": "python", "id_present": true, "matched": ["check_array", "dtype", "validation"]}
+{"instance_id": "scikit-learn__scikit-learn-11040", "split": "swe_lite", "repo": "scikit-learn/scikit-learn", "lang": "python", "id_present": true, "matched": ["kneighbors", "n_neighbors"]}
+{"instance_id": "scikit-learn__scikit-learn-11281", "split": "swe_lite", "repo": "scikit-learn/scikit-learn", "lang": "python", "id_present": false, "matched": []}
+{"instance_id": "scikit-learn__scikit-learn-12471", "split": "swe_lite", "repo": "scikit-learn/scikit-learn", "lang": "python", "id_present": true, "matched": ["OneHotEncoder", "dtype", "labels", "transform", "unknown"]}
+{"instance_id": "scikit-learn__scikit-learn-13142", "split": "swe_lite", "repo": "scikit-learn/scikit-learn", "lang": "python", "id_present": true, "matched": ["fit_predict", "n_init", "predict"]}
+{"instance_id": "scikit-learn__scikit-learn-13241", "split": "swe_lite", "repo": "scikit-learn/scikit-learn", "lang": "python", "id_present": true, "matched": ["KernelPCA", "fit_transform", "n_components"]}
+{"instance_id": "scikit-learn__scikit-learn-13439", "split": "swe_lite", "repo": "scikit-learn/scikit-learn", "lang": "python", "id_present": true, "matched": ["Pipeline", "pipeline"]}
+{"instance_id": "scikit-learn__scikit-learn-13496", "split": "swe_lite", "repo": "scikit-learn/scikit-learn", "lang": "python", "id_present": true, "matched": ["IsolationForest"]}
+{"instance_id": "scikit-learn__scikit-learn-13497", "split": "swe_lite", "repo": "scikit-learn/scikit-learn", "lang": "python", "id_present": true, "matched": ["_estimate_mi", "discrete_features", "mask", "means"]}
+{"instance_id": "scikit-learn__scikit-learn-13584", "split": "swe_lite", "repo": "scikit-learn/scikit-learn", "lang": "python", "id_present": false, "matched": []}
+{"instance_id": "scikit-learn__scikit-learn-13779", "split": "swe_lite", "repo": "scikit-learn/scikit-learn", "lang": "python", "id_present": true, "matched": ["VotingClassifier", "set_params", "voting"]}
+{"instance_id": "scikit-learn__scikit-learn-14087", "split": "swe_lite", "repo": "scikit-learn/scikit-learn", "lang": "python", "id_present": true, "matched": ["LogisticRegressionCV", "best_indices", "best_indices_C", "beta", "coefs_paths", "folds", "intercept", "logistic"]}
+{"instance_id": "scikit-learn__scikit-learn-14092", "split": "swe_lite", "repo": "scikit-learn/scikit-learn", "lang": "python", "id_present": true, "matched": ["NeighborhoodComponentsAnalysis", "n_components"]}
+{"instance_id": "scikit-learn__scikit-learn-14894", "split": "swe_lite", "repo": "scikit-learn/scikit-learn", "lang": "python", "id_present": true, "matched": ["_sparse_fit", "base.py", "dual_coef_indices", "kernel", "n_class", "sample_weight", "seed", "solver_type"]}
+{"instance_id": "scikit-learn__scikit-learn-14983", "split": "swe_lite", "repo": "scikit-learn/scikit-learn", "lang": "python", "id_present": true, "matched": ["RepeatedKFold", "RepeatedStratifiedKFold", "__repr__", "_split", "n_repeats", "n_splits", "random_state"]}
+{"instance_id": "scikit-learn__scikit-learn-15512", "split": "swe_lite", "repo": "scikit-learn/scikit-learn", "lang": "python", "id_present": true, "matched": ["AffinityPropagation", "labels"]}
+{"instance_id": "scikit-learn__scikit-learn-15535", "split": "swe_lite", "repo": "scikit-learn/scikit-learn", "lang": "python", "id_present": true, "matched": ["mutual_info_score"]}
+{"instance_id": "scikit-learn__scikit-learn-25500", "split": "swe_lite", "repo": "scikit-learn/scikit-learn", "lang": "python", "id_present": true, "matched": ["IsotonicRegression", "isotonic", "predict"]}
+{"instance_id": "scikit-learn__scikit-learn-25570", "split": "swe_lite", "repo": "scikit-learn/scikit-learn", "lang": "python", "id_present": true, "matched": ["ColumnTransformer", "__call__", "_add_prefix_for_feature_names_out", "_column_transformer", "_column_transformer.py", "_hstack", "_iter", "columns"]}
+{"instance_id": "scikit-learn__scikit-learn-25638", "split": "swe_lite", "repo": "scikit-learn/scikit-learn", "lang": "python", "id_present": true, "matched": ["multiclass", "unique_labels"]}
+{"instance_id": "scikit-learn__scikit-learn-25747", "split": "swe_lite", "repo": "scikit-learn/scikit-learn", "lang": "python", "id_present": true, "matched": ["_set_output", "_set_output.py", "_wrap_data_with_container", "_wrap_in_pandas_container", "_wrap_method_output", "columns", "data_to_wrap", "dense_config"]}
+{"instance_id": "sphinx-doc__sphinx-10325", "split": "swe_lite", "repo": "sphinx-doc/sphinx", "lang": "python", "id_present": true, "matched": ["classes", "members", "module"]}
+{"instance_id": "sphinx-doc__sphinx-10451", "split": "swe_lite", "repo": "sphinx-doc/sphinx", "lang": "python", "id_present": false, "matched": []}
+{"instance_id": "sphinx-doc__sphinx-11445", "split": "swe_lite", "repo": "sphinx-doc/sphinx", "lang": "python", "id_present": true, "matched": ["heading", "text"]}
+{"instance_id": "sphinx-doc__sphinx-7686", "split": "swe_lite", "repo": "sphinx-doc/sphinx", "lang": "python", "id_present": true, "matched": ["context", "fullname", "template", "toctree"]}
+{"instance_id": "sphinx-doc__sphinx-7738", "split": "swe_lite", "repo": "sphinx-doc/sphinx", "lang": "python", "id_present": true, "matched": ["what"]}
+{"instance_id": "sphinx-doc__sphinx-7975", "split": "swe_lite", "repo": "sphinx-doc/sphinx", "lang": "python", "id_present": false, "matched": []}
+{"instance_id": "sphinx-doc__sphinx-8273", "split": "swe_lite", "repo": "sphinx-doc/sphinx", "lang": "python", "id_present": false, "matched": []}
+{"instance_id": "sphinx-doc__sphinx-8282", "split": "swe_lite", "repo": "sphinx-doc/sphinx", "lang": "python", "id_present": true, "matched": ["members", "overload", "overloaded"]}
+{"instance_id": "sphinx-doc__sphinx-8435", "split": "swe_lite", "repo": "sphinx-doc/sphinx", "lang": "python", "id_present": true, "matched": ["annotations", "members"]}
+{"instance_id": "sphinx-doc__sphinx-8474", "split": "swe_lite", "repo": "sphinx-doc/sphinx", "lang": "python", "id_present": false, "matched": []}
+{"instance_id": "sphinx-doc__sphinx-8506", "split": "swe_lite", "repo": "sphinx-doc/sphinx", "lang": "python", "id_present": true, "matched": ["command", "option"]}
+{"instance_id": "sphinx-doc__sphinx-8595", "split": "swe_lite", "repo": "sphinx-doc/sphinx", "lang": "python", "id_present": true, "matched": ["EMPTY", "docstring", "members"]}
+{"instance_id": "sphinx-doc__sphinx-8627", "split": "swe_lite", "repo": "sphinx-doc/sphinx", "lang": "python", "id_present": false, "matched": []}
+{"instance_id": "sphinx-doc__sphinx-8713", "split": "swe_lite", "repo": "sphinx-doc/sphinx", "lang": "python", "id_present": true, "matched": ["NumpyDocstring", "_consume_fields", "_format_docutils_params", "_format_fields", "_parse_other_parameters_section", "_parse_parameters_section", "fields", "other"]}
+{"instance_id": "sphinx-doc__sphinx-8721", "split": "swe_lite", "repo": "sphinx-doc/sphinx", "lang": "python", "id_present": true, "matched": ["context", "html", "viewcode"]}
+{"instance_id": "sphinx-doc__sphinx-8801", "split": "swe_lite", "repo": "sphinx-doc/sphinx", "lang": "python", "id_present": true, "matched": ["Attribute", "members", "superclass"]}
+{"instance_id": "sympy__sympy-11400", "split": "swe_lite", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["ccode"]}
+{"instance_id": "sympy__sympy-11870", "split": "swe_lite", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["sinc"]}
+{"instance_id": "sympy__sympy-11897", "split": "swe_lite", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["latex", "left", "right"]}
+{"instance_id": "sympy__sympy-12171", "split": "swe_lite", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["MCodePrinter", "mathematica"]}
+{"instance_id": "sympy__sympy-12236", "split": "swe_lite", "repo": "sympy/sympy", "lang": "python", "id_present": false, "matched": []}
+{"instance_id": "sympy__sympy-12419", "split": "swe_lite", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["Identity", "MatrixSymbol", "doit"]}
+{"instance_id": "sympy__sympy-12454", "split": "swe_lite", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["__getitem__", "a2idx", "cols", "colsList", "entry", "extract", "indices", "is_upper"]}
+{"instance_id": "sympy__sympy-12481", "split": "swe_lite", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["Permutation", "cycles", "order", "right"]}
+{"instance_id": "sympy__sympy-13031", "split": "swe_lite", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["shape"]}
+{"instance_id": "sympy__sympy-13043", "split": "swe_lite", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["decompose", "intpoly", "poly_dict"]}
+{"instance_id": "sympy__sympy-13146", "split": "swe_lite", "repo": "sympy/sympy", "lang": "python", "id_present": false, "matched": []}
+{"instance_id": "sympy__sympy-13177", "split": "swe_lite", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["eval"]}
+{"instance_id": "sympy__sympy-13437", "split": "swe_lite", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["bell", "fibonacci", "lucas", "numbers"]}
+{"instance_id": "sympy__sympy-13471", "split": "swe_lite", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["Float", "__new__", "numbers", "numbers.py"]}
+{"instance_id": "sympy__sympy-13480", "split": "swe_lite", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["coth", "eval", "hyperbolic", "hyperbolic.py"]}
+{"instance_id": "sympy__sympy-13647", "split": "swe_lite", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["col_insert", "ones", "rows"]}
+{"instance_id": "sympy__sympy-13773", "split": "swe_lite", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["__matmul__", "__mul__"]}
+{"instance_id": "sympy__sympy-13895", "split": "swe_lite", "repo": "sympy/sympy", "lang": "python", "id_present": false, "matched": []}
+{"instance_id": "sympy__sympy-13915", "split": "swe_lite", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["limit"]}
+{"instance_id": "sympy__sympy-13971", "split": "swe_lite", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["left", "right", "symbols"]}
+{"instance_id": "sympy__sympy-14024", "split": "swe_lite", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["Integer"]}
+{"instance_id": "sympy__sympy-14308", "split": "swe_lite", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["pretty"]}
+{"instance_id": "sympy__sympy-14317", "split": "swe_lite", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["domain", "latex", "left", "right"]}
+{"instance_id": "sympy__sympy-14396", "split": "swe_lite", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["Domain", "Gens", "Option", "Order", "Polys", "Strict", "build_options", "defaults"]}
+{"instance_id": "sympy__sympy-14774", "split": "swe_lite", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["inv_trig_style", "inv_trig_table", "latex", "latex.py", "left", "right"]}
+{"instance_id": "sympy__sympy-14817", "split": "swe_lite", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["_print_MatAdd", "above", "doprint", "even", "expr", "first", "form", "pprint"]}
+{"instance_id": "sympy__sympy-15011", "split": "swe_lite", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["SYMPY", "dummify", "lambdify"]}
+{"instance_id": "sympy__sympy-15308", "split": "swe_lite", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["latex"]}
+{"instance_id": "sympy__sympy-15345", "split": "swe_lite", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["mathematica", "mathematica_code"]}
+{"instance_id": "sympy__sympy-15346", "split": "swe_lite", "repo": "sympy/sympy", "lang": "python", "id_present": false, "matched": []}
+{"instance_id": "sympy__sympy-15609", "split": "swe_lite", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["latex", "symbols"]}
+{"instance_id": "sympy__sympy-15678", "split": "swe_lite", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["derivs", "dydx", "idiff", "util.py"]}
+{"instance_id": "sympy__sympy-16106", "split": "swe_lite", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["MathMLPrinter", "_print_Basic", "doprint", "mathML", "mathml", "mathml.py", "mathml_tag", "printmethod"]}
+{"instance_id": "sympy__sympy-16281", "split": "swe_lite", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["below", "pprint", "pretty", "use_unicode"]}
+{"instance_id": "sympy__sympy-16503", "split": "swe_lite", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["pprint", "pretty"]}
+{"instance_id": "sympy__sympy-16792", "split": "swe_lite", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["Argument", "CodeGen", "arguments", "array", "codegen", "expr", "returns"]}
+{"instance_id": "sympy__sympy-16988", "split": "swe_lite", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["EmptySet", "Intersection", "intersection"]}
+{"instance_id": "sympy__sympy-17022", "split": "swe_lite", "repo": "sympy/sympy", "lang": "python", "id_present": false, "matched": []}
+{"instance_id": "sympy__sympy-17139", "split": "swe_lite", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["_TR56", "fu.py"]}
+{"instance_id": "sympy__sympy-17630", "split": "swe_lite", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["MatrixSymbol", "ZeroMatrix", "cols", "expr", "matrices", "rule"]}
+{"instance_id": "sympy__sympy-17655", "split": "swe_lite", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["Point", "Point2D", "__add__", "__new__", "_normalize_dimension", "coords", "evaluate", "other"]}
+{"instance_id": "sympy__sympy-18057", "split": "swe_lite", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["Expr", "__eq__", "__repr__", "expr", "expr.py", "other"]}
+{"instance_id": "sympy__sympy-18087", "split": "swe_lite", "repo": "sympy/sympy", "lang": "python", "id_present": false, "matched": []}
+{"instance_id": "sympy__sympy-18189", "split": "swe_lite", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["diophantine", "syms"]}
+{"instance_id": "sympy__sympy-18199", "split": "swe_lite", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["nthroot_mod"]}
+{"instance_id": "sympy__sympy-18532", "split": "swe_lite", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["Atom", "atoms", "expr"]}
+{"instance_id": "sympy__sympy-18621", "split": "swe_lite", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["BlockDiagMatrix", "BlockMatrix", "__new__", "_entry", "blockmatrix", "blockmatrix.py", "blocks", "matrices"]}
+{"instance_id": "sympy__sympy-18698", "split": "swe_lite", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["factor", "factors", "sqf_list"]}
+{"instance_id": "sympy__sympy-18835", "split": "swe_lite", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["multiset", "size", "uniq"]}
+{"instance_id": "sympy__sympy-19007", "split": "swe_lite", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["BlockMatrix", "blockmatrix"]}
+{"instance_id": "sympy__sympy-19254", "split": "swe_lite", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["bound", "dmp_zz_mignotte_bound", "dup_zz_mignotte_bound", "factortools"]}
+{"instance_id": "sympy__sympy-19487", "split": "swe_lite", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["sign"]}
+{"instance_id": "sympy__sympy-20049", "split": "swe_lite", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["Point", "point", "point.py", "set_pos"]}
+{"instance_id": "sympy__sympy-20154", "split": "swe_lite", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["iterables", "partitions"]}
+{"instance_id": "sympy__sympy-20212", "split": "swe_lite", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["evaluate", "expr"]}
+{"instance_id": "sympy__sympy-20322", "split": "swe_lite", "repo": "sympy/sympy", "lang": "python", "id_present": false, "matched": []}
+{"instance_id": "sympy__sympy-20442", "split": "swe_lite", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["convert_to"]}
+{"instance_id": "sympy__sympy-20590", "split": "swe_lite", "repo": "sympy/sympy", "lang": "python", "id_present": false, "matched": []}
+{"instance_id": "sympy__sympy-20639", "split": "swe_lite", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["pretty"]}
+{"instance_id": "sympy__sympy-21055", "split": "swe_lite", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["refine"]}
+{"instance_id": "sympy__sympy-21171", "split": "swe_lite", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["LatexPrinter", "_needs_add_brackets", "_needs_mul_brackets", "_print_Add", "_print_Mul", "_print_Pow", "_print_SingularityFunction", "convert"]}
+{"instance_id": "sympy__sympy-21379", "split": "swe_lite", "repo": "sympy/sympy", "lang": "python", "id_present": false, "matched": []}
+{"instance_id": "sympy__sympy-21612", "split": "swe_lite", "repo": "sympy/sympy", "lang": "python", "id_present": false, "matched": []}
+{"instance_id": "sympy__sympy-21614", "split": "swe_lite", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["Derivative"]}
+{"instance_id": "sympy__sympy-21627", "split": "swe_lite", "repo": "sympy/sympy", "lang": "python", "id_present": false, "matched": []}
+{"instance_id": "sympy__sympy-21847", "split": "swe_lite", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["code", "itermonomials", "max_degree", "min_degree", "min_degrees", "monom", "monomials", "total_degree"]}
+{"instance_id": "sympy__sympy-22005", "split": "swe_lite", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["_is_univariate", "_solve_reduced_system", "basis", "gens", "polysys", "polysys.py", "solution", "solutions"]}
+{"instance_id": "sympy__sympy-22714", "split": "swe_lite", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["Point", "Point2D", "__new__", "coordinates", "evaluate", "point", "point.py"]}
+{"instance_id": "sympy__sympy-22840", "split": "swe_lite", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["expr", "subs", "symbols"]}
+{"instance_id": "sympy__sympy-23117", "split": "swe_lite", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["__new__", "_handle_ndarray_creation_inputs", "_scan_iterable_shape", "iterable", "ndim_array", "ndim_array.py", "shape"]}
+{"instance_id": "sympy__sympy-23191", "split": "swe_lite", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["pprint", "pretty_print"]}
+{"instance_id": "sympy__sympy-23262", "split": "swe_lite", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["SYMPY", "lambdify", "printer"]}
+{"instance_id": "sympy__sympy-24066", "split": "swe_lite", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["_collect_factor_and_dimension", "dimension", "get_dimension_system", "units"]}
+{"instance_id": "sympy__sympy-24102", "split": "swe_lite", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["mathematica", "parse_mathematica", "parser"]}
+{"instance_id": "sympy__sympy-24152", "split": "swe_lite", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["TensorProduct", "__new__", "_eval_expand_tensorproduct", "add_args", "c_part", "tensorproduct", "tensorproduct.py"]}
+{"instance_id": "sympy__sympy-24213", "split": "swe_lite", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["UnitSystem", "_collect_factor_and_dimension", "dimension", "units", "unitsystem", "unitsystem.py"]}
+{"instance_id": "sympy__sympy-24909", "split": "swe_lite", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["Prefix", "milli"]}
+{"instance_id": "astropy__astropy-13033", "split": "verified_ood", "repo": "astropy/astropy", "lang": "python", "id_present": true, "matched": ["_required_columns"]}
+{"instance_id": "astropy__astropy-13236", "split": "verified_ood", "repo": "astropy/astropy", "lang": "python", "id_present": true, "matched": ["Column", "Table", "data_is_mixin", "dtype", "isinstance", "more", "other", "remove"]}
+{"instance_id": "astropy__astropy-13398", "split": "verified_ood", "repo": "astropy/astropy", "lang": "python", "id_present": true, "matched": ["ITRS", "itrs", "obstime"]}
+{"instance_id": "astropy__astropy-13453", "split": "verified_ood", "repo": "astropy/astropy", "lang": "python", "id_present": true, "matched": ["HTML", "html", "method", "table"]}
+{"instance_id": "astropy__astropy-13579", "split": "verified_ood", "repo": "astropy/astropy", "lang": "python", "id_present": true, "matched": ["SlicedLowLevelWCS", "pixel"]}
+{"instance_id": "astropy__astropy-13977", "split": "verified_ood", "repo": "astropy/astropy", "lang": "python", "id_present": true, "matched": ["Quantity", "__array_ufunc__", "arrays", "dtype", "input_", "quantity", "quantity.py", "scale"]}
+{"instance_id": "astropy__astropy-14096", "split": "verified_ood", "repo": "astropy/astropy", "lang": "python", "id_present": true, "matched": ["SkyCoord", "__getattr__", "frame", "sky_coordinate", "sky_coordinate.py"]}
+{"instance_id": "astropy__astropy-14309", "split": "verified_ood", "repo": "astropy/astropy", "lang": "python", "id_present": true, "matched": ["connect", "connect.py", "hdulist", "is_fits", "table"]}
+{"instance_id": "astropy__astropy-14369", "split": "verified_ood", "repo": "astropy/astropy", "lang": "python", "id_present": true, "matched": ["unit"]}
+{"instance_id": "astropy__astropy-14508", "split": "verified_ood", "repo": "astropy/astropy", "lang": "python", "id_present": true, "matched": ["Card", "_format_float", "card", "card.py", "comment", "comments", "keyword", "value_str"]}
+{"instance_id": "astropy__astropy-14539", "split": "verified_ood", "repo": "astropy/astropy", "lang": "python", "id_present": true, "matched": ["FITSDiff", "identical", "report"]}
+{"instance_id": "astropy__astropy-14598", "split": "verified_ood", "repo": "astropy/astropy", "lang": "python", "id_present": true, "matched": ["Card", "card", "different", "fromstring"]}
+{"instance_id": "astropy__astropy-7166", "split": "verified_ood", "repo": "astropy/astropy", "lang": "python", "id_present": true, "matched": ["InheritDocstrings"]}
+{"instance_id": "astropy__astropy-7336", "split": "verified_ood", "repo": "astropy/astropy", "lang": "python", "id_present": true, "matched": ["decorators", "decorators.py", "quantity_input", "return_", "wrapped_signature", "wrapper"]}
+{"instance_id": "astropy__astropy-7606", "split": "verified_ood", "repo": "astropy/astropy", "lang": "python", "id_present": true, "matched": ["Unit", "UnrecognizedUnit", "__call__", "__eq__", "core.py", "other", "represents", "unit"]}
+{"instance_id": "astropy__astropy-7671", "split": "verified_ood", "repo": "astropy/astropy", "lang": "python", "id_present": true, "matched": ["have_version", "introspection", "introspection.py", "minversion", "module"]}
+{"instance_id": "astropy__astropy-8707", "split": "verified_ood", "repo": "astropy/astropy", "lang": "python", "id_present": true, "matched": ["Card", "Header", "card", "fromfile", "fromstring", "header"]}
+{"instance_id": "astropy__astropy-8872", "split": "verified_ood", "repo": "astropy/astropy", "lang": "python", "id_present": true, "matched": ["Quantity", "dtype", "other", "quantity"]}
+{"instance_id": "django__django-10097", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["URLValidator", "regex", "validators"]}
+{"instance_id": "django__django-10554", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["Query", "__iter__", "__repr__", "compiler", "compiler.py", "cursor", "execute_sql", "last"]}
+{"instance_id": "django__django-10880", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["Count", "condition"]}
+{"instance_id": "django__django-10973", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["client"]}
+{"instance_id": "django__django-10999", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["dateparse", "days", "parse_duration", "standard_duration_re"]}
+{"instance_id": "django__django-11066", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["RenameContentType", "__init__.py", "_rename", "content_type", "operation"]}
+{"instance_id": "django__django-11087", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["CASCADE", "Collector", "PROTECT", "collect", "deletion", "deletion.py", "field", "instance"]}
+{"instance_id": "django__django-11095", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["ModelAdmin", "description", "get_inline_instances", "inlines"]}
+{"instance_id": "django__django-11119", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["Engine", "engine", "render_to_string"]}
+{"instance_id": "django__django-11138", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["Database", "fields", "operations", "operations.py", "query", "select", "table", "tables"]}
+{"instance_id": "django__django-11141", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": false, "matched": []}
+{"instance_id": "django__django-11149", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["TabularInline", "description", "inlines", "show_change_link"]}
+{"instance_id": "django__django-11163", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["fields", "model_to_dict"]}
+{"instance_id": "django__django-11206", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["numberformat"]}
+{"instance_id": "django__django-11211", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["CharField", "Field", "UUIDField", "description"]}
+{"instance_id": "django__django-11239", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["client", "host", "port", "user"]}
+{"instance_id": "django__django-11265", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["Query", "_add_q", "add_filter", "add_q", "annotation", "available", "build_filter", "clause"]}
+{"instance_id": "django__django-11276", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["escape", "html", "text"]}
+{"instance_id": "django__django-11292", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": false, "matched": []}
+{"instance_id": "django__django-11299", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["Query", "clause", "field", "last", "query"]}
+{"instance_id": "django__django-11333", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["URLResolver", "_populate", "description", "get_resolver", "get_urlconf", "resolvers", "reverse", "set_urlconf"]}
+{"instance_id": "django__django-11400", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["Empty", "Field", "RelatedFieldListFilter", "RelatedOnlyFieldListFilter", "description", "field", "filters", "filters.py"]}
+{"instance_id": "django__django-11433", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["cleaned_data", "field", "fields", "form"]}
+{"instance_id": "django__django-11451", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["ModelBackend", "UserModel", "authenticate", "backends", "is_active", "user", "username"]}
+{"instance_id": "django__django-11477", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["description", "pattern"]}
+{"instance_id": "django__django-11490", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["columns", "compiler", "compiler.py"]}
+{"instance_id": "django__django-11532", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["DNS_NAME", "EmailMessage", "__setitem__", "append", "charset", "domain", "encoding", "forbid_multi_line_headers"]}
+{"instance_id": "django__django-11551", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["_check_list_display", "_check_list_display_item", "checks", "field", "fields"]}
+{"instance_id": "django__django-11555", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["expressions", "field", "order_by", "ordering", "query", "table"]}
+{"instance_id": "django__django-11603", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["aggregates"]}
+{"instance_id": "django__django-11728", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["replace_named_groups"]}
+{"instance_id": "django__django-11734", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["Query", "description", "query"]}
+{"instance_id": "django__django-11740", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["dependencies", "field"]}
+{"instance_id": "django__django-11749", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["arg_options", "call_command", "command", "parse_args", "parser"]}
+{"instance_id": "django__django-11790", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["AuthenticationForm", "email", "username"]}
+{"instance_id": "django__django-11820", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["field", "meta", "related"]}
+{"instance_id": "django__django-11880", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["Field", "__deepcopy__", "fields", "fields.py", "messages"]}
+{"instance_id": "django__django-11885", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["CASCADE", "Collector", "collector", "deletion", "using"]}
+{"instance_id": "django__django-11951", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["batch", "batch_size", "bulk_create", "bulk_update", "last", "max_batch_size", "query", "query.py"]}
+{"instance_id": "django__django-12039", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["Columns", "Statement", "ddl_references", "ddl_references.py"]}
+{"instance_id": "django__django-12050", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["Query", "field", "query", "resolve_lookup_value"]}
+{"instance_id": "django__django-12143", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["FormSet", "description", "formset", "formsets", "options.py", "pk_pattern", "prefix", "using"]}
+{"instance_id": "django__django-12155", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["docstring", "indent", "trim_docstring"]}
+{"instance_id": "django__django-12193", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["CheckboxInput", "Widget", "attrs", "final_attrs", "get_context", "widget", "widgets", "widgets.py"]}
+{"instance_id": "django__django-12209", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["field", "related"]}
+{"instance_id": "django__django-12262", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["simple_tag"]}
+{"instance_id": "django__django-12273", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": false, "matched": []}
+{"instance_id": "django__django-12276", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["ClearableFileInput", "FileInput", "use_required_attribute", "widgets", "widgets.py"]}
+{"instance_id": "django__django-12304", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["Choices", "choices"]}
+{"instance_id": "django__django-12325", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["managers", "order", "origin", "parent_link"]}
+{"instance_id": "django__django-12406", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["ForeignKey", "Meta", "ModelForm", "choice", "description", "fields", "form", "meta"]}
+{"instance_id": "django__django-12419", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["SECURE_REFERRER_POLICY"]}
+{"instance_id": "django__django-12663", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["Query", "_add_q", "add_q", "annotation", "build_filter", "build_lookup", "clause", "condition"]}
+{"instance_id": "django__django-12713", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["description", "formfield_for_foreignkey", "formfield_for_manytomany"]}
+{"instance_id": "django__django-12741", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["connection", "execute_sql_flush", "sql_flush", "sql_list"]}
+{"instance_id": "django__django-12754", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["field", "subclass"]}
+{"instance_id": "django__django-12774", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["QuerySet", "field", "fields", "in_bulk", "last", "manager", "query", "query.py"]}
+{"instance_id": "django__django-12858", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["field", "related"]}
+{"instance_id": "django__django-12965", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["alias", "aliases", "query", "rows", "select", "table"]}
+{"instance_id": "django__django-13012", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["Expression", "ExpressionWrapper", "When", "expressions", "function", "output_field"]}
+{"instance_id": "django__django-13023", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["DecimalField", "Field", "description", "to_python"]}
+{"instance_id": "django__django-13089", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["_base_set", "_cull", "connection", "cull_num", "db.py", "table"]}
+{"instance_id": "django__django-13109", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["ForeignKey", "description", "meta", "on_delete", "related", "related.py", "using", "validate"]}
+{"instance_id": "django__django-13112", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["ForeignKey", "ManyToManyField", "apps", "description", "field", "meta", "on_delete", "related"]}
+{"instance_id": "django__django-13121", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["Expression", "compiler", "convert_durationfield_value", "converter", "expression", "expressions", "operations", "operations.py"]}
+{"instance_id": "django__django-13128", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["Expression", "ExpressionWrapper", "expression", "output_field"]}
+{"instance_id": "django__django-13195", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["HttpResponse", "HttpResponseBase", "cookie", "delete_cookie", "expires", "header", "headers", "max_age"]}
+{"instance_id": "django__django-13212", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["message", "validators"]}
+{"instance_id": "django__django-13279", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["encode"]}
+{"instance_id": "django__django-13297", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["TemplateView", "as_view", "get_context_data", "template_name"]}
+{"instance_id": "django__django-13343", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["FileField", "ImageField", "deconstruct", "description"]}
+{"instance_id": "django__django-13344", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["SecurityMiddleware", "middleware", "process_response", "response", "security"]}
+{"instance_id": "django__django-13346", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["JSONField", "description", "lookup"]}
+{"instance_id": "django__django-13363", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["TruncBase", "TruncDate", "TruncDay", "TruncTime", "datetime", "datetime.py", "tzinfo"]}
+{"instance_id": "django__django-13406", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["QuerySet", "__repr__", "annotate", "instance", "last", "query", "query.py", "queryset"]}
+{"instance_id": "django__django-13410", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["lock", "locks", "locks.py", "unlock"]}
+{"instance_id": "django__django-13417", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["QuerySet", "annotate", "count", "ordered", "query", "queryset", "using"]}
+{"instance_id": "django__django-13449", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["Expression", "Func", "Window", "__repr__", "expression", "field", "function", "output_field"]}
+{"instance_id": "django__django-13512", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["JSONField"]}
+{"instance_id": "django__django-13513", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["debug.py", "exc_value", "explicit", "explicit_or_implicit_cause", "function", "get_traceback_frames", "implicit"]}
+{"instance_id": "django__django-13516", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": false, "matched": []}
+{"instance_id": "django__django-13568", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": false, "matched": []}
+{"instance_id": "django__django-13569", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["Random", "function"]}
+{"instance_id": "django__django-13670", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["DateFormat", "dateformat", "last"]}
+{"instance_id": "django__django-13741", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["ReadOnlyPasswordHashField", "UserChangeForm", "clean_password", "forms", "password", "user"]}
+{"instance_id": "django__django-13786", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["AlterModelOptions", "CreateModel", "models.py", "reduce", "state_forwards"]}
+{"instance_id": "django__django-13794", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["__proxy__", "empty", "lazy"]}
+{"instance_id": "django__django-13807", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["Database", "base.py", "check_constraints", "execute", "foreign_key", "query", "table_names", "violations"]}
+{"instance_id": "django__django-13809", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["Command", "help", "runserver"]}
+{"instance_id": "django__django-13810", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["adapt_method_mode", "base.py", "handler", "middleware", "response"]}
+{"instance_id": "django__django-13820", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["MigrationLoader", "load_disk", "loader", "module"]}
+{"instance_id": "django__django-13821", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": false, "matched": []}
+{"instance_id": "django__django-13837", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["autoreload", "directory", "get_child_arguments", "modules"]}
+{"instance_id": "django__django-14007", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["connection", "converters", "field", "query", "returning_fields"]}
+{"instance_id": "django__django-14011", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["ThreadedWSGIServer", "WSGIServer"]}
+{"instance_id": "django__django-14034", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["attrs", "field", "widget"]}
+{"instance_id": "django__django-14053", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["HashedFilesMixin", "ManifestStaticFilesStorage", "filename", "post_process", "processed"]}
+{"instance_id": "django__django-14089", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["OrderedSet"]}
+{"instance_id": "django__django-14122", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["fields", "ordering"]}
+{"instance_id": "django__django-14140", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["child", "deconstruct"]}
+{"instance_id": "django__django-14170", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["Lookup", "YearLookup", "lookup"]}
+{"instance_id": "django__django-14311", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["modules"]}
+{"instance_id": "django__django-14315", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["client", "runshell"]}
+{"instance_id": "django__django-14349", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["URLValidator", "validators"]}
+{"instance_id": "django__django-14351", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["cols", "contains_aggregate", "field", "params"]}
+{"instance_id": "django__django-14373", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["DateFormat", "dateformat"]}
+{"instance_id": "django__django-14376", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["Database", "base.py", "password", "version"]}
+{"instance_id": "django__django-14404", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["catch_all_view"]}
+{"instance_id": "django__django-14434", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["_create_unique_sql", "columns", "table"]}
+{"instance_id": "django__django-14493", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["ManifestStaticFilesStorage", "max_post_process_passes", "post_process", "processed", "staticfiles_storage", "storage", "storage.py", "substitutions"]}
+{"instance_id": "django__django-14500", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["MigrationExecutor"]}
+{"instance_id": "django__django-14539", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["html", "urlize"]}
+{"instance_id": "django__django-14559", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["bulk_update", "query", "query.py", "rows"]}
+{"instance_id": "django__django-14631", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["BaseForm", "BoundField", "Form", "_clean_fields", "boundfield", "changed_data", "field", "initial"]}
+{"instance_id": "django__django-14725", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": false, "matched": []}
+{"instance_id": "django__django-14765", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["ProjectState"]}
+{"instance_id": "django__django-14771", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["StatReloader", "reloader"]}
+{"instance_id": "django__django-14792", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["_get_timezone_name", "timezone"]}
+{"instance_id": "django__django-15022", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["ChangeList", "ModelAdmin", "description", "search_fields", "verbose_name"]}
+{"instance_id": "django__django-15037", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["inspectdb"]}
+{"instance_id": "django__django-15098", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["accept", "language"]}
+{"instance_id": "django__django-15103", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["json_script"]}
+{"instance_id": "django__django-15104", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["MigrationAutodetector", "_detect_changes", "autodetector", "autodetector.py", "changes", "deconstructed", "deconstruction", "field"]}
+{"instance_id": "django__django-15127", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": false, "matched": []}
+{"instance_id": "django__django-15128", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["Query", "alias", "aliases", "change_aliases", "change_map", "combine", "join", "query"]}
+{"instance_id": "django__django-15161", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["expressions", "other"]}
+{"instance_id": "django__django-15268", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["AlterIndexTogether", "AlterUniqueTogether", "constraint", "field"]}
+{"instance_id": "django__django-15277", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["BinaryField", "CharField", "description", "validators"]}
+{"instance_id": "django__django-15278", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": false, "matched": []}
+{"instance_id": "django__django-15280", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["deferred", "fields", "query", "queryset"]}
+{"instance_id": "django__django-15315", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["CharField", "Field", "__hash__", "description"]}
+{"instance_id": "django__django-15368", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["attr", "bulk_update", "connection", "contains", "expressions", "field", "fields", "first"]}
+{"instance_id": "django__django-15375", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["Aggregate", "Count"]}
+{"instance_id": "django__django-15380", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["_detect_changes", "autodetector", "autodetector.py", "changes", "field", "generate_renamed_fields", "new_model_state", "old_model_name"]}
+{"instance_id": "django__django-15382", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["Exists", "Subquery", "query"]}
+{"instance_id": "django__django-15467", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["ModelAdmin", "description", "formfield_for_foreignkey", "options.py", "radio_fields"]}
+{"instance_id": "django__django-15499", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["AlterModelManagers", "AlterModelOptions", "CreateModel"]}
+{"instance_id": "django__django-15503", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["JSONField", "databases", "description", "lookup"]}
+{"instance_id": "django__django-15525", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["Deserializer", "base.py", "build_instance", "natural_key", "serialize"]}
+{"instance_id": "django__django-15554", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["Query", "alias", "condition", "entry", "join", "last", "query"]}
+{"instance_id": "django__django-15561", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["choices", "description", "table"]}
+{"instance_id": "django__django-15563", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["fields", "query", "seen", "select"]}
+{"instance_id": "django__django-15569", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["RegisterLookupMixin", "_unregister_lookup", "query_utils", "query_utils.py", "register_lookup"]}
+{"instance_id": "django__django-15572", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["autoreload", "autoreload.py", "template_changed"]}
+{"instance_id": "django__django-15629", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["ForeignKey", "OneToOneField", "constraint", "description", "max_length", "on_delete", "table", "using"]}
+{"instance_id": "django__django-15731", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["Manager", "manager", "manager.py"]}
+{"instance_id": "django__django-15732", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["column", "constraint", "constraints", "field"]}
+{"instance_id": "django__django-15741", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["formats", "get_format"]}
+{"instance_id": "django__django-15863", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["floatformat"]}
+{"instance_id": "django__django-15916", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["Meta", "ModelForm", "field", "fields", "form", "formfield", "formfield_callback", "meta"]}
+{"instance_id": "django__django-15930", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["Case", "When", "output_field"]}
+{"instance_id": "django__django-15957", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["query", "queryset"]}
+{"instance_id": "django__django-15973", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["dependencies", "field", "fields"]}
+{"instance_id": "django__django-15987", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["dirs", "fixture", "fixture_dirs", "loaddata"]}
+{"instance_id": "django__django-16032", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["alias", "select", "selected"]}
+{"instance_id": "django__django-16082", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["Expression", "When", "expression", "expressions", "other", "output_field", "query"]}
+{"instance_id": "django__django-16100", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["ChangeList", "changelist_view", "description", "list_editable"]}
+{"instance_id": "django__django-16116", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["makemigrations"]}
+{"instance_id": "django__django-16136", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["as_view", "base.py", "handlers", "post", "response"]}
+{"instance_id": "django__django-16145", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["Command", "runserver"]}
+{"instance_id": "django__django-16256", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["ManyRelatedManager", "ManyToManyDescriptor", "_check_fk_val", "create_forward_many_to_many_manager", "create_reverse_many_to_one_manager", "field", "fields", "get_or_create"]}
+{"instance_id": "django__django-16263", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["Query", "other", "query", "select_related"]}
+{"instance_id": "django__django-16315", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["QuerySet", "bulk_create", "bulk_update", "column", "columns", "field", "fields", "manager"]}
+{"instance_id": "django__django-16333", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["UserCreationForm", "fields", "forms", "user"]}
+{"instance_id": "django__django-16429", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["pivot", "timesince", "timesince.py"]}
+{"instance_id": "django__django-16454", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["BaseCommand", "CommandError", "CommandParser", "add_arguments", "base.py", "handle", "parser"]}
+{"instance_id": "django__django-16485", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["defaultfilters", "floatformat", "prec"]}
+{"instance_id": "django__django-16493", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["FileField", "deconstruct", "description"]}
+{"instance_id": "django__django-16502", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["WSGIServer"]}
+{"instance_id": "django__django-16560", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["BaseConstraint", "constraints", "validate", "violation_error_message"]}
+{"instance_id": "django__django-16569", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["INITIAL_FORM_COUNT", "add_fields", "empty_form", "form", "forms", "formset_factory", "formsets", "formsets.py"]}
+{"instance_id": "django__django-16612", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["AdminSite", "catch_all_view", "sites", "sites.py"]}
+{"instance_id": "django__django-16631", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["AbstractBaseUser", "get_session_auth_hash", "password"]}
+{"instance_id": "django__django-16642", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["FileResponse", "content"]}
+{"instance_id": "django__django-16661", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["ModelAdmin", "description", "field", "list_filter", "lookup_allowed"]}
+{"instance_id": "django__django-16662", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["imports"]}
+{"instance_id": "django__django-16667", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["SelectDateWidget", "Widget", "date_value", "value_from_datadict", "widget", "widgets", "widgets.py"]}
+{"instance_id": "django__django-16801", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["ImageField", "description"]}
+{"instance_id": "django__django-16819", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["AddIndex", "RemoveIndex", "reduce"]}
+{"instance_id": "django__django-16877", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["autoescape", "join", "safe", "safeseq"]}
+{"instance_id": "django__django-16899", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["checks", "field", "fields"]}
+{"instance_id": "django__django-16901", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": false, "matched": []}
+{"instance_id": "django__django-16938", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["field", "handle_m2m_field", "m2m_iter", "m2m_value", "python", "python.py", "related"]}
+{"instance_id": "django__django-16950", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["Meta", "meta", "to_field"]}
+{"instance_id": "django__django-17029", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["Apps", "apps", "clear_cache", "get_swappable_settings_name", "registry"]}
+{"instance_id": "django__django-17084", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["aggregate", "aggregates", "last", "order_by"]}
+{"instance_id": "django__django-7530", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["makemigrations"]}
+{"instance_id": "django__django-9296", "split": "verified_ood", "repo": "django/django", "lang": "python", "id_present": true, "matched": ["Page", "Paginator", "page", "page_range", "paginator"]}
+{"instance_id": "matplotlib__matplotlib-13989", "split": "verified_ood", "repo": "matplotlib/matplotlib", "lang": "python", "id_present": true, "matched": ["bins", "density", "fill", "hist", "minimum", "range", "where"]}
+{"instance_id": "matplotlib__matplotlib-14623", "split": "verified_ood", "repo": "matplotlib/matplotlib", "lang": "python", "id_present": true, "matched": ["axis", "plot", "scale", "set_ylim", "set_yscale", "size"]}
+{"instance_id": "matplotlib__matplotlib-20488", "split": "verified_ood", "repo": "matplotlib/matplotlib", "lang": "python", "id_present": true, "matched": ["_make_image", "bbox", "clip", "draw", "image", "image.py", "make_image", "resampled_masked"]}
+{"instance_id": "matplotlib__matplotlib-20676", "split": "verified_ood", "repo": "matplotlib/matplotlib", "lang": "python", "id_present": true, "matched": ["SpanSelector", "interactive", "span_stays", "widgets"]}
+{"instance_id": "matplotlib__matplotlib-20826", "split": "verified_ood", "repo": "matplotlib/matplotlib", "lang": "python", "id_present": true, "matched": ["Axis", "Tick", "axis", "below", "right", "shared", "tick", "ticks"]}
+{"instance_id": "matplotlib__matplotlib-20859", "split": "verified_ood", "repo": "matplotlib/matplotlib", "lang": "python", "id_present": true, "matched": ["Legend", "extra_args", "handles", "label", "labels", "legend", "legend.py"]}
+{"instance_id": "matplotlib__matplotlib-21568", "split": "verified_ood", "repo": "matplotlib/matplotlib", "lang": "python", "id_present": true, "matched": ["dates", "rcParams"]}
+{"instance_id": "matplotlib__matplotlib-22719", "split": "verified_ood", "repo": "matplotlib/matplotlib", "lang": "python", "id_present": true, "matched": ["category", "category.py", "convert", "is_numlike"]}
+{"instance_id": "matplotlib__matplotlib-22865", "split": "verified_ood", "repo": "matplotlib/matplotlib", "lang": "python", "id_present": true, "matched": ["Colorbar", "ColorbarBase", "cmap", "colorbar", "colors", "draw", "extend", "norm"]}
+{"instance_id": "matplotlib__matplotlib-22871", "split": "verified_ood", "repo": "matplotlib/matplotlib", "lang": "python", "id_present": true, "matched": ["AutoDateLocator", "ConciseDateFormatter", "dates", "days", "formatter", "labels", "locator", "months"]}
+{"instance_id": "matplotlib__matplotlib-23412", "split": "verified_ood", "repo": "matplotlib/matplotlib", "lang": "python", "id_present": true, "matched": ["Ellipse", "Patch", "Rectangle", "alpha", "color", "linestyle", "patches", "width"]}
+{"instance_id": "matplotlib__matplotlib-24026", "split": "verified_ood", "repo": "matplotlib/matplotlib", "lang": "python", "id_present": true, "matched": ["color", "stackplot", "stackplot.py"]}
+{"instance_id": "matplotlib__matplotlib-24177", "split": "verified_ood", "repo": "matplotlib/matplotlib", "lang": "python", "id_present": true, "matched": ["axes", "axis", "images", "left", "right", "scale"]}
+{"instance_id": "matplotlib__matplotlib-24570", "split": "verified_ood", "repo": "matplotlib/matplotlib", "lang": "python", "id_present": true, "matched": ["AnchoredOffsetbox", "DrawingArea", "HPacker", "OffsetBox", "TextArea", "VPacker", "add_artist", "children"]}
+{"instance_id": "matplotlib__matplotlib-24627", "split": "verified_ood", "repo": "matplotlib/matplotlib", "lang": "python", "id_present": true, "matched": ["artists", "axes"]}
+{"instance_id": "matplotlib__matplotlib-24637", "split": "verified_ood", "repo": "matplotlib/matplotlib", "lang": "python", "id_present": true, "matched": ["AnnotationBbox", "OffsetBox", "OffsetImage", "add_artist", "axes", "contains", "offset", "offsetbox"]}
+{"instance_id": "matplotlib__matplotlib-24870", "split": "verified_ood", "repo": "matplotlib/matplotlib", "lang": "python", "id_present": true, "matched": ["contour", "level", "levels"]}
+{"instance_id": "matplotlib__matplotlib-25122", "split": "verified_ood", "repo": "matplotlib/matplotlib", "lang": "python", "id_present": true, "matched": ["_spectral_helper", "mlab", "mlab.py", "window"]}
+{"instance_id": "matplotlib__matplotlib-25287", "split": "verified_ood", "repo": "matplotlib/matplotlib", "lang": "python", "id_present": true, "matched": ["Axis", "Tick", "XTick", "YTick", "axis", "axis.py", "bottom", "color"]}
+{"instance_id": "matplotlib__matplotlib-25479", "split": "verified_ood", "repo": "matplotlib/matplotlib", "lang": "python", "id_present": true, "matched": ["Colormap", "LinearSegmentedColormap", "Norm", "Normalize", "ScalarMappable", "alpha", "cm.py", "cmap"]}
+{"instance_id": "matplotlib__matplotlib-25775", "split": "verified_ood", "repo": "matplotlib/matplotlib", "lang": "python", "id_present": true, "matched": ["Text", "set_antialiased", "text"]}
+{"instance_id": "matplotlib__matplotlib-25960", "split": "verified_ood", "repo": "matplotlib/matplotlib", "lang": "python", "id_present": true, "matched": ["Figure", "backend", "figure", "figure.py", "hspace", "show", "subfigures", "subplots"]}
+{"instance_id": "matplotlib__matplotlib-26113", "split": "verified_ood", "repo": "matplotlib/matplotlib", "lang": "python", "id_present": true, "matched": ["Axes", "_axes", "_axes.py", "bottom", "extent", "fill", "hexbin", "left"]}
+{"instance_id": "matplotlib__matplotlib-26208", "split": "verified_ood", "repo": "matplotlib/matplotlib", "lang": "python", "id_present": true, "matched": ["axes", "axis", "datalim", "replaced", "twin", "twinx"]}
+{"instance_id": "matplotlib__matplotlib-26291", "split": "verified_ood", "repo": "matplotlib/matplotlib", "lang": "python", "id_present": true, "matched": ["AnchoredLocatorBase", "__call__", "bbox", "bbox_canvas", "get_bbox", "height", "inset_axes", "inset_locator"]}
+{"instance_id": "matplotlib__matplotlib-26342", "split": "verified_ood", "repo": "matplotlib/matplotlib", "lang": "python", "id_present": true, "matched": ["get_paths", "paths", "set_paths"]}
+{"instance_id": "matplotlib__matplotlib-26466", "split": "verified_ood", "repo": "matplotlib/matplotlib", "lang": "python", "id_present": true, "matched": ["Annotation", "arrowprops", "xytext"]}
+{"instance_id": "mwaskom__seaborn-3069", "split": "verified_ood", "repo": "mwaskom/seaborn", "lang": "python", "id_present": true, "matched": ["Plotter", "_finalize_figure", "artist", "axis", "inverted", "plotter", "scale", "scales"]}
+{"instance_id": "mwaskom__seaborn-3187", "split": "verified_ood", "repo": "mwaskom/seaborn", "lang": "python", "id_present": true, "matched": ["axes", "color", "formatter", "labels", "load_dataset", "order", "scales", "scales.py"]}
+{"instance_id": "pallets__flask-5014", "split": "verified_ood", "repo": "pallets/flask", "lang": "python", "id_present": true, "matched": ["Blueprint", "blueprints"]}
+{"instance_id": "psf__requests-1142", "split": "verified_ood", "repo": "psf/requests", "lang": "python", "id_present": true, "matched": ["Request", "content", "header", "length"]}
+{"instance_id": "psf__requests-1724", "split": "verified_ood", "repo": "psf/requests", "lang": "python", "id_present": true, "matched": ["Session", "adapter", "headers", "method", "post", "prep", "request", "resp"]}
+{"instance_id": "psf__requests-1766", "split": "verified_ood", "repo": "psf/requests", "lang": "python", "id_present": true, "matched": ["auth"]}
+{"instance_id": "psf__requests-1921", "split": "verified_ood", "repo": "psf/requests", "lang": "python", "id_present": true, "matched": ["Session", "headers", "method", "send", "session"]}
+{"instance_id": "psf__requests-2931", "split": "verified_ood", "repo": "psf/requests", "lang": "python", "id_present": true, "matched": ["Request"]}
+{"instance_id": "psf__requests-5414", "split": "verified_ood", "repo": "psf/requests", "lang": "python", "id_present": true, "matched": ["encoding", "models.py"]}
+{"instance_id": "psf__requests-6028", "split": "verified_ood", "repo": "psf/requests", "lang": "python", "id_present": true, "matched": ["proxies", "proxy"]}
+{"instance_id": "pydata__xarray-2905", "split": "verified_ood", "repo": "pydata/xarray", "lang": "python", "id_present": true, "matched": ["Variable", "__setitem__", "array", "arrays", "axis", "dtype", "variable", "variable.py"]}
+{"instance_id": "pydata__xarray-3095", "split": "verified_ood", "repo": "pydata/xarray", "lang": "python", "id_present": true, "matched": ["IndexVariable", "array", "dimensions", "dtype", "indices", "variables"]}
+{"instance_id": "pydata__xarray-3151", "split": "verified_ood", "repo": "pydata/xarray", "lang": "python", "id_present": true, "matched": ["combine", "combine_by_coords", "indexes", "order"]}
+{"instance_id": "pydata__xarray-3305", "split": "verified_ood", "repo": "pydata/xarray", "lang": "python", "id_present": true, "matched": ["attrs", "dims", "keep_attrs", "order", "quantile"]}
+{"instance_id": "pydata__xarray-3677", "split": "verified_ood", "repo": "pydata/xarray", "lang": "python", "id_present": true, "matched": ["Dataset", "compat", "dataset", "dataset.py", "dimensions", "merge", "variables"]}
+{"instance_id": "pydata__xarray-3993", "split": "verified_ood", "repo": "pydata/xarray", "lang": "python", "id_present": true, "matched": ["DataArray", "Dataset", "coord", "coords", "dataarray", "dataset", "differentiate", "dims"]}
+{"instance_id": "pydata__xarray-4075", "split": "verified_ood", "repo": "pydata/xarray", "lang": "python", "id_present": true, "matched": ["Weighted", "mean", "sum_of_weights", "weighted"]}
+{"instance_id": "pydata__xarray-4356", "split": "verified_ood", "repo": "pydata/xarray", "lang": "python", "id_present": true, "matched": ["axis", "mask", "nanops", "nanops.py"]}
+{"instance_id": "pydata__xarray-4629", "split": "verified_ood", "repo": "pydata/xarray", "lang": "python", "id_present": true, "matched": ["attrs", "merge", "merge.py", "merged", "other"]}
+{"instance_id": "pydata__xarray-4687", "split": "verified_ood", "repo": "pydata/xarray", "lang": "python", "id_present": true, "matched": ["apply_ufunc", "array", "attrs", "keep_attrs", "order", "where"]}
+{"instance_id": "pydata__xarray-4695", "split": "verified_ood", "repo": "pydata/xarray", "lang": "python", "id_present": true, "matched": ["DataArray", "bfill", "coords", "dataarray", "dims", "ffill"]}
+{"instance_id": "pydata__xarray-4966", "split": "verified_ood", "repo": "pydata/xarray", "lang": "python", "id_present": true, "matched": ["SerializationWarning", "unsigned", "variables", "variables.py"]}
+{"instance_id": "pydata__xarray-6461", "split": "verified_ood", "repo": "pydata/xarray", "lang": "python", "id_present": true, "matched": ["apply_ufunc", "attrs", "keep_attrs", "where"]}
+{"instance_id": "pydata__xarray-6599", "split": "verified_ood", "repo": "pydata/xarray", "lang": "python", "id_present": true, "matched": ["array", "coords", "dims", "polyval"]}
+{"instance_id": "pydata__xarray-6721", "split": "verified_ood", "repo": "pydata/xarray", "lang": "python", "id_present": true, "matched": ["__array__", "__getitem__", "cftime", "chunks", "common.py", "dtype", "get_chunksizes", "indexer"]}
+{"instance_id": "pydata__xarray-6744", "split": "verified_ood", "repo": "pydata/xarray", "lang": "python", "id_present": true, "matched": ["DataArrayRolling", "Rolling", "dims", "mean", "rolling", "window", "windows"]}
+{"instance_id": "pydata__xarray-6938", "split": "verified_ood", "repo": "pydata/xarray", "lang": "python", "id_present": true, "matched": ["Coordinate", "Dataset", "Variable", "coord", "data_vars", "dataset", "dims", "rename_dims"]}
+{"instance_id": "pydata__xarray-6992", "split": "verified_ood", "repo": "pydata/xarray", "lang": "python", "id_present": true, "matched": ["DataVariables", "Dataset", "__len__", "_coord_names", "_variables", "breaks", "coords", "dataset"]}
+{"instance_id": "pydata__xarray-7229", "split": "verified_ood", "repo": "pydata/xarray", "lang": "python", "id_present": true, "matched": ["array", "attrs", "keep_attrs", "where"]}
+{"instance_id": "pydata__xarray-7233", "split": "verified_ood", "repo": "pydata/xarray", "lang": "python", "id_present": true, "matched": ["Coarsen", "construct", "dataset", "dims"]}
+{"instance_id": "pydata__xarray-7393", "split": "verified_ood", "repo": "pydata/xarray", "lang": "python", "id_present": true, "matched": ["array", "dtype", "indexes"]}
+{"instance_id": "pylint-dev__pylint-4551", "split": "verified_ood", "repo": "pylint-dev/pylint", "lang": "python", "id_present": true, "matched": ["current"]}
+{"instance_id": "pylint-dev__pylint-4604", "split": "verified_ood", "repo": "pylint-dev/pylint", "lang": "python", "id_present": true, "matched": ["module"]}
+{"instance_id": "pylint-dev__pylint-4661", "split": "verified_ood", "repo": "pylint-dev/pylint", "lang": "python", "id_present": false, "matched": []}
+{"instance_id": "pylint-dev__pylint-4970", "split": "verified_ood", "repo": "pylint-dev/pylint", "lang": "python", "id_present": true, "matched": ["duplicate"]}
+{"instance_id": "pylint-dev__pylint-6386", "split": "verified_ood", "repo": "pylint-dev/pylint", "lang": "python", "id_present": true, "matched": ["argument", "help", "option", "version"]}
+{"instance_id": "pylint-dev__pylint-6528", "split": "verified_ood", "repo": "pylint-dev/pylint", "lang": "python", "id_present": true, "matched": ["module"]}
+{"instance_id": "pylint-dev__pylint-6903", "split": "verified_ood", "repo": "pylint-dev/pylint", "lang": "python", "id_present": true, "matched": ["_query_cpu", "exit", "linter", "multiprocessing", "run.py"]}
+{"instance_id": "pylint-dev__pylint-7277", "split": "verified_ood", "repo": "pylint-dev/pylint", "lang": "python", "id_present": true, "matched": ["__init__.py", "version"]}
+{"instance_id": "pylint-dev__pylint-8898", "split": "verified_ood", "repo": "pylint-dev/pylint", "lang": "python", "id_present": true, "matched": ["__init__.py", "_regexp_csv_transfomer", "argument", "argument.py", "module", "patterns", "version"]}
+{"instance_id": "pytest-dev__pytest-10051", "split": "verified_ood", "repo": "pytest-dev/pytest", "lang": "python", "id_present": true, "matched": ["caplog", "get_records", "logging", "logging.py", "records"]}
+{"instance_id": "pytest-dev__pytest-10081", "split": "verified_ood", "repo": "pytest-dev/pytest", "lang": "python", "id_present": true, "matched": ["skipped", "teardown", "traceback", "unittest"]}
+{"instance_id": "pytest-dev__pytest-10356", "split": "verified_ood", "repo": "pytest-dev/pytest", "lang": "python", "id_present": true, "matched": ["Mark", "mark", "marker", "marks"]}
+{"instance_id": "pytest-dev__pytest-5262", "split": "verified_ood", "repo": "pytest-dev/pytest", "lang": "python", "id_present": true, "matched": ["EncodedFile", "capture", "capture.py", "encoding"]}
+{"instance_id": "pytest-dev__pytest-5631", "split": "verified_ood", "repo": "pytest-dev/pytest", "lang": "python", "id_present": true, "matched": ["arg_names", "compat", "compat.py", "function", "getfuncargnames", "num_mock_patch_args", "patchings", "sentinels"]}
+{"instance_id": "pytest-dev__pytest-5787", "split": "verified_ood", "repo": "pytest-dev/pytest", "lang": "python", "id_present": true, "matched": ["when"]}
+{"instance_id": "pytest-dev__pytest-5809", "split": "verified_ood", "repo": "pytest-dev/pytest", "lang": "python", "id_present": true, "matched": ["pastebin", "pastebin.py"]}
+{"instance_id": "pytest-dev__pytest-5840", "split": "verified_ood", "repo": "pytest-dev/pytest", "lang": "python", "id_present": false, "matched": []}
+{"instance_id": "pytest-dev__pytest-6197", "split": "verified_ood", "repo": "pytest-dev/pytest", "lang": "python", "id_present": true, "matched": ["Module", "Package", "code", "collect", "module", "python", "session"]}
+{"instance_id": "pytest-dev__pytest-6202", "split": "verified_ood", "repo": "pytest-dev/pytest", "lang": "python", "id_present": true, "matched": ["code", "getmodpath", "modpath", "parametrize", "python", "python.py", "reportinfo"]}
+{"instance_id": "pytest-dev__pytest-7205", "split": "verified_ood", "repo": "pytest-dev/pytest", "lang": "python", "id_present": true, "matched": ["_show_fixture_action", "capman", "deps", "pytest_fixture_setup", "setuponly", "setuponly.py"]}
+{"instance_id": "pytest-dev__pytest-7236", "split": "verified_ood", "repo": "pytest-dev/pytest", "lang": "python", "id_present": true, "matched": ["skipped", "teardown", "traceback", "unittest"]}
+{"instance_id": "pytest-dev__pytest-7324", "split": "verified_ood", "repo": "pytest-dev/pytest", "lang": "python", "id_present": true, "matched": ["Expression", "compile", "expression"]}
+{"instance_id": "pytest-dev__pytest-7521", "split": "verified_ood", "repo": "pytest-dev/pytest", "lang": "python", "id_present": true, "matched": ["CaptureFixture", "capfd", "capture", "readouterr"]}
+{"instance_id": "pytest-dev__pytest-7571", "split": "verified_ood", "repo": "pytest-dev/pytest", "lang": "python", "id_present": true, "matched": ["caplog", "handler", "logging", "set_level"]}
+{"instance_id": "pytest-dev__pytest-7982", "split": "verified_ood", "repo": "pytest-dev/pytest", "lang": "python", "id_present": false, "matched": []}
+{"instance_id": "pytest-dev__pytest-8399", "split": "verified_ood", "repo": "pytest-dev/pytest", "lang": "python", "id_present": true, "matched": ["Class", "available", "code", "fixture", "scope", "unittest", "unittest.py"]}
+{"instance_id": "scikit-learn__scikit-learn-10844", "split": "verified_ood", "repo": "scikit-learn/scikit-learn", "lang": "python", "id_present": true, "matched": ["fowlkes_mallows_score", "supervised", "supervised.py"]}
+{"instance_id": "scikit-learn__scikit-learn-10908", "split": "verified_ood", "repo": "scikit-learn/scikit-learn", "lang": "python", "id_present": true, "matched": ["CountVectorizer", "_validate_vocabulary", "get_feature_names", "text", "transform", "vocabulary"]}
+{"instance_id": "scikit-learn__scikit-learn-11310", "split": "verified_ood", "repo": "scikit-learn/scikit-learn", "lang": "python", "id_present": true, "matched": ["BaseSearchCV", "GridSearchCV", "estimator", "param_grid", "score"]}
+{"instance_id": "scikit-learn__scikit-learn-11578", "split": "verified_ood", "repo": "scikit-learn/scikit-learn", "lang": "python", "id_present": true, "matched": ["LogisticRegression", "LogisticRegressionCV", "X_test", "_log_reg_scoring_path", "coefs", "decision", "fit_intercept", "folds"]}
+{"instance_id": "scikit-learn__scikit-learn-12585", "split": "verified_ood", "repo": "scikit-learn/scikit-learn", "lang": "python", "id_present": true, "matched": ["base.py", "get_params", "new_object_params", "parameters"]}
+{"instance_id": "scikit-learn__scikit-learn-12682", "split": "verified_ood", "repo": "scikit-learn/scikit-learn", "lang": "python", "id_present": true, "matched": ["SparseCoder", "plot_sparse_coding", "plot_sparse_coding.py"]}
+{"instance_id": "scikit-learn__scikit-learn-12973", "split": "verified_ood", "repo": "scikit-learn/scikit-learn", "lang": "python", "id_present": true, "matched": ["LassoLarsIC", "least_angle", "least_angle.py"]}
+{"instance_id": "scikit-learn__scikit-learn-13124", "split": "verified_ood", "repo": "scikit-learn/scikit-learn", "lang": "python", "id_present": true, "matched": ["StratifiedKFold", "n_splits", "random_state", "shuffle", "split"]}
+{"instance_id": "scikit-learn__scikit-learn-13135", "split": "verified_ood", "repo": "scikit-learn/scikit-learn", "lang": "python", "id_present": true, "matched": ["KBinsDiscretizer", "_discretization", "_discretization.py", "atol", "bin_edges", "centers", "n_bins", "rtol"]}
+{"instance_id": "scikit-learn__scikit-learn-13328", "split": "verified_ood", "repo": "scikit-learn/scikit-learn", "lang": "python", "id_present": true, "matched": ["HuberRegressor", "X_non_outliers", "_huber_loss_and_gradient", "bounds", "grad", "huber", "huber.py", "loss"]}
+{"instance_id": "scikit-learn__scikit-learn-14053", "split": "verified_ood", "repo": "scikit-learn/scikit-learn", "lang": "python", "id_present": true, "matched": ["export", "export_text", "feature"]}
+{"instance_id": "scikit-learn__scikit-learn-14141", "split": "verified_ood", "repo": "scikit-learn/scikit-learn", "lang": "python", "id_present": true, "matched": ["show_versions"]}
+{"instance_id": "scikit-learn__scikit-learn-14496", "split": "verified_ood", "repo": "scikit-learn/scikit-learn", "lang": "python", "id_present": true, "matched": ["OPTICS", "compute_optics_graph", "min_samples", "n_samples", "nbrs", "optics_", "optics_.py"]}
+{"instance_id": "scikit-learn__scikit-learn-14629", "split": "verified_ood", "repo": "scikit-learn/scikit-learn", "lang": "python", "id_present": true, "matched": ["MultiOutputClassifier", "estimator", "multioutput", "predict_proba"]}
+{"instance_id": "scikit-learn__scikit-learn-14710", "split": "verified_ood", "repo": "scikit-learn/scikit-learn", "lang": "python", "id_present": true, "matched": ["BaseHistGradientBoosting", "HistGradientBoostingClassifier", "X_binned_small_train", "X_binned_train", "X_binned_val", "_check_early_stopping_scorer", "_get_small_trainset", "begin_at_stage"]}
+{"instance_id": "scikit-learn__scikit-learn-15100", "split": "verified_ood", "repo": "scikit-learn/scikit-learn", "lang": "python", "id_present": true, "matched": ["CountVectorizer", "normalized", "strip_accents", "strip_accents_unicode", "text"]}
+{"instance_id": "scikit-learn__scikit-learn-25102", "split": "verified_ood", "repo": "scikit-learn/scikit-learn", "lang": "python", "id_present": true, "matched": ["columns", "fit_transform", "transform"]}
+{"instance_id": "scikit-learn__scikit-learn-25232", "split": "verified_ood", "repo": "scikit-learn/scikit-learn", "lang": "python", "id_present": true, "matched": ["IterativeImputer"]}
+{"instance_id": "scikit-learn__scikit-learn-25931", "split": "verified_ood", "repo": "scikit-learn/scikit-learn", "lang": "python", "id_present": true, "matched": ["IsolationForest", "_iforest", "_iforest.py", "predict"]}
+{"instance_id": "scikit-learn__scikit-learn-25973", "split": "verified_ood", "repo": "scikit-learn/scikit-learn", "lang": "python", "id_present": true, "matched": ["SequentialFeatureSelector", "scores"]}
+{"instance_id": "scikit-learn__scikit-learn-26194", "split": "verified_ood", "repo": "scikit-learn/scikit-learn", "lang": "python", "id_present": true, "matched": ["_ranking", "_ranking.py", "roc_curve", "threshold", "thresholds", "y_score", "y_true"]}
+{"instance_id": "scikit-learn__scikit-learn-26323", "split": "verified_ood", "repo": "scikit-learn/scikit-learn", "lang": "python", "id_present": true, "matched": ["ColumnTransformer", "_column_transformer", "_column_transformer.py", "fit_transform", "make_column_selector", "make_column_transformer", "set_output", "transform"]}
+{"instance_id": "scikit-learn__scikit-learn-9288", "split": "verified_ood", "repo": "scikit-learn/scikit-learn", "lang": "python", "id_present": true, "matched": ["KMeans", "centers", "fit_transform", "inertia", "n_samples", "random_state"]}
+{"instance_id": "sphinx-doc__sphinx-10323", "split": "verified_ood", "repo": "sphinx-doc/sphinx", "lang": "python", "id_present": true, "matched": ["LiteralInclude", "append", "code", "language", "prepend"]}
+{"instance_id": "sphinx-doc__sphinx-10435", "split": "verified_ood", "repo": "sphinx-doc/sphinx", "lang": "python", "id_present": true, "matched": ["context", "latex"]}
+{"instance_id": "sphinx-doc__sphinx-10449", "split": "verified_ood", "repo": "sphinx-doc/sphinx", "lang": "python", "id_present": false, "matched": []}
+{"instance_id": "sphinx-doc__sphinx-10466", "split": "verified_ood", "repo": "sphinx-doc/sphinx", "lang": "python", "id_present": true, "matched": ["Catalog", "Message", "build", "catalog", "context", "gettext", "gettext.py", "uuids"]}
+{"instance_id": "sphinx-doc__sphinx-10614", "split": "verified_ood", "repo": "sphinx-doc/sphinx", "lang": "python", "id_present": true, "matched": ["inheritance_diagram"]}
+{"instance_id": "sphinx-doc__sphinx-10673", "split": "verified_ood", "repo": "sphinx-doc/sphinx", "lang": "python", "id_present": true, "matched": ["Include", "TocTree", "caption", "maxdepth", "reference", "toctree"]}
+{"instance_id": "sphinx-doc__sphinx-11510", "split": "verified_ood", "repo": "sphinx-doc/sphinx", "lang": "python", "id_present": true, "matched": ["Include", "docname", "title"]}
+{"instance_id": "sphinx-doc__sphinx-7440", "split": "verified_ood", "repo": "sphinx-doc/sphinx", "lang": "python", "id_present": true, "matched": ["Glossary", "term"]}
+{"instance_id": "sphinx-doc__sphinx-7454", "split": "verified_ood", "repo": "sphinx-doc/sphinx", "lang": "python", "id_present": true, "matched": ["last", "python", "title"]}
+{"instance_id": "sphinx-doc__sphinx-7462", "split": "verified_ood", "repo": "sphinx-doc/sphinx", "lang": "python", "id_present": true, "matched": ["module", "python", "python.py", "text", "tree", "unparse"]}
+{"instance_id": "sphinx-doc__sphinx-7590", "split": "verified_ood", "repo": "sphinx-doc/sphinx", "lang": "python", "id_present": true, "matched": ["constexpr", "cpp.py", "inline"]}
+{"instance_id": "sphinx-doc__sphinx-7748", "split": "verified_ood", "repo": "sphinx-doc/sphinx", "lang": "python", "id_present": true, "matched": ["classes", "docstring"]}
+{"instance_id": "sphinx-doc__sphinx-7757", "split": "verified_ood", "repo": "sphinx-doc/sphinx", "lang": "python", "id_present": false, "matched": []}
+{"instance_id": "sphinx-doc__sphinx-7889", "split": "verified_ood", "repo": "sphinx-doc/sphinx", "lang": "python", "id_present": true, "matched": ["_make_subclass", "mock"]}
+{"instance_id": "sphinx-doc__sphinx-7910", "split": "verified_ood", "repo": "sphinx-doc/sphinx", "lang": "python", "id_present": true, "matched": ["cls_is_owner", "qualname"]}
+{"instance_id": "sphinx-doc__sphinx-7985", "split": "verified_ood", "repo": "sphinx-doc/sphinx", "lang": "python", "id_present": true, "matched": ["done", "found", "linkcheck"]}
+{"instance_id": "sphinx-doc__sphinx-8035", "split": "verified_ood", "repo": "sphinx-doc/sphinx", "lang": "python", "id_present": true, "matched": ["members", "module"]}
+{"instance_id": "sphinx-doc__sphinx-8056", "split": "verified_ood", "repo": "sphinx-doc/sphinx", "lang": "python", "id_present": true, "matched": ["docstring"]}
+{"instance_id": "sphinx-doc__sphinx-8120", "split": "verified_ood", "repo": "sphinx-doc/sphinx", "lang": "python", "id_present": true, "matched": ["Sphinx", "language", "locale_dirs"]}
+{"instance_id": "sphinx-doc__sphinx-8265", "split": "verified_ood", "repo": "sphinx-doc/sphinx", "lang": "python", "id_present": false, "matched": []}
+{"instance_id": "sphinx-doc__sphinx-8269", "split": "verified_ood", "repo": "sphinx-doc/sphinx", "lang": "python", "id_present": true, "matched": ["anchor", "code", "found", "linkcheck"]}
+{"instance_id": "sphinx-doc__sphinx-8459", "split": "verified_ood", "repo": "sphinx-doc/sphinx", "lang": "python", "id_present": true, "matched": ["annotations"]}
+{"instance_id": "sphinx-doc__sphinx-8475", "split": "verified_ood", "repo": "sphinx-doc/sphinx", "lang": "python", "id_present": true, "matched": ["linkcheck"]}
+{"instance_id": "sphinx-doc__sphinx-8548", "split": "verified_ood", "repo": "sphinx-doc/sphinx", "lang": "python", "id_present": true, "matched": ["docstring", "members", "namespace"]}
+{"instance_id": "sphinx-doc__sphinx-8551", "split": "verified_ood", "repo": "sphinx-doc/sphinx", "lang": "python", "id_present": true, "matched": ["fields", "module", "modules", "roles", "target", "xrefs"]}
+{"instance_id": "sphinx-doc__sphinx-8593", "split": "verified_ood", "repo": "sphinx-doc/sphinx", "lang": "python", "id_present": true, "matched": ["members"]}
+{"instance_id": "sphinx-doc__sphinx-8621", "split": "verified_ood", "repo": "sphinx-doc/sphinx", "lang": "python", "id_present": false, "matched": []}
+{"instance_id": "sphinx-doc__sphinx-8638", "split": "verified_ood", "repo": "sphinx-doc/sphinx", "lang": "python", "id_present": true, "matched": ["classes", "other", "python", "tree"]}
+{"instance_id": "sphinx-doc__sphinx-9229", "split": "verified_ood", "repo": "sphinx-doc/sphinx", "lang": "python", "id_present": true, "matched": ["EMPTY", "docstring", "docstrings", "signature"]}
+{"instance_id": "sphinx-doc__sphinx-9230", "split": "verified_ood", "repo": "sphinx-doc/sphinx", "lang": "python", "id_present": false, "matched": []}
+{"instance_id": "sphinx-doc__sphinx-9258", "split": "verified_ood", "repo": "sphinx-doc/sphinx", "lang": "python", "id_present": true, "matched": ["text"]}
+{"instance_id": "sphinx-doc__sphinx-9281", "split": "verified_ood", "repo": "sphinx-doc/sphinx", "lang": "python", "id_present": true, "matched": ["function", "signature"]}
+{"instance_id": "sphinx-doc__sphinx-9320", "split": "verified_ood", "repo": "sphinx-doc/sphinx", "lang": "python", "id_present": true, "matched": ["EXTENSIONS", "prompt", "quickstart"]}
+{"instance_id": "sphinx-doc__sphinx-9367", "split": "verified_ood", "repo": "sphinx-doc/sphinx", "lang": "python", "id_present": false, "matched": []}
+{"instance_id": "sphinx-doc__sphinx-9461", "split": "verified_ood", "repo": "sphinx-doc/sphinx", "lang": "python", "id_present": true, "matched": ["__annotations__", "__module__", "__qualname__", "code", "docstring", "method", "object", "other"]}
+{"instance_id": "sphinx-doc__sphinx-9591", "split": "verified_ood", "repo": "sphinx-doc/sphinx", "lang": "python", "id_present": true, "matched": ["annotations", "python"]}
+{"instance_id": "sphinx-doc__sphinx-9602", "split": "verified_ood", "repo": "sphinx-doc/sphinx", "lang": "python", "id_present": true, "matched": ["python", "tree"]}
+{"instance_id": "sphinx-doc__sphinx-9658", "split": "verified_ood", "repo": "sphinx-doc/sphinx", "lang": "python", "id_present": false, "matched": []}
+{"instance_id": "sphinx-doc__sphinx-9673", "split": "verified_ood", "repo": "sphinx-doc/sphinx", "lang": "python", "id_present": false, "matched": []}
+{"instance_id": "sphinx-doc__sphinx-9698", "split": "verified_ood", "repo": "sphinx-doc/sphinx", "lang": "python", "id_present": true, "matched": ["python"]}
+{"instance_id": "sphinx-doc__sphinx-9711", "split": "verified_ood", "repo": "sphinx-doc/sphinx", "lang": "python", "id_present": true, "matched": ["Extension", "extension"]}
+{"instance_id": "sympy__sympy-11618", "split": "verified_ood", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["Point", "distance", "point", "points"]}
+{"instance_id": "sympy__sympy-12096", "split": "verified_ood", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["Function", "Lambda", "_eval_evalf", "evalf", "evaluate", "function", "point"]}
+{"instance_id": "sympy__sympy-12489", "split": "verified_ood", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["Perm", "Permutation", "__new__", "_af_new", "done", "first", "perm"]}
+{"instance_id": "sympy__sympy-13091", "split": "verified_ood", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["Basic", "__eq__", "__ge__", "__lt__", "basic", "basic.py", "method", "other"]}
+{"instance_id": "sympy__sympy-13372", "split": "verified_ood", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["evalf", "evalf.py", "evalf_mul", "evalf_table", "func", "imprec", "last", "prec"]}
+{"instance_id": "sympy__sympy-13551", "split": "verified_ood", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["Product", "doit", "product"]}
+{"instance_id": "sympy__sympy-13615", "split": "verified_ood", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["Complement", "FiniteSet", "Interval", "complement"]}
+{"instance_id": "sympy__sympy-13757", "split": "verified_ood", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["Poly", "domain", "poly"]}
+{"instance_id": "sympy__sympy-13798", "split": "verified_ood", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["latex", "mul_symbol", "symbol"]}
+{"instance_id": "sympy__sympy-13852", "split": "verified_ood", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["polylog"]}
+{"instance_id": "sympy__sympy-13877", "split": "verified_ood", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["_eval_det_bareiss", "_eval_determinant", "_handle_creation_inputs", "bareiss", "cols", "doit", "entry", "flat_list"]}
+{"instance_id": "sympy__sympy-13878", "split": "verified_ood", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["Arcsin", "Dagum", "Erlang", "Frechet", "Gamma", "GammaInverse", "Kumaraswamy", "Laplace"]}
+{"instance_id": "sympy__sympy-13974", "split": "verified_ood", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["TensorProduct", "tensor_product_simp", "tensorproduct"]}
+{"instance_id": "sympy__sympy-14248", "split": "verified_ood", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["latex", "pprint", "pretty"]}
+{"instance_id": "sympy__sympy-14531", "split": "verified_ood", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["StrPrinter", "sstr"]}
+{"instance_id": "sympy__sympy-14711", "split": "verified_ood", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["Vector", "__add__", "_check_vector", "other", "vector", "vector.py"]}
+{"instance_id": "sympy__sympy-14976", "split": "verified_ood", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["PREC", "modules"]}
+{"instance_id": "sympy__sympy-15017", "split": "verified_ood", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["array"]}
+{"instance_id": "sympy__sympy-15349", "split": "verified_ood", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["Quaternion", "quaternion", "quaternion.py", "to_rotation_matrix"]}
+{"instance_id": "sympy__sympy-15599", "split": "verified_ood", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["both_l", "doit", "mod.py", "non_mod", "non_mod_l"]}
+{"instance_id": "sympy__sympy-15809", "split": "verified_ood", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["zero"]}
+{"instance_id": "sympy__sympy-15875", "split": "verified_ood", "repo": "sympy/sympy", "lang": "python", "id_present": false, "matched": []}
+{"instance_id": "sympy__sympy-15976", "split": "verified_ood", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["mathML", "mathml"]}
+{"instance_id": "sympy__sympy-16450", "split": "verified_ood", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["other", "posify"]}
+{"instance_id": "sympy__sympy-16597", "split": "verified_ood", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["even", "finite", "is_finite"]}
+{"instance_id": "sympy__sympy-16766", "split": "verified_ood", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["PythonCodePrinter", "pycode"]}
+{"instance_id": "sympy__sympy-16886", "split": "verified_ood", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["crypto", "mapping"]}
+{"instance_id": "sympy__sympy-17318", "split": "verified_ood", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["_split_gcd", "_sqrt_match", "_sqrtdenest0", "_sqrtdenest1", "expr", "radsimp", "radsimp.py", "split_surds"]}
+{"instance_id": "sympy__sympy-18211", "split": "verified_ood", "repo": "sympy/sympy", "lang": "python", "id_present": false, "matched": []}
+{"instance_id": "sympy__sympy-18763", "split": "verified_ood", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["latex", "left", "right", "subs"]}
+{"instance_id": "sympy__sympy-19040", "split": "verified_ood", "repo": "sympy/sympy", "lang": "python", "id_present": false, "matched": []}
+{"instance_id": "sympy__sympy-19346", "split": "verified_ood", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["srepr"]}
+{"instance_id": "sympy__sympy-19495", "split": "verified_ood", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["ConditionSet", "conditionset"]}
+{"instance_id": "sympy__sympy-19637", "split": "verified_ood", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["expr", "kern", "kernS", "sympify"]}
+{"instance_id": "sympy__sympy-19783", "split": "verified_ood", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["Dagger", "IdentityOperator", "Operator", "dagger", "operator"]}
+{"instance_id": "sympy__sympy-19954", "split": "verified_ood", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["PermutationGroup", "blocks", "minimal_blocks", "num_blocks", "perm_groups", "perm_groups.py", "sylow_subgroup"]}
+{"instance_id": "sympy__sympy-20428", "split": "verified_ood", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["as_expr", "zero"]}
+{"instance_id": "sympy__sympy-20438", "split": "verified_ood", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["Equality", "Relational", "_eval_simplify", "equals", "relational", "relational.py"]}
+{"instance_id": "sympy__sympy-20801", "split": "verified_ood", "repo": "sympy/sympy", "lang": "python", "id_present": false, "matched": []}
+{"instance_id": "sympy__sympy-20916", "split": "verified_ood", "repo": "sympy/sympy", "lang": "python", "id_present": false, "matched": []}
+{"instance_id": "sympy__sympy-21596", "split": "verified_ood", "repo": "sympy/sympy", "lang": "python", "id_present": false, "matched": []}
+{"instance_id": "sympy__sympy-21930", "split": "verified_ood", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["Commutator", "Dagger", "dagger", "left", "right", "secondquant", "symbol"]}
+{"instance_id": "sympy__sympy-22080", "split": "verified_ood", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["expr"]}
+{"instance_id": "sympy__sympy-22456", "split": "verified_ood", "repo": "sympy/sympy", "lang": "python", "id_present": false, "matched": []}
+{"instance_id": "sympy__sympy-22914", "split": "verified_ood", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["PythonCodePrinter", "pycode"]}
+{"instance_id": "sympy__sympy-23413", "split": "verified_ood", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["hermite_normal_form", "rows"]}
+{"instance_id": "sympy__sympy-23534", "split": "verified_ood", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["Symbol", "symbol", "symbols"]}
+{"instance_id": "sympy__sympy-23824", "split": "verified_ood", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["GammaMatrix", "LorentzIndex", "gamma_matrices", "gamma_trace", "kahane_simplify"]}
+{"instance_id": "sympy__sympy-23950", "split": "verified_ood", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["Contains", "as_set", "contains", "eval"]}
+{"instance_id": "sympy__sympy-24443", "split": "verified_ood", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["_check_homomorphism", "_image", "generators", "gens", "homomorphism", "homomorphisms", "homomorphisms.py", "images"]}
+{"instance_id": "sympy__sympy-24539", "split": "verified_ood", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["PolyElement", "as_expr", "polys", "ring", "rings", "rings.py", "symbols"]}
+{"instance_id": "sympy__sympy-24562", "split": "verified_ood", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["Rational"]}
+{"instance_id": "sympy__sympy-24661", "split": "verified_ood", "repo": "sympy/sympy", "lang": "python", "id_present": true, "matched": ["parse_expr"]}
+{"instance_id": "BurntSushi__ripgrep-1294", "split": "multiswe", "repo": "BurntSushi/ripgrep", "lang": "rust", "id_present": false, "matched": []}
+{"instance_id": "BurntSushi__ripgrep-1367", "split": "multiswe", "repo": "BurntSushi/ripgrep", "lang": "rust", "id_present": true, "matched": ["literal", "literal.rs"]}
+{"instance_id": "BurntSushi__ripgrep-1642", "split": "multiswe", "repo": "BurntSushi/ripgrep", "lang": "rust", "id_present": true, "matched": ["BINARY", "context"]}
+{"instance_id": "BurntSushi__ripgrep-1980", "split": "multiswe", "repo": "BurntSushi/ripgrep", "lang": "rust", "id_present": true, "matched": ["USAGE", "patterns", "regex", "specified", "using"]}
+{"instance_id": "BurntSushi__ripgrep-2209", "split": "multiswe", "repo": "BurntSushi/ripgrep", "lang": "rust", "id_present": true, "matched": ["only", "that"]}
+{"instance_id": "BurntSushi__ripgrep-2295", "split": "multiswe", "repo": "BurntSushi/ripgrep", "lang": "rust", "id_present": true, "matched": ["Ignore", "IgnoreMatch", "gitignore", "hidden", "ignore"]}
+{"instance_id": "BurntSushi__ripgrep-2488", "split": "multiswe", "repo": "BurntSushi/ripgrep", "lang": "rust", "id_present": true, "matched": ["patterns"]}
+{"instance_id": "BurntSushi__ripgrep-2576", "split": "multiswe", "repo": "BurntSushi/ripgrep", "lang": "rust", "id_present": true, "matched": ["regex", "word"]}
+{"instance_id": "BurntSushi__ripgrep-2610", "split": "multiswe", "repo": "BurntSushi/ripgrep", "lang": "rust", "id_present": true, "matched": ["paths"]}
+{"instance_id": "BurntSushi__ripgrep-2626", "split": "multiswe", "repo": "BurntSushi/ripgrep", "lang": "rust", "id_present": true, "matched": ["ALLOC", "actual", "build", "main.rs", "stdout", "try_main", "version"]}
+{"instance_id": "BurntSushi__ripgrep-454", "split": "multiswe", "repo": "BurntSushi/ripgrep", "lang": "rust", "id_present": true, "matched": ["matched"]}
+{"instance_id": "BurntSushi__ripgrep-723", "split": "multiswe", "repo": "BurntSushi/ripgrep", "lang": "rust", "id_present": true, "matched": ["text"]}
+{"instance_id": "BurntSushi__ripgrep-727", "split": "multiswe", "repo": "BurntSushi/ripgrep", "lang": "rust", "id_present": false, "matched": []}
+{"instance_id": "BurntSushi__ripgrep-954", "split": "multiswe", "repo": "BurntSushi/ripgrep", "lang": "rust", "id_present": false, "matched": []}
+{"instance_id": "cli__cli-10009", "split": "multiswe", "repo": "cli/cli", "lang": "go", "id_present": true, "matched": ["Download", "download"]}
+{"instance_id": "cli__cli-10016", "split": "multiswe", "repo": "cli/cli", "lang": "go", "id_present": true, "matched": ["checks"]}
+{"instance_id": "cli__cli-10043", "split": "multiswe", "repo": "cli/cli", "lang": "go", "id_present": true, "matched": ["Repo", "Steps", "codespace"]}
+{"instance_id": "cli__cli-10048", "split": "multiswe", "repo": "cli/cli", "lang": "go", "id_present": true, "matched": ["browser", "edit"]}
+{"instance_id": "cli__cli-10072", "split": "multiswe", "repo": "cli/cli", "lang": "go", "id_present": true, "matched": ["merge"]}
+{"instance_id": "cli__cli-10074", "split": "multiswe", "repo": "cli/cli", "lang": "go", "id_present": true, "matched": ["merge"]}
+{"instance_id": "cli__cli-10078", "split": "multiswe", "repo": "cli/cli", "lang": "go", "id_present": true, "matched": ["finder", "finder.go"]}
+{"instance_id": "cli__cli-10124", "split": "multiswe", "repo": "cli/cli", "lang": "go", "id_present": true, "matched": ["autolink", "http", "list.go", "repo"]}
+{"instance_id": "cli__cli-10139", "split": "multiswe", "repo": "cli/cli", "lang": "go", "id_present": true, "matched": ["edit"]}
+{"instance_id": "cli__cli-10154", "split": "multiswe", "repo": "cli/cli", "lang": "go", "id_present": true, "matched": ["Gist"]}
+{"instance_id": "cli__cli-10158", "split": "multiswe", "repo": "cli/cli", "lang": "go", "id_present": true, "matched": ["fork", "fork.go"]}
+{"instance_id": "cli__cli-10180", "split": "multiswe", "repo": "cli/cli", "lang": "go", "id_present": true, "matched": ["autolink", "http"]}
+{"instance_id": "cli__cli-10239", "split": "multiswe", "repo": "cli/cli", "lang": "go", "id_present": true, "matched": ["NewCmdExtension", "extension", "extension.go"]}
+{"instance_id": "cli__cli-10329", "split": "multiswe", "repo": "cli/cli", "lang": "go", "id_present": true, "matched": ["Project", "Projects"]}
+{"instance_id": "cli__cli-10354", "split": "multiswe", "repo": "cli/cli", "lang": "go", "id_present": false, "matched": []}
+{"instance_id": "cli__cli-10362", "split": "multiswe", "repo": "cli/cli", "lang": "go", "id_present": true, "matched": ["autolink", "delete.go", "http"]}
+{"instance_id": "cli__cli-10363", "split": "multiswe", "repo": "cli/cli", "lang": "go", "id_present": true, "matched": ["edit", "edit.go"]}
+{"instance_id": "cli__cli-10364", "split": "multiswe", "repo": "cli/cli", "lang": "go", "id_present": true, "matched": ["rename"]}
+{"instance_id": "cli__cli-10388", "split": "multiswe", "repo": "cli/cli", "lang": "go", "id_present": false, "matched": []}
+{"instance_id": "cli__cli-9866", "split": "multiswe", "repo": "cli/cli", "lang": "go", "id_present": true, "matched": ["extension"]}
+{"instance_id": "cli__cli-9868", "split": "multiswe", "repo": "cli/cli", "lang": "go", "id_present": true, "matched": ["checkout"]}
+{"instance_id": "cli__cli-9933", "split": "multiswe", "repo": "cli/cli", "lang": "go", "id_present": true, "matched": ["Install", "command"]}
+{"instance_id": "cli__cli-9934", "split": "multiswe", "repo": "cli/cli", "lang": "go", "id_present": true, "matched": ["Extension", "Upgrade", "extension", "help_topic", "help_topic.go", "root"]}
+{"instance_id": "cli__cli-9938", "split": "multiswe", "repo": "cli/cli", "lang": "go", "id_present": false, "matched": []}
+{"instance_id": "cli__cli-9983", "split": "multiswe", "repo": "cli/cli", "lang": "go", "id_present": true, "matched": ["fork"]}
+{"instance_id": "darkreader__darkreader-6747", "split": "multiswe", "repo": "darkreader/darkreader", "lang": "ts", "id_present": true, "matched": ["domain", "dynamic-theme.ts", "fixes", "length", "sites"]}
+{"instance_id": "darkreader__darkreader-7241", "split": "multiswe", "repo": "darkreader/darkreader", "lang": "ts", "id_present": true, "matched": ["delimiterRegex", "domainPatterns", "getSitesFixesFor", "indexSitesFixesConfig"]}
+{"instance_id": "grpc__grpc-go-2371", "split": "multiswe", "repo": "grpc/grpc-go", "lang": "go", "id_present": true, "matched": ["ClientConn", "clientconn", "clientconn.go", "handleResolvedAddrs", "handleServiceConfig"]}
+{"instance_id": "grpc__grpc-go-2629", "split": "multiswe", "repo": "grpc/grpc-go", "lang": "go", "id_present": true, "matched": ["WithDialer", "withContextDialer"]}
+{"instance_id": "grpc__grpc-go-2630", "split": "multiswe", "repo": "grpc/grpc-go", "lang": "go", "id_present": true, "matched": ["grpclb"]}
+{"instance_id": "grpc__grpc-go-2631", "split": "multiswe", "repo": "grpc/grpc-go", "lang": "go", "id_present": true, "matched": ["drop", "grpclb"]}
+{"instance_id": "grpc__grpc-go-2735", "split": "multiswe", "repo": "grpc/grpc-go", "lang": "go", "id_present": true, "matched": ["Backoff", "BackoffConfig", "Exponential", "backoff"]}
+{"instance_id": "grpc__grpc-go-2744", "split": "multiswe", "repo": "grpc/grpc-go", "lang": "go", "id_present": true, "matched": ["NewTLS", "credentials", "credentials.go"]}
+{"instance_id": "grpc__grpc-go-2760", "split": "multiswe", "repo": "grpc/grpc-go", "lang": "go", "id_present": false, "matched": []}
+{"instance_id": "grpc__grpc-go-2932", "split": "multiswe", "repo": "grpc/grpc-go", "lang": "go", "id_present": false, "matched": []}
+{"instance_id": "grpc__grpc-go-2951", "split": "multiswe", "repo": "grpc/grpc-go", "lang": "go", "id_present": true, "matched": ["ClientConn", "Resolver", "clientconn", "resolver"]}
+{"instance_id": "grpc__grpc-go-2996", "split": "multiswe", "repo": "grpc/grpc-go", "lang": "go", "id_present": true, "matched": ["isRunningOnGCP"]}
+{"instance_id": "grpc__grpc-go-3119", "split": "multiswe", "repo": "grpc/grpc-go", "lang": "go", "id_present": true, "matched": ["grpclb"]}
+{"instance_id": "grpc__grpc-go-3201", "split": "multiswe", "repo": "grpc/grpc-go", "lang": "go", "id_present": true, "matched": ["NewServiceConfig", "ResolveNow", "dns_resolver", "dns_resolver.go", "lookup", "resolveNow", "resolver_conn_wrapper", "resolver_conn_wrapper.go"]}
+{"instance_id": "grpc__grpc-go-3258", "split": "multiswe", "repo": "grpc/grpc-go", "lang": "go", "id_present": true, "matched": ["dns_resolver", "dns_resolver.go", "lookup"]}
+{"instance_id": "grpc__grpc-go-3351", "split": "multiswe", "repo": "grpc/grpc-go", "lang": "go", "id_present": false, "matched": []}
+{"instance_id": "grpc__grpc-go-3361", "split": "multiswe", "repo": "grpc/grpc-go", "lang": "go", "id_present": true, "matched": ["balancer"]}
+{"instance_id": "grpc__grpc-go-3476", "split": "multiswe", "repo": "grpc/grpc-go", "lang": "go", "id_present": true, "matched": ["builder", "builder.go", "keys"]}
+{"instance_id": "rayon-rs__rayon-863", "split": "multiswe", "repo": "rayon-rs/rayon", "lang": "rust", "id_present": true, "matched": ["Chunks", "ParallelSlice", "chunks", "rchunks", "remainder"]}
+{"instance_id": "rayon-rs__rayon-986", "split": "multiswe", "repo": "rayon-rs/rayon", "lang": "rust", "id_present": true, "matched": ["Drain", "drop", "into_par_iter", "par_drain"]}
+{"instance_id": "serde-rs__serde-2709", "split": "multiswe", "repo": "serde-rs/serde", "lang": "rust", "id_present": true, "matched": ["deserialize", "serialize"]}
+{"instance_id": "serde-rs__serde-2798", "split": "multiswe", "repo": "serde-rs/serde", "lang": "rust", "id_present": true, "matched": ["serialize", "serialize_field", "serialize_struct", "that"]}
+{"instance_id": "sharkdp__bat-1197", "split": "multiswe", "repo": "sharkdp/bat", "lang": "rust", "id_present": false, "matched": []}
+{"instance_id": "sharkdp__bat-1276", "split": "multiswe", "repo": "sharkdp/bat", "lang": "rust", "id_present": true, "matched": ["grid", "header", "numbers", "style"]}
+{"instance_id": "sharkdp__bat-1402", "split": "multiswe", "repo": "sharkdp/bat", "lang": "rust", "id_present": true, "matched": ["less", "pager", "paging", "style", "terminal"]}
+{"instance_id": "sharkdp__bat-1518", "split": "multiswe", "repo": "sharkdp/bat", "lang": "rust", "id_present": true, "matched": ["kind", "stdin"]}
+{"instance_id": "sharkdp__bat-2544", "split": "multiswe", "repo": "sharkdp/bat", "lang": "rust", "id_present": false, "matched": []}
+{"instance_id": "sharkdp__bat-2665", "split": "multiswe", "repo": "sharkdp/bat", "lang": "rust", "id_present": false, "matched": []}
+{"instance_id": "sharkdp__bat-2896", "split": "multiswe", "repo": "sharkdp/bat", "lang": "rust", "id_present": true, "matched": ["multiple", "print", "single", "terminal", "theme", "themes"]}
+{"instance_id": "sharkdp__bat-3075", "split": "multiswe", "repo": "sharkdp/bat", "lang": "rust", "id_present": false, "matched": []}
+{"instance_id": "sharkdp__bat-3108", "split": "multiswe", "repo": "sharkdp/bat", "lang": "rust", "id_present": true, "matched": ["VERSION"]}
+{"instance_id": "sharkdp__bat-3189", "split": "multiswe", "repo": "sharkdp/bat", "lang": "rust", "id_present": true, "matched": ["assets"]}
+{"instance_id": "sharkdp__fd-1079", "split": "multiswe", "repo": "sharkdp/fd", "lang": "rust", "id_present": false, "matched": []}
+{"instance_id": "sharkdp__fd-1121", "split": "multiswe", "repo": "sharkdp/fd", "lang": "rust", "id_present": false, "matched": []}
+{"instance_id": "sharkdp__fd-1162", "split": "multiswe", "repo": "sharkdp/fd", "lang": "rust", "id_present": true, "matched": ["Opts", "threads"]}
+{"instance_id": "sharkdp__fd-1394", "split": "multiswe", "repo": "sharkdp/fd", "lang": "rust", "id_present": true, "matched": ["Exec", "cli.rs"]}
+{"instance_id": "sharkdp__fd-497", "split": "multiswe", "repo": "sharkdp/fd", "lang": "rust", "id_present": false, "matched": []}
+{"instance_id": "sharkdp__fd-546", "split": "multiswe", "repo": "sharkdp/fd", "lang": "rust", "id_present": false, "matched": []}
+{"instance_id": "sharkdp__fd-555", "split": "multiswe", "repo": "sharkdp/fd", "lang": "rust", "id_present": false, "matched": []}
+{"instance_id": "sharkdp__fd-558", "split": "multiswe", "repo": "sharkdp/fd", "lang": "rust", "id_present": true, "matched": ["exec"]}
+{"instance_id": "sharkdp__fd-569", "split": "multiswe", "repo": "sharkdp/fd", "lang": "rust", "id_present": false, "matched": []}
+{"instance_id": "sharkdp__fd-590", "split": "multiswe", "repo": "sharkdp/fd", "lang": "rust", "id_present": false, "matched": []}
+{"instance_id": "sharkdp__fd-658", "split": "multiswe", "repo": "sharkdp/fd", "lang": "rust", "id_present": false, "matched": []}
+{"instance_id": "sharkdp__fd-813", "split": "multiswe", "repo": "sharkdp/fd", "lang": "rust", "id_present": false, "matched": []}
+{"instance_id": "sharkdp__fd-866", "split": "multiswe", "repo": "sharkdp/fd", "lang": "rust", "id_present": true, "matched": ["batch"]}
+{"instance_id": "sharkdp__fd-986", "split": "multiswe", "repo": "sharkdp/fd", "lang": "rust", "id_present": false, "matched": []}
+{"instance_id": "tokio-rs__tokio-4519", "split": "multiswe", "repo": "tokio-rs/tokio", "lang": "rust", "id_present": true, "matched": ["BRANCHES", "select"]}
+{"instance_id": "tokio-rs__tokio-4613", "split": "multiswe", "repo": "tokio-rs/tokio", "lang": "rust", "id_present": false, "matched": []}
+{"instance_id": "tokio-rs__tokio-4789", "split": "multiswe", "repo": "tokio-rs/tokio", "lang": "rust", "id_present": true, "matched": ["ONCE", "OnceCell", "initialized", "once_cell"]}
+{"instance_id": "tokio-rs__tokio-5144", "split": "multiswe", "repo": "tokio-rs/tokio", "lang": "rust", "id_present": true, "matched": ["Semaphore", "semaphore"]}
+{"instance_id": "tokio-rs__tokio-5179", "split": "multiswe", "repo": "tokio-rs/tokio", "lang": "rust", "id_present": true, "matched": ["LocalSet", "Task", "block_on", "local", "run_until", "spawn_local"]}
+{"instance_id": "tokio-rs__tokio-5200", "split": "multiswe", "repo": "tokio-rs/tokio", "lang": "rust", "id_present": true, "matched": ["Clock", "advance", "clock", "instant", "interval", "pause", "sleep", "time"]}
+{"instance_id": "tokio-rs__tokio-5244", "split": "multiswe", "repo": "tokio-rs/tokio", "lang": "rust", "id_present": false, "matched": []}
+{"instance_id": "tokio-rs__tokio-5343", "split": "multiswe", "repo": "tokio-rs/tokio", "lang": "rust", "id_present": true, "matched": ["Receiver", "Recv", "RecvError", "Sender", "broadcast", "recv"]}
+{"instance_id": "tokio-rs__tokio-5520", "split": "multiswe", "repo": "tokio-rs/tokio", "lang": "rust", "id_present": true, "matched": ["UdpSocket", "peek_from", "recv_from", "send_to"]}
+{"instance_id": "tokio-rs__tokio-5566", "split": "multiswe", "repo": "tokio-rs/tokio", "lang": "rust", "id_present": true, "matched": ["AsyncFd", "Interest", "interest", "that"]}
+{"instance_id": "tokio-rs__tokio-5583", "split": "multiswe", "repo": "tokio-rs/tokio", "lang": "rust", "id_present": true, "matched": ["UdpSocket", "recv", "recv_from", "try_recv_buf", "try_recv_buf_from"]}
+{"instance_id": "tokio-rs__tokio-5781", "split": "multiswe", "repo": "tokio-rs/tokio", "lang": "rust", "id_present": true, "matched": ["EMPTY", "Interest", "READABLE", "READ_CLOSED", "Ready", "from_interest", "interest", "is_readable"]}
+{"instance_id": "tokio-rs__tokio-6205", "split": "multiswe", "repo": "tokio-rs/tokio", "lang": "rust", "id_present": true, "matched": ["CLOSED", "PERMIT", "PERMITS", "Permit", "Receiver", "Semaphore", "Sender", "TryAcquireError"]}
+{"instance_id": "tokio-rs__tokio-6252", "split": "multiswe", "repo": "tokio-rs/tokio", "lang": "rust", "id_present": true, "matched": ["Receiver", "Shared", "Version", "borrow_and_update", "changed", "channel", "drop", "version"]}
+{"instance_id": "tokio-rs__tokio-6280", "split": "multiswe", "repo": "tokio-rs/tokio", "lang": "rust", "id_present": true, "matched": ["JoinSet", "poll_join_next"]}
+{"instance_id": "tokio-rs__tokio-6290", "split": "multiswe", "repo": "tokio-rs/tokio", "lang": "rust", "id_present": true, "matched": ["UnixStream", "bind", "connect", "listener", "peer_addr", "socket", "unix"]}
+{"instance_id": "tokio-rs__tokio-6339", "split": "multiswe", "repo": "tokio-rs/tokio", "lang": "rust", "id_present": true, "matched": ["BRANCHES", "select", "select.rs"]}
+{"instance_id": "tokio-rs__tokio-6345", "split": "multiswe", "repo": "tokio-rs/tokio", "lang": "rust", "id_present": true, "matched": ["AsyncFd", "that"]}
+{"instance_id": "tokio-rs__tokio-6409", "split": "multiswe", "repo": "tokio-rs/tokio", "lang": "rust", "id_present": true, "matched": ["StreamMap", "empty", "insert", "iter", "pending", "poll_next_entry", "stream_map", "stream_map.rs"]}
+{"instance_id": "tokio-rs__tokio-6462", "split": "multiswe", "repo": "tokio-rs/tokio", "lang": "rust", "id_present": true, "matched": ["select"]}
+{"instance_id": "tokio-rs__tokio-6618", "split": "multiswe", "repo": "tokio-rs/tokio", "lang": "rust", "id_present": true, "matched": ["CancellationToken", "cancelled"]}
+{"instance_id": "tokio-rs__tokio-6742", "split": "multiswe", "repo": "tokio-rs/tokio", "lang": "rust", "id_present": true, "matched": ["Builder", "Task", "block_on", "build", "builder", "enable_all", "new_multi_thread", "runtime"]}
+{"instance_id": "tokio-rs__tokio-6967", "split": "multiswe", "repo": "tokio-rs/tokio", "lang": "rust", "id_present": true, "matched": ["AsyncFd", "async_fd", "clear_ready", "try_io", "writable"]}
+{"instance_id": "tokio-rs__tokio-7111", "split": "multiswe", "repo": "tokio-rs/tokio", "lang": "rust", "id_present": true, "matched": ["select", "spawn"]}
+{"instance_id": "tokio-rs__tokio-7124", "split": "multiswe", "repo": "tokio-rs/tokio", "lang": "rust", "id_present": true, "matched": ["there"]}
+{"instance_id": "vuejs__core-10004", "split": "multiswe", "repo": "vuejs/core", "lang": "ts", "id_present": true, "matched": ["expected", "hydration"]}
+{"instance_id": "vuejs__core-10027", "split": "multiswe", "repo": "vuejs/core", "lang": "ts", "id_present": true, "matched": ["activePostFlushCbs", "flushPostFlushCbs", "queue"]}
+{"instance_id": "vuejs__core-10101", "split": "multiswe", "repo": "vuejs/core", "lang": "ts", "id_present": true, "matched": ["computed"]}
+{"instance_id": "vuejs__core-10141", "split": "multiswe", "repo": "vuejs/core", "lang": "ts", "id_present": true, "matched": ["container", "expected", "hydration", "patch"]}
+{"instance_id": "vuejs__core-10161", "split": "multiswe", "repo": "vuejs/core", "lang": "ts", "id_present": true, "matched": ["Style", "style"]}
+{"instance_id": "vuejs__core-10218", "split": "multiswe", "repo": "vuejs/core", "lang": "ts", "id_present": false, "matched": []}
+{"instance_id": "vuejs__core-10250", "split": "multiswe", "repo": "vuejs/core", "lang": "ts", "id_present": true, "matched": ["expected", "hydration", "style"]}
+{"instance_id": "vuejs__core-10289", "split": "multiswe", "repo": "vuejs/core", "lang": "ts", "id_present": true, "matched": ["markRaw", "original"]}
+{"instance_id": "vuejs__core-10325", "split": "multiswe", "repo": "vuejs/core", "lang": "ts", "id_present": true, "matched": ["expected", "hydration"]}
+{"instance_id": "vuejs__core-10416", "split": "multiswe", "repo": "vuejs/core", "lang": "ts", "id_present": false, "matched": []}
+{"instance_id": "vuejs__core-10522", "split": "multiswe", "repo": "vuejs/core", "lang": "ts", "id_present": false, "matched": []}
+{"instance_id": "vuejs__core-10869", "split": "multiswe", "repo": "vuejs/core", "lang": "ts", "id_present": false, "matched": []}
+{"instance_id": "vuejs__core-10874", "split": "multiswe", "repo": "vuejs/core", "lang": "ts", "id_present": true, "matched": ["prop", "when"]}
+{"instance_id": "vuejs__core-10891", "split": "multiswe", "repo": "vuejs/core", "lang": "ts", "id_present": true, "matched": ["child"]}
+{"instance_id": "vuejs__core-10939", "split": "multiswe", "repo": "vuejs/core", "lang": "ts", "id_present": false, "matched": []}
+{"instance_id": "vuejs__core-10989", "split": "multiswe", "repo": "vuejs/core", "lang": "ts", "id_present": false, "matched": []}
+{"instance_id": "vuejs__core-11026", "split": "multiswe", "repo": "vuejs/core", "lang": "ts", "id_present": false, "matched": []}
+{"instance_id": "vuejs__core-11165", "split": "multiswe", "repo": "vuejs/core", "lang": "ts", "id_present": false, "matched": []}
+{"instance_id": "vuejs__core-11201", "split": "multiswe", "repo": "vuejs/core", "lang": "ts", "id_present": false, "matched": []}
+{"instance_id": "vuejs__core-11338", "split": "multiswe", "repo": "vuejs/core", "lang": "ts", "id_present": false, "matched": []}
+{"instance_id": "vuejs__core-11491", "split": "multiswe", "repo": "vuejs/core", "lang": "ts", "id_present": true, "matched": ["slot", "version"]}
+{"instance_id": "vuejs__core-11502", "split": "multiswe", "repo": "vuejs/core", "lang": "ts", "id_present": true, "matched": ["apiInject", "apiInject.ts", "inject", "instance"]}
+{"instance_id": "vuejs__core-11515", "split": "multiswe", "repo": "vuejs/core", "lang": "ts", "id_present": false, "matched": []}
+{"instance_id": "vuejs__core-11517", "split": "multiswe", "repo": "vuejs/core", "lang": "ts", "id_present": true, "matched": ["Component", "child", "component", "defineCustomElement", "effect", "that", "used"]}
+{"instance_id": "vuejs__core-11625", "split": "multiswe", "repo": "vuejs/core", "lang": "ts", "id_present": true, "matched": ["instance", "scheduler", "watch"]}
+{"instance_id": "vuejs__core-11680", "split": "multiswe", "repo": "vuejs/core", "lang": "ts", "id_present": true, "matched": ["loadTSConfig", "local", "when"]}
+{"instance_id": "vuejs__core-11694", "split": "multiswe", "repo": "vuejs/core", "lang": "ts", "id_present": true, "matched": ["Link", "link"]}
+{"instance_id": "vuejs__core-11761", "split": "multiswe", "repo": "vuejs/core", "lang": "ts", "id_present": true, "matched": ["super", "trigger"]}
+{"instance_id": "vuejs__core-11813", "split": "multiswe", "repo": "vuejs/core", "lang": "ts", "id_present": true, "matched": ["Link", "link"]}
+{"instance_id": "vuejs__core-11854", "split": "multiswe", "repo": "vuejs/core", "lang": "ts", "id_present": false, "matched": []}
+{"instance_id": "vuejs__core-11899", "split": "multiswe", "repo": "vuejs/core", "lang": "ts", "id_present": true, "matched": ["Container"]}
+{"instance_id": "vuejs__core-8824", "split": "multiswe", "repo": "vuejs/core", "lang": "ts", "id_present": true, "matched": ["variable"]}
+{"instance_id": "vuejs__core-8911", "split": "multiswe", "repo": "vuejs/core", "lang": "ts", "id_present": false, "matched": []}
+{"instance_id": "vuejs__core-9213", "split": "multiswe", "repo": "vuejs/core", "lang": "ts", "id_present": true, "matched": ["slot", "when"]}
+{"instance_id": "vuejs__core-9442", "split": "multiswe", "repo": "vuejs/core", "lang": "ts", "id_present": false, "matched": []}
+{"instance_id": "vuejs__core-9492", "split": "multiswe", "repo": "vuejs/core", "lang": "ts", "id_present": false, "matched": []}
+{"instance_id": "vuejs__core-9507", "split": "multiswe", "repo": "vuejs/core", "lang": "ts", "id_present": false, "matched": []}
+{"instance_id": "vuejs__core-9532", "split": "multiswe", "repo": "vuejs/core", "lang": "ts", "id_present": true, "matched": ["content"]}
+{"instance_id": "vuejs__core-9572", "split": "multiswe", "repo": "vuejs/core", "lang": "ts", "id_present": false, "matched": []}
+{"instance_id": "vuejs__core-9751", "split": "multiswe", "repo": "vuejs/core", "lang": "ts", "id_present": false, "matched": []}
