@@ -10,7 +10,7 @@ import time
 from collections import Counter
 from pathlib import Path
 
-CLEAVE_BIN = "os.environ.get("CLEAVE_BIN", str(Path(__file__).resolve().parent.parent / "target/release/cleave"))"
+CLEAVE_BIN = os.environ.get("CLEAVE_BIN", str(Path(__file__).resolve().parent.parent / "target/release/cleave"))
 SCRATCH = Path(__file__).resolve().parent.parent / "data"
 DATA_PATH = SCRATCH / "swebench_lite.json"
 REPOS_DIR = Path(os.environ.get("REPO_CACHE_DIR", str(Path.home() / ".cache"))) / "swebench_repos"

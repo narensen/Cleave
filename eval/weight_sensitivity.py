@@ -7,7 +7,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-CLEAVE_BIN = "os.environ.get("CLEAVE_BIN", str(Path(__file__).resolve().parent.parent / "target/release/cleave"))"
+CLEAVE_BIN = os.environ.get("CLEAVE_BIN", str(Path(__file__).resolve().parent.parent / "target/release/cleave"))
 SCRATCH = Path(__file__).resolve().parent.parent / "data"
 
 WEIGHT_GRID = [

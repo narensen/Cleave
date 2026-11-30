@@ -24,8 +24,8 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 SCRATCH = Path(__file__).resolve().parent.parent / "data"
-CTX_BIN = Path("os.environ.get("CONTEXT_BENCH_BIN", "context_bench")")
-CLEAVE_BIN_BIN = Path("os.environ.get("CLEAVE_BIN", str(Path(__file__).resolve().parent.parent / "target/release/cleave"))")
+CTX_BIN = Path(os.environ.get("CONTEXT_BENCH_BIN", "context_bench"))
+CLEAVE_BIN_BIN = Path(os.environ.get("CLEAVE_BIN", str(Path(__file__).resolve().parent.parent / "target/release/cleave")))
 SWE_LITE = SCRATCH / "swebench_lite.json"
 SWE_CACHE = Path(os.environ.get("REPO_CACHE_DIR", str(Path.home() / ".cache"))) / "swebench_repos"
 MSWE_CACHE = Path(os.environ.get("REPO_CACHE_DIR", str(Path.home() / ".cache"))) / "multiswe_repos"
