@@ -1,0 +1,30 @@
+=== 1. CLEAN SweRankEmbed-Small bs=16 COLD REPO TIMES (12 Lite Repos) ===
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+<All keys matched successfully>
+  astropy/astropy             : ch= 4706 | git=  39.9ms | gpu_enc= 44838.5ms | total= 44878.4ms (9.54 ms/ch)
+  django/django               : ch= 3277 | git=  53.5ms | gpu_enc= 31153.4ms | total= 31206.9ms (9.52 ms/ch)
+  matplotlib/matplotlib       : ch= 3446 | git=  44.1ms | gpu_enc= 41028.0ms | total= 41072.2ms (11.92 ms/ch)
+  mwaskom/seaborn             : ch=  668 | git=  12.7ms | gpu_enc=  8198.5ms | total=  8211.1ms (12.29 ms/ch)
+  pallets/flask               : ch=  203 | git=  14.6ms | gpu_enc=  2488.7ms | total=  2503.4ms (12.33 ms/ch)
+  psf/requests                : ch=   86 | git=   5.9ms | gpu_enc=  1057.9ms | total=  1063.7ms (12.37 ms/ch)
+  pydata/xarray               : ch=  958 | git=  16.7ms | gpu_enc= 12282.4ms | total= 12299.2ms (12.84 ms/ch)
+  pylint-dev/pylint           : ch=  995 | git=  19.4ms | gpu_enc= 12778.5ms | total= 12797.9ms (12.86 ms/ch)
+  pytest-dev/pytest           : ch=  752 | git=  13.9ms | gpu_enc=  9452.0ms | total=  9465.8ms (12.59 ms/ch)
+  scikit-learn/scikit-learn   : ch= 2872 | git=  28.5ms | gpu_enc= 37038.3ms | total= 37066.8ms (12.91 ms/ch)
+  sphinx-doc/sphinx           : ch= 1657 | git=  24.5ms | gpu_enc= 21371.4ms | total= 21395.9ms (12.91 ms/ch)
+  sympy/sympy                 : ch= 6482 | git=  78.3ms | gpu_enc= 87112.2ms | total= 87190.6ms (13.45 ms/ch)
+
+=== 2. CLEAN CodeRankEmbed bs=16 COLD REPO TIMES (10 Multi-SWE Repos) ===
+<All keys matched successfully>
+  BurntSushi/ripgrep          : ch=  854 | git=  20.2ms | gpu_enc= 12019.3ms | total= 12039.5ms (14.10 ms/ch)
+  cli/cli                     : ch= 1609 | git=  45.5ms | gpu_enc= 21012.2ms | total= 21057.7ms (13.09 ms/ch)
+  darkreader/darkreader       : ch=  512 | git=  20.6ms | gpu_enc=  6049.2ms | total=  6069.8ms (11.86 ms/ch)
+  grpc/grpc-go                : ch= 1385 | git=  31.8ms | gpu_enc= 18698.0ms | total= 18729.8ms (13.52 ms/ch)
+  rayon-rs/rayon              : ch=  745 | git=  18.6ms | gpu_enc=  9631.3ms | total=  9649.9ms (12.95 ms/ch)
+  serde-rs/serde              : ch=  522 | git=  14.1ms | gpu_enc=  7183.6ms | total=  7197.7ms (13.79 ms/ch)
+  sharkdp/bat                 : ch=  233 | git=  22.9ms | gpu_enc=  3073.0ms | total=  3095.8ms (13.29 ms/ch)
+  sharkdp/fd                  : ch=  101 | git=  12.5ms | gpu_enc=  1341.2ms | total=  1353.7ms (13.40 ms/ch)
+  tokio-rs/tokio              : ch= 2604 | git=  37.4ms | gpu_enc= 34273.1ms | total= 34310.5ms (13.18 ms/ch)
+  vuejs/core                  : ch= 1306 | git=  40.1ms | gpu_enc= 16345.3ms | total= 16385.4ms (12.55 ms/ch)
+
+Saved clean_cold_bs16_retimes.json

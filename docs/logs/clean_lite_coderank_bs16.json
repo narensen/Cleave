@@ -1,0 +1,74 @@
+{
+  "astropy/astropy": {
+    "chunks": 4706,
+    "git_ms": 68.6,
+    "enc_ms": 49196.3,
+    "total_ms": 49264.9
+  },
+  "django/django": {
+    "chunks": 3277,
+    "git_ms": 187.4,
+    "enc_ms": 39760.6,
+    "total_ms": 39948.1
+  },
+  "matplotlib/matplotlib": {
+    "chunks": 3446,
+    "git_ms": 135.4,
+    "enc_ms": 58119.6,
+    "total_ms": 58255.0
+  },
+  "mwaskom/seaborn": {
+    "chunks": 668,
+    "git_ms": 19.9,
+    "enc_ms": 13559.6,
+    "total_ms": 13579.5
+  },
+  "pallets/flask": {
+    "chunks": 203,
+    "git_ms": 21.5,
+    "enc_ms": 4110.5,
+    "total_ms": 4131.9
+  },
+  "psf/requests": {
+    "chunks": 86,
+    "git_ms": 15.1,
+    "enc_ms": 1719.1,
+    "total_ms": 1734.2
+  },
+  "pydata/xarray": {
+    "chunks": 958,
+    "git_ms": 32.2,
+    "enc_ms": 20028.0,
+    "total_ms": 20060.2
+  },
+  "pylint-dev/pylint": {
+    "chunks": 995,
+    "git_ms": 39.4,
+    "enc_ms": 22031.7,
+    "total_ms": 22071.1
+  },
+  "pytest-dev/pytest": {
+    "chunks": 752,
+    "git_ms": 32.0,
+    "enc_ms": 16970.7,
+    "total_ms": 17002.7
+  },
+  "scikit-learn/scikit-learn": {
+    "chunks": 2872,
+    "git_ms": 75.5,
+    "enc_ms": 69750.4,
+    "total_ms": 69825.9
+  },
+  "sphinx-doc/sphinx": {
+    "chunks": 1657,
+    "git_ms": 63.0,
+    "enc_ms": 50518.2,
+    "total_ms": 50581.2
+  },
+  "sympy/sympy": {
+    "chunks": 6482,
+    "git_ms": 201.5,
+    "enc_ms": 276240.0,
+    "total_ms": 276441.5
+  }
+}

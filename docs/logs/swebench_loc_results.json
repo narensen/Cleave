@@ -1,0 +1,770 @@
+[
+  {
+    "instance_id": "pallets__flask-4045",
+    "repo": "pallets/flask",
+    "gt_files": [
+      "src/flask/blueprints.py"
+    ],
+    "top5_files": [
+      "src/flask/blueprints.py",
+      "src/flask/app.py",
+      "src/flask/cli.py",
+      "src/flask/helpers.py",
+      "src/flask/ctx.py"
+    ],
+    "rank": 1,
+    "file_at_1": 1.0,
+    "file_at_5": 1.0,
+    "file_at_10": 1.0,
+    "mrr": 1.0,
+    "index_ms": 105.0,
+    "query_ms": 30.5,
+    "delivered_tok": 1171,
+    "naive_tok": 13390,
+    "saved_pct": 91.3
+  },
+  {
+    "instance_id": "pallets__flask-4992",
+    "repo": "pallets/flask",
+    "gt_files": [
+      "src/flask/config.py"
+    ],
+    "top5_files": [
+      "src/flask/config.py",
+      "src/flask/helpers.py",
+      "src/flask/scaffold.py",
+      "src/flask/cli.py",
+      "src/flask/app.py"
+    ],
+    "rank": 1,
+    "file_at_1": 1.0,
+    "file_at_5": 1.0,
+    "file_at_10": 1.0,
+    "mrr": 1.0,
+    "index_ms": 107.3,
+    "query_ms": 34.3,
+    "delivered_tok": 1174,
+    "naive_tok": 38209,
+    "saved_pct": 96.9
+  },
+  {
+    "instance_id": "pallets__flask-5063",
+    "repo": "pallets/flask",
+    "gt_files": [
+      "src/flask/cli.py"
+    ],
+    "top5_files": [
+      "tests/test_blueprints.py",
+      "tests/test_basic.py",
+      "tests/test_testing.py",
+      "src/flask/blueprints.py",
+      "src/flask/app.py"
+    ],
+    "rank": null,
+    "file_at_1": 0.0,
+    "file_at_5": 0.0,
+    "file_at_10": 0.0,
+    "mrr": 0.0,
+    "index_ms": 106.6,
+    "query_ms": 36.2,
+    "delivered_tok": 1169,
+    "naive_tok": 77096,
+    "saved_pct": 98.5
+  },
+  {
+    "instance_id": "psf__requests-1963",
+    "repo": "psf/requests",
+    "gt_files": [
+      "requests/sessions.py"
+    ],
+    "top5_files": [
+      "requests/sessions.py",
+      "requests/api.py",
+      "requests/cookies.py",
+      "requests/models.py",
+      "requests/adapters.py"
+    ],
+    "rank": 1,
+    "file_at_1": 1.0,
+    "file_at_5": 1.0,
+    "file_at_10": 1.0,
+    "mrr": 1.0,
+    "index_ms": 179.0,
+    "query_ms": 25.6,
+    "delivered_tok": 1163,
+    "naive_tok": 30300,
+    "saved_pct": 96.2
+  },
+  {
+    "instance_id": "psf__requests-2148",
+    "repo": "psf/requests",
+    "gt_files": [
+      "requests/models.py"
+    ],
+    "top5_files": [
+      "requests/models.py",
+      "requests/exceptions.py",
+      "requests/sessions.py",
+      "requests/adapters.py",
+      "requests/utils.py"
+    ],
+    "rank": 1,
+    "file_at_1": 1.0,
+    "file_at_5": 1.0,
+    "file_at_10": 1.0,
+    "mrr": 1.0,
+    "index_ms": 176.2,
+    "query_ms": 33.5,
+    "delivered_tok": 1159,
+    "naive_tok": 21626,
+    "saved_pct": 94.6
+  },
+  {
+    "instance_id": "psf__requests-2317",
+    "repo": "psf/requests",
+    "gt_files": [
+      "requests/sessions.py"
+    ],
+    "top5_files": [
+      "requests/sessions.py",
+      "requests/utils.py",
+      "requests/models.py",
+      "requests/cookies.py",
+      "requests/auth.py"
+    ],
+    "rank": 1,
+    "file_at_1": 1.0,
+    "file_at_5": 1.0,
+    "file_at_10": 1.0,
+    "mrr": 1.0,
+    "index_ms": 187.0,
+    "query_ms": 30.9,
+    "delivered_tok": 1164,
+    "naive_tok": 37837,
+    "saved_pct": 96.9
+  },
+  {
+    "instance_id": "psf__requests-2674",
+    "repo": "psf/requests",
+    "gt_files": [
+      "requests/adapters.py"
+    ],
+    "top5_files": [
+      "requests/models.py",
+      "requests/exceptions.py",
+      "requests/adapters.py",
+      "requests/cookies.py",
+      "requests/utils.py"
+    ],
+    "rank": 3,
+    "file_at_1": 0.0,
+    "file_at_5": 1.0,
+    "file_at_10": 1.0,
+    "mrr": 0.3333333333333333,
+    "index_ms": 191.9,
+    "query_ms": 34.7,
+    "delivered_tok": 1172,
+    "naive_tok": 42244,
+    "saved_pct": 97.2
+  },
+  {
+    "instance_id": "psf__requests-3362",
+    "repo": "psf/requests",
+    "gt_files": [
+      "requests/utils.py"
+    ],
+    "top5_files": [
+      "requests/models.py",
+      "requests/utils.py",
+      "requests/sessions.py",
+      "requests/adapters.py",
+      "requests/exceptions.py"
+    ],
+    "rank": 2,
+    "file_at_1": 0.0,
+    "file_at_5": 1.0,
+    "file_at_10": 1.0,
+    "mrr": 0.5,
+    "index_ms": 202.9,
+    "query_ms": 36.9,
+    "delivered_tok": 1172,
+    "naive_tok": 32213,
+    "saved_pct": 96.4
+  },
+  {
+    "instance_id": "psf__requests-863",
+    "repo": "psf/requests",
+    "gt_files": [
+      "requests/models.py"
+    ],
+    "top5_files": [
+      "requests/models.py",
+      "requests/auth.py",
+      "requests/sessions.py",
+      "requests/hooks.py",
+      "requests/cookies.py"
+    ],
+    "rank": 1,
+    "file_at_1": 1.0,
+    "file_at_5": 1.0,
+    "file_at_10": 1.0,
+    "mrr": 1.0,
+    "index_ms": 281.7,
+    "query_ms": 35.4,
+    "delivered_tok": 1155,
+    "naive_tok": 22174,
+    "saved_pct": 94.8
+  },
+  {
+    "instance_id": "pylint-dev__pylint-5859",
+    "repo": "pylint-dev/pylint",
+    "gt_files": [
+      "pylint/checkers/misc.py"
+    ],
+    "top5_files": [
+      "pylint/reporters/ureports/nodes.py",
+      "pylint/lint/pylinter.py",
+      "pylint/config/option_manager_mixin.py",
+      "pylint/checkers/misc.py",
+      "pylint/checkers/utils.py"
+    ],
+    "rank": 4,
+    "file_at_1": 0.0,
+    "file_at_5": 1.0,
+    "file_at_10": 1.0,
+    "mrr": 0.25,
+    "index_ms": 534.5,
+    "query_ms": 196.9,
+    "delivered_tok": 1173,
+    "naive_tok": 228847,
+    "saved_pct": 99.5
+  },
+  {
+    "instance_id": "pylint-dev__pylint-6506",
+    "repo": "pylint-dev/pylint",
+    "gt_files": [
+      "pylint/config/config_initialization.py"
+    ],
+    "top5_files": [
+      "pylint/config/arguments_manager.py",
+      "pylint/config/option_manager_mixin.py",
+      "pylint/config/options_provider_mixin.py",
+      "pylint/lint/run.py",
+      "pylint/config/exceptions.py"
+    ],
+    "rank": 7,
+    "file_at_1": 0.0,
+    "file_at_5": 0.0,
+    "file_at_10": 1.0,
+    "mrr": 0.14285714285714285,
+    "index_ms": 648.0,
+    "query_ms": 264.1,
+    "delivered_tok": 1175,
+    "naive_tok": 230539,
+    "saved_pct": 99.5
+  },
+  {
+    "instance_id": "pylint-dev__pylint-7080",
+    "repo": "pylint-dev/pylint",
+    "gt_files": [
+      "pylint/lint/expand_modules.py"
+    ],
+    "top5_files": [
+      "pylint/checkers/base/name_checker/naming_style.py",
+      "pylint/checkers/unsupported_version.py",
+      "script/bump_changelog.py",
+      "pylint/checkers/refactoring/refactoring_checker.py",
+      "pylint/testutils/checker_test_case.py"
+    ],
+    "rank": null,
+    "file_at_1": 0.0,
+    "file_at_5": 0.0,
+    "file_at_10": 0.0,
+    "mrr": 0.0,
+    "index_ms": 734.3,
+    "query_ms": 333.1,
+    "delivered_tok": 1155,
+    "naive_tok": 196645,
+    "saved_pct": 99.4
+  },
+  {
+    "instance_id": "pylint-dev__pylint-7114",
+    "repo": "pylint-dev/pylint",
+    "gt_files": [
+      "pylint/lint/expand_modules.py"
+    ],
+    "top5_files": [
+      "pylint/lint/pylinter.py",
+      "pylint/utils/file_state.py",
+      "pylint/pyreverse/inspector.py",
+      "pylint/utils/utils.py",
+      "pylint/checkers/variables.py"
+    ],
+    "rank": null,
+    "file_at_1": 0.0,
+    "file_at_5": 0.0,
+    "file_at_10": 0.0,
+    "mrr": 0.0,
+    "index_ms": 738.2,
+    "query_ms": 252.0,
+    "delivered_tok": 1166,
+    "naive_tok": 279437,
+    "saved_pct": 99.6
+  },
+  {
+    "instance_id": "pylint-dev__pylint-7228",
+    "repo": "pylint-dev/pylint",
+    "gt_files": [
+      "pylint/config/argument.py"
+    ],
+    "top5_files": [
+      "pylint/config/arguments_manager.py",
+      "pylint/config/option_manager_mixin.py",
+      "pylint/config/config_file_parser.py",
+      "pylint/config/config_initialization.py",
+      "pylint/config/arguments_provider.py"
+    ],
+    "rank": 6,
+    "file_at_1": 0.0,
+    "file_at_5": 0.0,
+    "file_at_10": 1.0,
+    "mrr": 0.16666666666666666,
+    "index_ms": 966.1,
+    "query_ms": 309.6,
+    "delivered_tok": 1159,
+    "naive_tok": 59302,
+    "saved_pct": 98.0
+  },
+  {
+    "instance_id": "pylint-dev__pylint-7993",
+    "repo": "pylint-dev/pylint",
+    "gt_files": [
+      "pylint/reporters/text.py"
+    ],
+    "top5_files": [
+      "pylint/lint/message_state_handler.py",
+      "pylint/lint/pylinter.py",
+      "pylint/config/callback_actions.py",
+      "tests/test_self.py",
+      "pylint/checkers/typecheck.py"
+    ],
+    "rank": null,
+    "file_at_1": 0.0,
+    "file_at_5": 0.0,
+    "file_at_10": 0.0,
+    "mrr": 0.0,
+    "index_ms": 746.3,
+    "query_ms": 288.7,
+    "delivered_tok": 1175,
+    "naive_tok": 45254,
+    "saved_pct": 97.4
+  },
+  {
+    "instance_id": "pytest-dev__pytest-11143",
+    "repo": "pytest-dev/pytest",
+    "gt_files": [
+      "src/_pytest/assertion/rewrite.py"
+    ],
+    "top5_files": [
+      "src/_pytest/python.py",
+      "src/_pytest/runner.py",
+      "testing/test_unittest.py",
+      "src/_pytest/unittest.py",
+      "testing/python/fixtures.py"
+    ],
+    "rank": 7,
+    "file_at_1": 0.0,
+    "file_at_5": 0.0,
+    "file_at_10": 1.0,
+    "mrr": 0.14285714285714285,
+    "index_ms": 685.6,
+    "query_ms": 215.1,
+    "delivered_tok": 1158,
+    "naive_tok": 97490,
+    "saved_pct": 98.8
+  },
+  {
+    "instance_id": "pytest-dev__pytest-11148",
+    "repo": "pytest-dev/pytest",
+    "gt_files": [
+      "src/_pytest/pathlib.py"
+    ],
+    "top5_files": [
+      "src/_pytest/debugging.py",
+      "testing/test_debugging.py",
+      "src/_pytest/config/findpaths.py",
+      "src/_pytest/config/__init__.py",
+      "src/_pytest/python.py"
+    ],
+    "rank": 10,
+    "file_at_1": 0.0,
+    "file_at_5": 0.0,
+    "file_at_10": 1.0,
+    "mrr": 0.1,
+    "index_ms": 497.1,
+    "query_ms": 208.6,
+    "delivered_tok": 1159,
+    "naive_tok": 150893,
+    "saved_pct": 99.2
+  },
+  {
+    "instance_id": "pytest-dev__pytest-5103",
+    "repo": "pytest-dev/pytest",
+    "gt_files": [
+      "src/_pytest/assertion/rewrite.py"
+    ],
+    "top5_files": [
+      "testing/test_assertion.py",
+      "testing/acceptance_test.py",
+      "src/_pytest/assertion/util.py",
+      "src/_pytest/assertion/rewrite.py",
+      "testing/test_assertrewrite.py"
+    ],
+    "rank": 4,
+    "file_at_1": 0.0,
+    "file_at_5": 1.0,
+    "file_at_10": 1.0,
+    "mrr": 0.25,
+    "index_ms": 373.9,
+    "query_ms": 132.7,
+    "delivered_tok": 1155,
+    "naive_tok": 111219,
+    "saved_pct": 99.0
+  },
+  {
+    "instance_id": "pytest-dev__pytest-5221",
+    "repo": "pytest-dev/pytest",
+    "gt_files": [
+      "src/_pytest/python.py"
+    ],
+    "top5_files": [
+      "src/_pytest/fixtures.py",
+      "src/_pytest/python.py",
+      "src/_pytest/setuponly.py",
+      "src/_pytest/doctest.py",
+      "src/_pytest/terminal.py"
+    ],
+    "rank": 2,
+    "file_at_1": 0.0,
+    "file_at_5": 1.0,
+    "file_at_10": 1.0,
+    "mrr": 0.5,
+    "index_ms": 400.5,
+    "query_ms": 114.1,
+    "delivered_tok": 1163,
+    "naive_tok": 160372,
+    "saved_pct": 99.3
+  },
+  {
+    "instance_id": "pytest-dev__pytest-5227",
+    "repo": "pytest-dev/pytest",
+    "gt_files": [
+      "src/_pytest/logging.py"
+    ],
+    "top5_files": [
+      "src/_pytest/logging.py",
+      "src/_pytest/python_api.py",
+      "src/_pytest/_code/code.py",
+      "src/_pytest/monkeypatch.py",
+      "src/_pytest/_code/source.py"
+    ],
+    "rank": 1,
+    "file_at_1": 1.0,
+    "file_at_5": 1.0,
+    "file_at_10": 1.0,
+    "mrr": 1.0,
+    "index_ms": 405.9,
+    "query_ms": 126.0,
+    "delivered_tok": 91,
+    "naive_tok": 5699,
+    "saved_pct": 98.4
+  },
+  {
+    "instance_id": "pytest-dev__pytest-5413",
+    "repo": "pytest-dev/pytest",
+    "gt_files": [
+      "src/_pytest/_code/code.py"
+    ],
+    "top5_files": [
+      "src/_pytest/python_api.py",
+      "src/_pytest/fixtures.py",
+      "src/_pytest/logging.py",
+      "src/_pytest/_io/saferepr.py",
+      "src/_pytest/_code/code.py"
+    ],
+    "rank": 5,
+    "file_at_1": 0.0,
+    "file_at_5": 1.0,
+    "file_at_10": 1.0,
+    "mrr": 0.2,
+    "index_ms": 360.6,
+    "query_ms": 145.3,
+    "delivered_tok": 1166,
+    "naive_tok": 238157,
+    "saved_pct": 99.5
+  },
+  {
+    "instance_id": "pytest-dev__pytest-5495",
+    "repo": "pytest-dev/pytest",
+    "gt_files": [
+      "src/_pytest/assertion/util.py"
+    ],
+    "top5_files": [
+      "testing/test_assertion.py",
+      "testing/test_assertrewrite.py",
+      "src/_pytest/assertion/util.py",
+      "src/_pytest/assertion/rewrite.py",
+      "testing/test_doctest.py"
+    ],
+    "rank": 3,
+    "file_at_1": 0.0,
+    "file_at_5": 1.0,
+    "file_at_10": 1.0,
+    "mrr": 0.3333333333333333,
+    "index_ms": 419.0,
+    "query_ms": 125.9,
+    "delivered_tok": 1147,
+    "naive_tok": 104002,
+    "saved_pct": 98.9
+  },
+  {
+    "instance_id": "pytest-dev__pytest-5692",
+    "repo": "pytest-dev/pytest",
+    "gt_files": [
+      "src/_pytest/junitxml.py"
+    ],
+    "top5_files": [
+      "src/_pytest/junitxml.py",
+      "testing/test_junitxml.py",
+      "src/_pytest/reports.py",
+      "src/_pytest/unittest.py",
+      "src/_pytest/nodes.py"
+    ],
+    "rank": 1,
+    "file_at_1": 1.0,
+    "file_at_5": 1.0,
+    "file_at_10": 1.0,
+    "mrr": 1.0,
+    "index_ms": 406.6,
+    "query_ms": 143.2,
+    "delivered_tok": 1163,
+    "naive_tok": 119106,
+    "saved_pct": 99.0
+  },
+  {
+    "instance_id": "pytest-dev__pytest-6116",
+    "repo": "pytest-dev/pytest",
+    "gt_files": [
+      "src/_pytest/main.py"
+    ],
+    "top5_files": [
+      "src/_pytest/pytester.py",
+      "src/_pytest/config/argparsing.py",
+      "src/_pytest/runner.py",
+      "src/_pytest/python.py",
+      "src/_pytest/logging.py"
+    ],
+    "rank": 7,
+    "file_at_1": 0.0,
+    "file_at_5": 0.0,
+    "file_at_10": 1.0,
+    "mrr": 0.14285714285714285,
+    "index_ms": 424.0,
+    "query_ms": 130.6,
+    "delivered_tok": 1173,
+    "naive_tok": 164971,
+    "saved_pct": 99.3
+  },
+  {
+    "instance_id": "pytest-dev__pytest-7168",
+    "repo": "pytest-dev/pytest",
+    "gt_files": [
+      "src/_pytest/_io/saferepr.py"
+    ],
+    "top5_files": [
+      "src/_pytest/main.py",
+      "src/_pytest/pytester.py",
+      "src/_pytest/hookspec.py",
+      "src/_pytest/cacheprovider.py",
+      "src/_pytest/config/__init__.py"
+    ],
+    "rank": null,
+    "file_at_1": 0.0,
+    "file_at_5": 0.0,
+    "file_at_10": 0.0,
+    "mrr": 0.0,
+    "index_ms": 415.1,
+    "query_ms": 163.5,
+    "delivered_tok": 904,
+    "naive_tok": 8305,
+    "saved_pct": 89.1
+  },
+  {
+    "instance_id": "pytest-dev__pytest-7220",
+    "repo": "pytest-dev/pytest",
+    "gt_files": [
+      "src/_pytest/nodes.py"
+    ],
+    "top5_files": [
+      "src/_pytest/pathlib.py",
+      "src/_pytest/assertion/rewrite.py",
+      "src/_pytest/cacheprovider.py",
+      "src/_pytest/fixtures.py",
+      "src/_pytest/pytester.py"
+    ],
+    "rank": null,
+    "file_at_1": 0.0,
+    "file_at_5": 0.0,
+    "file_at_10": 0.0,
+    "mrr": 0.0,
+    "index_ms": 389.4,
+    "query_ms": 144.4,
+    "delivered_tok": 1155,
+    "naive_tok": 54793,
+    "saved_pct": 97.9
+  },
+  {
+    "instance_id": "pytest-dev__pytest-7373",
+    "repo": "pytest-dev/pytest",
+    "gt_files": [
+      "src/_pytest/mark/evaluate.py"
+    ],
+    "top5_files": [
+      "src/_pytest/mark/evaluate.py",
+      "testing/test_skipping.py",
+      "src/_pytest/skipping.py",
+      "testing/test_cacheprovider.py",
+      "src/_pytest/outcomes.py"
+    ],
+    "rank": 1,
+    "file_at_1": 1.0,
+    "file_at_5": 1.0,
+    "file_at_10": 1.0,
+    "mrr": 1.0,
+    "index_ms": 446.3,
+    "query_ms": 167.1,
+    "delivered_tok": 1166,
+    "naive_tok": 120532,
+    "saved_pct": 99.0
+  },
+  {
+    "instance_id": "pytest-dev__pytest-7432",
+    "repo": "pytest-dev/pytest",
+    "gt_files": [
+      "src/_pytest/skipping.py"
+    ],
+    "top5_files": [
+      "src/_pytest/skipping.py",
+      "testing/test_skipping.py",
+      "src/_pytest/unittest.py",
+      "src/_pytest/runner.py",
+      "testing/test_junitxml.py"
+    ],
+    "rank": 1,
+    "file_at_1": 1.0,
+    "file_at_5": 1.0,
+    "file_at_10": 1.0,
+    "mrr": 1.0,
+    "index_ms": 553.0,
+    "query_ms": 148.1,
+    "delivered_tok": 1157,
+    "naive_tok": 64475,
+    "saved_pct": 98.2
+  },
+  {
+    "instance_id": "pytest-dev__pytest-7490",
+    "repo": "pytest-dev/pytest",
+    "gt_files": [
+      "src/_pytest/skipping.py"
+    ],
+    "top5_files": [
+      "src/_pytest/fixtures.py",
+      "doc/en/example/nonpython/conftest.py",
+      "testing/python/fixtures.py",
+      "src/_pytest/pytester.py",
+      "src/_pytest/python.py"
+    ],
+    "rank": null,
+    "file_at_1": 0.0,
+    "file_at_5": 0.0,
+    "file_at_10": 0.0,
+    "mrr": 0.0,
+    "index_ms": 566.7,
+    "query_ms": 183.4,
+    "delivered_tok": 583,
+    "naive_tok": 86634,
+    "saved_pct": 99.3
+  },
+  {
+    "instance_id": "pytest-dev__pytest-8365",
+    "repo": "pytest-dev/pytest",
+    "gt_files": [
+      "src/_pytest/tmpdir.py"
+    ],
+    "top5_files": [
+      "testing/test_tmpdir.py",
+      "src/_pytest/tmpdir.py",
+      "testing/test_main.py",
+      "testing/test_pathlib.py",
+      "src/_pytest/pytester.py"
+    ],
+    "rank": 2,
+    "file_at_1": 0.0,
+    "file_at_5": 1.0,
+    "file_at_10": 1.0,
+    "mrr": 0.5,
+    "index_ms": 509.3,
+    "query_ms": 205.8,
+    "delivered_tok": 1164,
+    "naive_tok": 108567,
+    "saved_pct": 98.9
+  },
+  {
+    "instance_id": "pytest-dev__pytest-8906",
+    "repo": "pytest-dev/pytest",
+    "gt_files": [
+      "src/_pytest/python.py"
+    ],
+    "top5_files": [
+      "src/_pytest/outcomes.py",
+      "testing/test_skipping.py",
+      "testing/test_runner.py",
+      "src/_pytest/assertion/rewrite.py",
+      "scripts/release.py"
+    ],
+    "rank": null,
+    "file_at_1": 0.0,
+    "file_at_5": 0.0,
+    "file_at_10": 0.0,
+    "mrr": 0.0,
+    "index_ms": 465.9,
+    "query_ms": 179.5,
+    "delivered_tok": 1157,
+    "naive_tok": 331377,
+    "saved_pct": 99.7
+  },
+  {
+    "instance_id": "pytest-dev__pytest-9359",
+    "repo": "pytest-dev/pytest",
+    "gt_files": [
+      "src/_pytest/_code/source.py"
+    ],
+    "top5_files": [
+      "testing/test_assertion.py",
+      "testing/test_assertrewrite.py",
+      "src/_pytest/assertion/rewrite.py",
+      "src/_pytest/assertion/util.py",
+      "testing/test_cacheprovider.py"
+    ],
+    "rank": null,
+    "file_at_1": 0.0,
+    "file_at_5": 0.0,
+    "file_at_10": 0.0,
+    "mrr": 0.0,
+    "index_ms": 635.6,
+    "query_ms": 175.2,
+    "delivered_tok": 1154,
+    "naive_tok": 176289,
+    "saved_pct": 99.3
+  }
+]

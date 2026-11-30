@@ -1,0 +1,286 @@
+#!/usr/bin/env python3
+"""Uncapped full-file (<= 512 KB) Salesforce/SweRankEmbed-Small baseline on SWE-bench Lite (n=300), reading blobs via git cat-file."""
+import json
+import math
+import re
+import resource
+import subprocess
+import time
+from collections import Counter
+from pathlib import Path
+
+import numpy as np
+import torch
+from sentence_transformers import SentenceTransformer
+
+SCRATCH = Path("/home/naren/.t3/userdata/providers/antigravity/ac0a3dfd6dddb20962cecff6ee5fe65e19d3923be20e52c5ab52ff877f7e4c32/antigravity-acp/brain/3f6ce219-adfe-4cb2-986b-b69a18d591c9/scratch")
+REPOS_DIR = Path.home() / ".cache/swebench_repos"
+OUT_JSONL = SCRATCH / "swerank_fullfile_swebench_results.jsonl"
+
+STOPWORDS = {
+    "the", "and", "for", "that", "this", "with", "from", "have", "when", "what",
+    "which", "will", "would", "could", "should", "into", "been", "were", "are",
+    "not", "but", "does", "doesn", "did", "can", "use", "using", "used", "also",
+    "more", "some", "only", "there", "their", "they", "then", "than", "here",
+    "like", "just", "make", "need", "want", "issue", "problem", "error", "code",
+    "file", "line", "following", "example", "expected", "actual", "version",
+}
+
+
+def is_non_prod_rel(low_rel: str) -> bool:
+    name = low_rel.rsplit("/", 1)[-1]
+    return (
+        low_rel.startswith(("tests/", "test/", "testing/", "doc/", "docs/", "examples/"))
+        or any(seg in low_rel for seg in ("/tests/", "/test/", "/testing/", "/doc/", "/docs/", "/packages/", "/vendor/", "/third_party/"))
+        or name.startswith("test_")
+    )
+
+
+def build_query(text: str) -> str:
+    tokens = re.findall(r"[A-Za-z_][A-Za-z0-9_]{2,}", text)
+    code_like, other, seen = [], [], set()
+    for t in tokens:
+        tl = t.lower()
+        if tl in STOPWORDS or tl in seen:
+            continue
+        seen.add(tl)
+        is_code = ("_" in t) or any(c.isupper() for c in t[1:])
+        (code_like if is_code else other).append(t)
+    kept = (code_like + other)[:20]
+    return " ".join(kept) if kept else text[:180]
+
+
+def read_commit_files(rdir: Path, sha: str) -> list[tuple[str, str, str]]:
+    out = subprocess.run(["git", "-C", str(rdir), "ls-tree", "-r", "-z", sha], capture_output=True, text=True).stdout
+    blobs = []
+    for ent in out.split("\0"):
+        if not ent or "\t" not in ent:
+            continue
+        meta, rel = ent.split("\t", 1)
+        if not rel.endswith(".py"):
+            continue
+        low = rel.lower()
+        if ".flow/" in low or ".cleave/" in low or is_non_prod_rel(low):
+            continue
+        blobs.append((rel, meta.split()[2]))
+    inp = "".join(f"{bsha}\n" for _, bsha in blobs).encode()
+    buf = subprocess.run(["git", "-C", str(rdir), "cat-file", "--batch"], input=inp, capture_output=True).stdout
+    pos = 0
+    files = []
+    for rel, bsha in blobs:
+        nl = buf.find(b"\n", pos)
+        hdr = buf[pos:nl].decode()
+        pos = nl + 1
+        sz = int(hdr.rsplit(" ", 1)[-1])
+        raw_bytes = buf[pos:pos + sz]
+        pos += sz + 1
+        if sz > 512 * 1024:
+            continue
+        files.append((rel, bsha, raw_bytes.decode("utf-8", errors="ignore")))
+    return files
+
+
+def bm25_src_from_files(files: list[tuple[str, str, str]], query: str, tok_cache: dict | None = None) -> list[str]:
+    q_terms = list(dict.fromkeys(t.lower() for t in re.findall(r"[A-Za-z0-9_]+", query) if len(t) >= 2))
+    if not q_terms:
+        return []
+    docs, df = [], Counter()
+    for rel, bsha, txt in files:
+        key = (rel, bsha)
+        cached = tok_cache.get(key) if tok_cache is not None else None
+        if cached is not None:
+            tf, dl = cached
+        else:
+            toks = [t.lower() for t in re.findall(r"[A-Za-z0-9_]+", rel + " " + txt)]
+            if not toks:
+                continue
+            tf, dl = Counter(toks), len(toks)
+            if tok_cache is not None:
+                tok_cache[key] = (tf, dl)
+        docs.append((rel, tf, dl))
+        for qt in q_terms:
+            if qt in tf:
+                df[qt] += 1
+    if not docs:
+        return []
+    n_docs = len(docs)
+    avgdl = sum(d[2] for d in docs) / n_docs
+    k1, b = 1.2, 0.75
+    scored = []
+    for rel, tf, dl in docs:
+        s = 0.0
+        for qt in q_terms:
+            f = tf.get(qt, 0)
+            if f:
+                idf = math.log((n_docs - df[qt] + 0.5) / (df[qt] + 0.5) + 1.0)
+                s += idf * (f * (k1 + 1.0)) / (f + k1 * (1.0 - b + b * dl / avgdl))
+        if s > 0:
+            scored.append((s, rel))
+    scored.sort(key=lambda x: (-x[0], x[1]))
+    return [r for _, r in scored[:50]]
+
+
+def chunk_file_texts_full(rel: str, txt: str) -> list[str]:
+    chunks = []
+    for i in range(0, len(txt), 1600):
+        seg = txt[i:i + 1600].strip()
+        if seg:
+            chunks.append(f"File: {rel}\n{seg}")
+    return chunks or [f"File: {rel}"]
+
+
+def eval_ranks(ranked: list[str], gt_files: list[str]) -> dict:
+    rank = next((i for i, p in enumerate(ranked, 1) if p in gt_files), None)
+    return {
+        "rank": rank,
+        "f1": 1 if rank == 1 else 0,
+        "f3": 1 if (rank is not None and rank <= 3) else 0,
+        "f5": 1 if (rank is not None and rank <= 5) else 0,
+        "f10": 1 if (rank is not None and rank <= 10) else 0,
+        "mrr": (1.0 / rank) if rank is not None else 0.0,
+    }
+
+
+def resolve_repo(repo: str) -> Path:
+    for sep in ("__", "_"):
+        c = REPOS_DIR / repo.replace("/", sep)
+        if c.exists():
+            return c
+    raise FileNotFoundError(repo)
+
+
+def main():
+    model_id = "Salesforce/SweRankEmbed-Small"
+    batch_sz = 16
+    model = SentenceTransformer(model_id, trust_remote_code=True, device="cuda").half()
+    for sub in model.modules():
+        if sub.__class__.__name__ == "NomicBertModel" and not hasattr(sub, "get_extended_attention_mask"):
+            def _ext(attention_mask, input_shape, device=None, dtype=None, _sub=sub):
+                dt = _sub.emb_ln.weight.dtype
+                ext = attention_mask[:, None, :, :] if attention_mask.dim() == 3 else attention_mask[:, None, None, :]
+                ext = ext.to(dtype=dt)
+                return (1.0 - ext) * torch.finfo(dt).min
+            sub.get_extended_attention_mask = _ext
+    model.max_seq_length = 512
+    _ = model.encode(["def warm(): pass"] * 16, batch_size=batch_sz, show_progress_bar=False)
+    torch.cuda.synchronize()
+    print(f"Loaded {model_id} on {model.device} (bs={batch_sz}, SWE-bench Lite Full-File)", flush=True)
+
+    rows = json.loads((SCRATCH / "swebench_lite.json").read_text())
+    instances = []
+    for r in rows:
+        gt = list(dict.fromkeys(m.group(1).strip() for m in re.finditer(r"^\+\+\+ b/(.+)$", r["patch"], re.M) if m.group(1).strip() != "/dev/null"))
+        if gt:
+            instances.append({
+                "instance_id": r["instance_id"],
+                "repo": r["repo"],
+                "rdir": resolve_repo(r["repo"]),
+                "sha": r["base_commit"],
+                "issue_text": r["problem_statement"],
+                "gt_files": gt,
+            })
+
+    done = set()
+    cold_repo_times = {}
+    if OUT_JSONL.exists():
+        for l in OUT_JSONL.read_text().splitlines():
+            if l.strip():
+                r = json.loads(l)
+                done.add(r["instance_id"])
+                if r.get("cold_repo_idx_ms") is not None:
+                    cold_repo_times[r["repo"]] = r["cold_repo_idx_ms"]
+
+    blob_cache: dict[tuple[str, str], np.ndarray] = {}
+    tok_cache: dict[tuple[str, str], tuple[Counter, int]] = {}
+
+    for idx, inst in enumerate(instances, 1):
+        iid = inst["instance_id"]
+        if iid in done:
+            continue
+        t_idx0 = time.perf_counter()
+        files = read_commit_files(inst["rdir"], inst["sha"])
+        to_embed_texts, to_embed_meta, file_keys = [], [], []
+        n_chunks_repo = 0
+        for rel, bsha, txt in files:
+            key = (rel, bsha)
+            file_keys.append((rel, key))
+            if key not in blob_cache:
+                chs = chunk_file_texts_full(rel, txt)
+                to_embed_meta.append((key, len(chs)))
+                to_embed_texts.extend(chs)
+                n_chunks_repo += len(chs)
+            else:
+                n_chunks_repo += len(blob_cache[key])
+
+        is_cold = inst["repo"] not in cold_repo_times
+        encoded_now = len(to_embed_texts)
+        if to_embed_texts:
+            with torch.inference_mode():
+                embs = model.encode(
+                    to_embed_texts,
+                    batch_size=batch_sz,
+                    normalize_embeddings=True,
+                    show_progress_bar=False,
+                    convert_to_numpy=True,
+                ).astype(np.float32)
+            pos = 0
+            for key, cnt in to_embed_meta:
+                blob_cache[key] = embs[pos:pos + cnt]
+                pos += cnt
+        torch.cuda.synchronize()
+        idx_ms = (time.perf_counter() - t_idx0) * 1000.0
+        if is_cold:
+            cold_repo_times[inst["repo"]] = round(idx_ms, 1)
+
+        t_q0 = time.perf_counter()
+        with torch.inference_mode():
+            qv = model.encode(
+                [f"Represent this query for searching relevant code: {inst['issue_text'][:1500]}"],
+                normalize_embeddings=True,
+                show_progress_bar=False,
+                convert_to_numpy=True,
+            )[0].astype(np.float32)
+
+        dense_scores = []
+        for rel, key in file_keys:
+            mat = blob_cache.get(key)
+            if mat is not None and len(mat):
+                dense_scores.append((float(np.max(mat @ qv)), rel))
+        dense_scores.sort(key=lambda x: (-x[0], x[1]))
+        torch.cuda.synchronize()
+        q_ms = (time.perf_counter() - t_q0) * 1000.0
+        dense_ranked = [r for _, r in dense_scores[:50]]
+
+        bm25_ranked = bm25_src_from_files(files, build_query(inst["issue_text"]), tok_cache)
+        rrf = {}
+        for r_idx, rel in enumerate(bm25_ranked, 1):
+            rrf[rel] = rrf.get(rel, 0.0) + 1.0 / (60.0 + r_idx)
+        for r_idx, rel in enumerate(dense_ranked, 1):
+            rrf[rel] = rrf.get(rel, 0.0) + 1.0 / (60.0 + r_idx)
+        hybrid_ranked = [r for r, _ in sorted(rrf.items(), key=lambda x: (-x[1], x[0]))]
+
+        rec = {
+            "instance_id": iid,
+            "repo": inst["repo"],
+            "cold_repo_idx_ms": idx_ms if is_cold else None,
+            "query_ms": round(q_ms, 2),
+            "n_chunks": n_chunks_repo,
+            "encoded_chunks": encoded_now,
+            "dense": eval_ranks(dense_ranked[:10], inst["gt_files"]),
+            "bm25_src": eval_ranks(bm25_ranked[:10], inst["gt_files"]),
+            "bm25_plus_dense": eval_ranks(hybrid_ranked[:10], inst["gt_files"]),
+        }
+        with OUT_JSONL.open("a") as f:
+            f.write(json.dumps(rec) + "\n")
+        if is_cold or idx % 10 == 0 or idx == len(instances):
+            print(f"[{idx:03d}/300] {iid:30s} | ch={n_chunks_repo:5d}(+{encoded_now:4d}) | den={str(rec['dense']['rank']):4s} rrf={str(rec['bm25_plus_dense']['rank']):4s} | idx={idx_ms:7.0f}ms", flush=True)
+
+    recs = [json.loads(l) for l in OUT_JSONL.read_text().splitlines() if l.strip()]
+    n = len(recs)
+    print(f"\n=== SweRankEmbed-Small Full-File (SWE-Lite, n={n}) ===")
+    for lbl, k in [("BM25 (src-only)", "bm25_src"), ("Dense SweRank Full-File", "dense"), ("BM25 + SweRank Full RRF", "bm25_plus_dense")]:
+        print(f"  {lbl:30s}: A@1={100*sum(r[k]['f1'] for r in recs)/n:5.1f}% A@3={100*sum(r[k]['f3'] for r in recs)/n:5.1f}% A@5={100*sum(r[k]['f5'] for r in recs)/n:5.1f}% A@10={100*sum(r[k]['f10'] for r in recs)/n:5.1f}% MRR={sum(r[k]['mrr'] for r in recs)/n:.4f}")
+
+
+if __name__ == "__main__":
+    main()

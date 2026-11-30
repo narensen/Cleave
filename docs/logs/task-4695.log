@@ -1,0 +1,4 @@
+ts     (vuejs__core       ) | build= 664.3ms | warm MCP flow_search p50= 25.9ms | smart_context p50= 27.3ms | flow_locate p50= 34.1ms
+go     (cli__cli          ) | build= 417.0ms | warm MCP flow_search p50= 52.7ms | smart_context p50= 54.7ms | flow_locate p50= 66.3ms
+rust   (tokio-rs__tokio   ) | build= 626.1ms | warm MCP flow_search p50= 58.9ms | smart_context p50= 60.8ms | flow_locate p50= 73.3ms
+python (sympy_sympy       ) | build=5097.0ms | warm MCP flow_search p50=364.7ms | smart_context p50=384.7ms | flow_locate p50=448.1ms

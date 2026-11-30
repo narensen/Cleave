@@ -1,0 +1,18 @@
+=== CLEAN CodeRankEmbed bs=16 COLD REPO TIMES (12 SWE-Lite Repos) ===
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+<All keys matched successfully>
+  astropy/astropy             : ch= 4706 | git= 68.6ms | gpu_enc= 49196.3ms | total= 49264.9ms | ratio=19.47x (10.47 ms/ch)
+  django/django               : ch= 3277 | git=187.4ms | gpu_enc= 39760.6ms | total= 39948.1ms | ratio=12.36x (12.19 ms/ch)
+  matplotlib/matplotlib       : ch= 3446 | git=135.4ms | gpu_enc= 58119.6ms | total= 58255.0ms | ratio=37.95x (16.91 ms/ch)
+  mwaskom/seaborn             : ch=  668 | git= 19.9ms | gpu_enc= 13559.6ms | total= 13579.5ms | ratio=36.92x (20.33 ms/ch)
+  pallets/flask               : ch=  203 | git= 21.5ms | gpu_enc=  4110.5ms | total=  4131.9ms | ratio=39.31x (20.35 ms/ch)
+  psf/requests                : ch=   86 | git= 15.1ms | gpu_enc=  1719.1ms | total=  1734.2ms | ratio= 8.75x (20.17 ms/ch)
+  pydata/xarray               : ch=  958 | git= 32.2ms | gpu_enc= 20028.0ms | total= 20060.2ms | ratio=37.29x (20.94 ms/ch)
+  pylint-dev/pylint           : ch=  995 | git= 39.4ms | gpu_enc= 22031.7ms | total= 22071.1ms | ratio=37.15x (22.18 ms/ch)
+  pytest-dev/pytest           : ch=  752 | git= 32.0ms | gpu_enc= 16970.7ms | total= 17002.7ms | ratio=28.88x (22.61 ms/ch)
+  scikit-learn/scikit-learn   : ch= 2872 | git= 75.5ms | gpu_enc= 69750.4ms | total= 69825.9ms | ratio=52.34x (24.31 ms/ch)
+  sphinx-doc/sphinx           : ch= 1657 | git= 63.0ms | gpu_enc= 50518.2ms | total= 50581.2ms | ratio=51.48x (30.53 ms/ch)
+  sympy/sympy                 : ch= 6482 | git=201.5ms | gpu_enc=276240.0ms | total=276441.5ms | ratio=78.85x (42.65 ms/ch)
+
+  Mean CPU=1292.6ms | Mean GPU=51908.0ms | geomean=31.59x (95%CI [22.25x, 43.60x]) | min=8.75x max=78.85x
+  OLS GPU_ms = -14831.0 + 30.68*N_chunks (R^2=0.68611, ~32.6 chunks/s)

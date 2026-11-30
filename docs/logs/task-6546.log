@@ -1,0 +1,94 @@
+====================================================================================
+1. RANDOM-ROUTING CONTROL (ANALYTICAL + 10K MONTE CARLO) & ORACLE UPPER BOUND
+====================================================================================
+
+[CodeRank SWE-Lite (300) | GPU=33.7% (101/300)]
+  Always-CPU : A@1= 53.3% A@5= 77.0% MRR=0.6306
+  Random(k/n): A@1= 53.4% A@5= 78.7% MRR=0.6404
+  Dual-Signal: A@1= 56.3% A@5= 78.7% MRR=0.6583  | vs Rand: perm A@1 p=0.0428, perm MRR p=0.0761 | MC_10k A@1 p=0.0281, MRR p=0.0399
+  Oracle(k/n): A@1= 67.0% A@5= 87.7% MRR=0.7582
+  Always-GPU : A@1= 53.7% A@5= 82.0% MRR=0.6598
+
+[CodeRank Verified OOD (407) | GPU=29.5% (120/407)]
+  Always-CPU : A@1= 54.3% A@5= 85.7% MRR=0.6716
+  Random(k/n): A@1= 55.5% A@5= 86.3% MRR=0.6832
+  Dual-Signal: A@1= 59.7% A@5= 88.0% MRR=0.7146  | vs Rand: perm A@1 p=0.0023, perm MRR p=0.0011 | MC_10k A@1 p=0.0008, MRR p=0.0003
+  Oracle(k/n): A@1= 74.0% A@5= 93.9% MRR=0.8254
+  Always-GPU : A@1= 58.2% A@5= 87.5% MRR=0.7110
+
+[CodeRank Multi-SWE (150) | GPU=47.3% (71/150)]
+  Always-CPU : A@1= 43.3% A@5= 73.3% MRR=0.5479
+  Random(k/n): A@1= 48.1% A@5= 75.9% MRR=0.5924
+  Dual-Signal: A@1= 52.0% A@5= 74.7% MRR=0.6109  | vs Rand: perm A@1 p=0.0806, perm MRR p=0.2840 | MC_10k A@1 p=0.0566, MRR p=0.1393
+  Oracle(k/n): A@1= 64.0% A@5= 86.7% MRR=0.7323
+  Always-GPU : A@1= 53.3% A@5= 78.7% MRR=0.6420
+
+[CodeRank POOLED (857) | GPU=34.1% (292/857)]
+  Always-CPU : A@1= 52.0% A@5= 80.5% MRR=0.6356
+  Random(k/n): A@1= 53.3% A@5= 81.7% MRR=0.6511
+  Dual-Signal: A@1= 57.2% A@5= 82.4% MRR=0.6768  | vs Rand: perm A@1 p=0.0000, perm MRR p=0.0000 | MC_10k A@1 p=0.0001, MRR p=0.0001
+  Oracle(k/n): A@1= 69.8% A@5= 90.4% MRR=0.7859
+  Always-GPU : A@1= 55.8% A@5= 84.0% MRR=0.6810
+
+[SweRank SWE-Lite (300) | GPU=33.7% (101/300)]
+  Always-CPU : A@1= 53.3% A@5= 77.0% MRR=0.6306
+  Random(k/n): A@1= 55.1% A@5= 80.6% MRR=0.6578
+  Dual-Signal: A@1= 56.0% A@5= 79.3% MRR=0.6597  | vs Rand: perm A@1 p=0.5629, perm MRR p=0.8413 | MC_10k A@1 p=0.2911, MRR p=0.4165
+  Oracle(k/n): A@1= 67.7% A@5= 90.3% MRR=0.7761
+  Always-GPU : A@1= 58.7% A@5= 87.7% MRR=0.7113
+
+[SweRank Multi-SWE (150) | GPU=47.3% (71/150)]
+  Always-CPU : A@1= 43.3% A@5= 73.3% MRR=0.5479
+  Random(k/n): A@1= 49.3% A@5= 76.2% MRR=0.6023
+  Dual-Signal: A@1= 50.7% A@5= 75.3% MRR=0.6101  | vs Rand: perm A@1 p=0.5360, perm MRR p=0.6391 | MC_10k A@1 p=0.3197, MRR p=0.3189
+  Oracle(k/n): A@1= 63.3% A@5= 86.7% MRR=0.7316
+  Always-GPU : A@1= 56.0% A@5= 79.3% MRR=0.6628
+
+[SweRank POOLED (450) | GPU=38.2% (172/450)]
+  Always-CPU : A@1= 50.0% A@5= 75.8% MRR=0.6030
+  Random(k/n): A@1= 53.0% A@5= 79.3% MRR=0.6382
+  Dual-Signal: A@1= 54.2% A@5= 78.0% MRR=0.6432  | vs Rand: perm A@1 p=0.2817, perm MRR p=0.5664 | MC_10k A@1 p=0.1576, MRR p=0.2777
+  Oracle(k/n): A@1= 66.2% A@5= 89.1% MRR=0.7613
+  Always-GPU : A@1= 57.8% A@5= 84.9% MRR=0.6951
+
+====================================================================================
+2. n_code_repo CONFOUND CHECK (SPLIT BY PYTHON vs MULTI-SWE + OLS CONTROLS)
+====================================================================================
+
+[Python (Lite+OOD, n=707)]
+  ncr=0    (n=  8): +AST= 50.0%/0.573 vs CR= 62.5%/0.700 (dA1=+12.5, dMRR=+0.127)
+  ncr=1-2  (n= 95): +AST= 53.7%/0.670 vs CR= 63.2%/0.743 (dA1= +9.5, dMRR=+0.074)
+  ncr=3-5  (n=196): +AST= 57.1%/0.674 vs CR= 56.1%/0.696 (dA1= -1.0, dMRR=+0.022)
+  ncr=6-10 (n=237): +AST= 59.1%/0.697 vs CR= 60.3%/0.728 (dA1= +1.3, dMRR=+0.032)
+  ncr=11+  (n=171): +AST= 43.3%/0.568 vs CR= 46.8%/0.597 (dA1= +3.5, dMRR=+0.029)
+  OLS (controls): intercept: b=-0.8160 (t=-2.61) | log1p(ncr): b=-0.0869 (t=-2.89) | log1p(q_len): b=+0.0935 (t=+3.75) | log1p(repo_tok): b=+0.0262 (t=+1.51)
+  OLS (+Repo FE): log1p(ncr) b=-0.0676 (se=0.0339, t=-1.99)
+
+[Multi-SWE (Go/Rust/TS, n=150)]
+  ncr=0    (n= 20): +AST= 30.0%/0.472 vs CR= 65.0%/0.738 (dA1=+35.0, dMRR=+0.265)
+  ncr=1-2  (n= 37): +AST= 29.7%/0.435 vs CR= 43.2%/0.516 (dA1=+13.5, dMRR=+0.081)
+  ncr=3-5  (n= 28): +AST= 46.4%/0.523 vs CR= 57.1%/0.729 (dA1=+10.7, dMRR=+0.205)
+  ncr=6-10 (n= 40): +AST= 50.0%/0.619 vs CR= 50.0%/0.623 (dA1= +0.0, dMRR=+0.005)
+  ncr=11+  (n= 25): +AST= 60.0%/0.690 vs CR= 60.0%/0.685 (dA1= +0.0, dMRR=-0.005)
+  OLS (controls): intercept: b=-0.8260 (t=-1.45) | log1p(ncr): b=-0.1369 (t=-2.62) | log1p(q_len): b=+0.0204 (t=+0.40) | log1p(repo_tok): b=+0.0781 (t=+1.94)
+  OLS (+Repo FE): log1p(ncr) b=-0.1463 (se=0.0721, t=-2.03)
+
+[Pooled All (n=857)]
+  ncr=0    (n= 28): +AST= 35.7%/0.501 vs CR= 64.3%/0.727 (dA1=+28.6, dMRR=+0.226)
+  ncr=1-2  (n=132): +AST= 47.0%/0.604 vs CR= 57.6%/0.680 (dA1=+10.6, dMRR=+0.076)
+  ncr=3-5  (n=224): +AST= 55.8%/0.655 vs CR= 56.2%/0.700 (dA1= +0.4, dMRR=+0.045)
+  ncr=6-10 (n=277): +AST= 57.8%/0.686 vs CR= 58.8%/0.713 (dA1= +1.1, dMRR=+0.028)
+  ncr=11+  (n=196): +AST= 45.4%/0.583 vs CR= 48.5%/0.608 (dA1= +3.1, dMRR=+0.025)
+  OLS (controls): intercept: b=-0.7722 (t=-2.80) | log1p(ncr): b=-0.0973 (t=-3.76) | log1p(q_len): b=+0.0849 (t=+3.83) | log1p(repo_tok): b=+0.0288 (t=+1.83) | is_multiswe: b=+0.0496 (t=+1.21)
+  OLS (+Repo FE): log1p(ncr) b=-0.0813 (se=0.0307, t=-2.65)
+
+====================================================================================
+3. EXACT INTEGER RUN-COUNT TALLY
+====================================================================================
+GPU Retrieval issue-evaluations: {'CodeRank 6.4K (Lite 300 + MS 150)': 450, 'CodeRank Full-File (Lite 300 + OOD 407 + MS 150)': 857, 'SweRankEmbed-Small Full-File (Lite 300 + MS 150)': 450, 'Qwen3-Embedding-0.6B (Lite 300 + MS 150)': 450, 'jina-embeddings-v2-base-code (Lite 300 + MS 150)': 450, 'SPLADE Full-File (MS 150)': 150} TOTAL = 2807
+Static CPU Model2Vec (2 models x 857 issues): 1714
+Cleave CPU Ablations (Lite 300x8 + OOD 407x8 + MS 150x8): 6856
+Cleave smart_context (Default 857 + bm25_ast 857): 1714
+5x CPU Cold Build Runs (22 repos x 5): 110
+GPU Serving Optimization Runs (tokio bs x4 + ONNX x1 + clean bs=16 retimes 22+12): 39
+E2E Docker Runs (grok-4.7, 26 x 3): 78
