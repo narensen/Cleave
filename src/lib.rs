@@ -45,8 +45,8 @@ pub use retrieval::{
     ContextRelation, DEFAULT_SMART_CONTEXT_BUDGET, FederatedHit, ImpactResult, ImpactedNode,
     MAX_SMART_CONTEXT_BUDGET, SmartContextResult, SmartContextSlice, TaintFinding, TaintResult,
     TokenSavings, blast_radius, blast_radius_with_graph, federated_search,
-    federated_search_graphs, smart_context, smart_context_with_graph, trace_taint,
-    trace_taint_with_graph,
+    federated_search_graphs, smart_context, smart_context_with_config, smart_context_with_graph,
+    smart_context_with_graph_and_config, trace_taint, trace_taint_with_graph,
 };
 pub use search::{
     FileHit, SearchConfig, SearchHit, SearchResult, detect_dominant_language, embed_text,

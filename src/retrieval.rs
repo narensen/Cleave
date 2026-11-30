@@ -17,7 +17,7 @@ use serde_json::{Value, json};
 
 use crate::model::{Confidence, Edge, EdgeKind, Node, NodeKind};
 use crate::query::{CleaveQuery, MAX_HOPS, MAX_QUERY_NODES, read_node_source_slice};
-use crate::search::{SearchHit, hybrid_search};
+use crate::search::{SearchConfig, SearchHit, hybrid_search, hybrid_search_with_config};
 use crate::store::CleaveDb;
 use crate::update::build;
 
@@ -166,6 +166,19 @@ pub fn smart_context(
     include_tests: bool,
     workspaces: &[PathBuf],
 ) -> anyhow::Result<(SmartContextResult, String)> {
+    smart_context_with_config(tree, query_or_id, budget_chars, depth, include_tests, workspaces, None)
+}
+
+/// Assemble a one-shot, token-budgeted context packet using an optional [`SearchConfig`].
+pub fn smart_context_with_config(
+    tree: &Path,
+    query_or_id: &str,
+    budget_chars: usize,
+    depth: usize,
+    include_tests: bool,
+    workspaces: &[PathBuf],
+    config: Option<SearchConfig>,
+) -> anyhow::Result<(SmartContextResult, String)> {
     let q = CleaveQuery::open(tree)?;
     let all_nodes = q.db.all_nodes()?;
     let all_edges = q.db.all_edges()?;
@@ -189,7 +202,7 @@ pub fn smart_context(
         .iter()
         .map(|(l, n, e)| (l.as_str(), n.as_slice(), e.as_slice()))
         .collect();
-    smart_context_with_graph(
+    smart_context_with_graph_and_config(
         tree,
         &all_nodes,
         &all_edges,
@@ -198,6 +211,7 @@ pub fn smart_context(
         depth,
         include_tests,
         &refs,
+        config,
     )
 }
 
@@ -213,6 +227,32 @@ pub fn smart_context_with_graph(
     include_tests: bool,
     extra_workspaces: &[(&str, &[Node], &[Edge])],
 ) -> anyhow::Result<(SmartContextResult, String)> {
+    smart_context_with_graph_and_config(
+        tree,
+        all_nodes,
+        all_edges,
+        query_or_id,
+        budget_chars,
+        depth,
+        include_tests,
+        extra_workspaces,
+        None,
+    )
+}
+
+/// Execute `smart_context` against preloaded in-memory nodes and edges with an optional [`SearchConfig`].
+#[allow(clippy::too_many_arguments)]
+pub fn smart_context_with_graph_and_config(
+    tree: &Path,
+    all_nodes: &[Node],
+    all_edges: &[Edge],
+    query_or_id: &str,
+    budget_chars: usize,
+    depth: usize,
+    include_tests: bool,
+    extra_workspaces: &[(&str, &[Node], &[Edge])],
+    config: Option<SearchConfig>,
+) -> anyhow::Result<(SmartContextResult, String)> {
     let budget = budget_chars.clamp(600, MAX_SMART_CONTEXT_BUDGET);
     let max_hops = depth.clamp(1, MAX_HOPS);
 
@@ -224,7 +264,14 @@ pub fn smart_context_with_graph(
         focus_ids.insert(exact.id.clone());
         focus_nodes.push(exact.clone());
     } else {
-        let search = hybrid_search(all_nodes, all_edges, trimmed, 6, false);
+        let effective_cfg = config.unwrap_or_else(|| {
+            if let Ok(abl) = std::env::var("CLEAVE_FOCUS_ABLATION") {
+                SearchConfig::from_ablation(&abl)
+            } else {
+                SearchConfig::default()
+            }
+        });
+        let search = hybrid_search_with_config(all_nodes, all_edges, trimmed, 6, false, effective_cfg);
         let top_score = search.hits.first().map(|h| h.score).unwrap_or(0.0);
         let top_exact = search.hits.first().map(|h| h.exact_bonus).unwrap_or(0.0);
         let top_is_container = search
@@ -997,5 +1044,25 @@ mod tests {
 
         let _ = std::fs::remove_dir_all(&dir);
         let _ = std::fs::remove_dir_all(&ws2);
+    }
+
+    #[test]
+    fn smart_context_with_config_supports_bm25_ast_ablation() {
+        let dir = temp_repo("ablation");
+        std::fs::write(
+            dir.join("src/auth.py"),
+            "def validate_token(token: str) -> bool:\n    return token.startswith('ok')\n",
+        )
+        .unwrap();
+        build(&dir).unwrap();
+
+        let cfg = SearchConfig::from_ablation("bm25_ast");
+        let (res, text) =
+            smart_context_with_config(&dir, "validate_token", 4000, 2, true, &[], Some(cfg))
+                .unwrap();
+        assert!(!res.focus.is_empty());
+        assert!(text.contains("validate_token"), "{text}");
+
+        let _ = std::fs::remove_dir_all(&dir);
     }
 }

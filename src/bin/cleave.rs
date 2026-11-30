@@ -10,7 +10,7 @@ fn usage() -> &'static str {
   cleave seed <dir> <plan.json>
   cleave update <dir> <rel-path>...
   cleave verify <dir>
-  cleave smart <dir> <query-or-id> [--budget <n>] [--depth <k>] [--workspace <dir>]... [--json]
+  cleave smart <dir> <query-or-id> [--budget <n>] [--depth <k>] [--ablation <mode>] [--workspace <dir>]... [--json]
   cleave search <dir> <query> [--limit <n>] [--workspace <dir>]... [--json]
   cleave impact <dir> <target> [--depth <k>] [--limit <n>] [--json]
   cleave taint <dir> [<target>] [--depth <k>] [--json]
@@ -197,6 +197,7 @@ fn run() -> anyhow::Result<ExitCode> {
             let query = require_arg(&args, 2, "smart <dir> <query-or-id>")?;
             let mut budget = cleave::DEFAULT_SMART_CONTEXT_BUDGET;
             let mut depth = 2usize;
+            let mut ablation: Option<String> = None;
             let mut workspaces: Vec<std::path::PathBuf> = Vec::new();
             let mut as_json = false;
             let mut i = 3;
@@ -208,6 +209,10 @@ fn run() -> anyhow::Result<ExitCode> {
                     }
                     "--depth" | "-k" => {
                         depth = require_arg(&args, i + 1, "--depth <k>")?.parse()?;
+                        i += 2;
+                    }
+                    "--ablation" => {
+                        ablation = Some(require_arg(&args, i + 1, "--ablation <mode>")?.to_string());
                         i += 2;
                     }
                     "--workspace" | "-w" => {
@@ -224,7 +229,16 @@ fn run() -> anyhow::Result<ExitCode> {
             if !Path::new(dir).join(cleave::CLEAVE_DIR).is_dir() {
                 let _ = cleave::build(Path::new(dir));
             }
-            let (res, text) = cleave::smart_context(Path::new(dir), query, budget, depth, true, &workspaces)?;
+            let config = ablation.as_deref().map(cleave::SearchConfig::from_ablation);
+            let (res, text) = cleave::smart_context_with_config(
+                Path::new(dir),
+                query,
+                budget,
+                depth,
+                true,
+                &workspaces,
+                config,
+            )?;
             if as_json {
                 println!("{}", serde_json::to_string_pretty(&res)?);
             } else {
