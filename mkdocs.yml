@@ -1,0 +1,56 @@
+site_name: Cleave
+site_description: Zero-GPU polyglot code localization and token-budgeted context management for Rust, Python, JavaScript/TypeScript, CLI, and MCP.
+site_url: https://narensen.github.io/Cleave/
+repo_url: https://github.com/narensen/Cleave
+repo_name: narensen/Cleave
+
+theme:
+  name: material
+  palette:
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: black
+      accent: indigo
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: black
+      accent: indigo
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+  features:
+    - navigation.instant
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+    - content.tabs.link
+    - search.suggest
+    - search.highlight
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.arithmatex:
+      generic: true
+  - tables
+  - toc:
+      permalink: true
+
+extra_javascript:
+  - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
+
+nav:
+  - Overview: index.md
+  - Getting Started: getting-started.md
+  - SDKs & APIs:
+      - Rust Library: rust-api.md
+      - Python SDK: python-sdk.md
+      - JavaScript / TypeScript SDK: js-sdk.md
+      - CLI & MCP Server: cli-and-mcp.md
+  - Architecture: architecture.md

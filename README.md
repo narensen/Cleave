@@ -4,6 +4,8 @@ Zero-GPU polyglot code localization and token-budgeted context management for **
 
 Cleave parses repositories locally on CPU with native `tree-sitter` grammars (Python, TypeScript/JavaScript/TSX/JSX, two-pass Rust) plus a polyglot AST-lite fallback (Go, Java, C/C++, Ruby, and 25+ extensions), stores deterministic content-addressed JSON shards under `.cleave/files/`, and maintains a derived gitignored SQLite cache (`.cleave/index.sqlite`) with zero external daemons, vector databases, or GPU requirements.
 
+> **Documentation:** **[Full Docs Site](https://narensen.github.io/Cleave/)** · **[Rust API (docs.rs)](https://docs.rs/cleave-ctx)** · **[Local Markdown Docs](docs/index.md)**  
+> **Packages:** [`crates.io/cleave-ctx`](https://crates.io/crates/cleave-ctx) · [`PyPI/cleave-ctx`](https://pypi.org/project/cleave-ctx/) · [`npm/cleave-ctx`](https://www.npmjs.com/package/cleave-ctx)  
 > **Research & SIGIR 2027 Paper:** The full benchmark suite (`857` SWE-bench Lite / Verified OOD / Multi-SWE-bench issues), evaluation logs, scripts, and SIGIR 2027 manuscript live on [`research-branch`](../../tree/research-branch).
 
 ---
