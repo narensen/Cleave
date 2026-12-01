@@ -1,5 +1,5 @@
 [package]
-name = "cleave"
+name = "cleave-ctx"
 version = "1.0.0"
 edition = "2024"
 license = "MIT"
@@ -9,6 +9,10 @@ readme = "README.md"
 keywords = ["code-search", "context", "ast", "bm25", "mcp"]
 categories = ["development-tools", "text-processing"]
 exclude = ["bindings/", ".cleave/"]
+
+[lib]
+name = "cleave"
+path = "src/lib.rs"
 
 [[bin]]
 name = "cleave"

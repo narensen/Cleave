@@ -12,7 +12,8 @@
     }
   },
   "files": [
-    "src/"
+    "src/",
+    "README.md"
   ],
   "scripts": {
     "test": "node --test test/cleave.test.mjs"
