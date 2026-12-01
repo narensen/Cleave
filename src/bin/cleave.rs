@@ -6,18 +6,19 @@ use serde_json::Value;
 
 fn usage() -> &'static str {
     "Usage:
-  cleave build <dir>
-  cleave seed <dir> <plan.json>
-  cleave update <dir> <rel-path>...
-  cleave verify <dir>
+  cleave build <dir> [--json]
+  cleave update <dir> <rel-path>... [--json]
+  cleave verify <dir> [--json]
+  cleave locate <dir> <query> [--limit <n>] [--ablation <mode>] [--json]
   cleave smart <dir> <query-or-id> [--budget <n>] [--depth <k>] [--ablation <mode>] [--workspace <dir>]... [--json]
   cleave search <dir> <query> [--limit <n>] [--workspace <dir>]... [--json]
   cleave impact <dir> <target> [--depth <k>] [--limit <n>] [--json]
   cleave taint <dir> [<target>] [--depth <k>] [--json]
-  cleave bench [--repo <dir>] [--json]
-  cleave query <dir> <smart_context|search|find|node|neighbors|source|impact|taint|batch> [json-args] [--json]
   cleave mcp <dir> [--workspace <dir>]...
+  cleave query <dir> <smart_context|locate|search|find|node|neighbors|source|impact|taint|batch> [json-args] [--json]
+  cleave seed <dir> <plan.json>
   cleave unit-map <dir> <unit-id> [--owned <csv>] [--contracts <csv>] [--budget <n>] [--stats]
+  cleave bench [--repo <dir>] [--json]
   cleave env <dir>"
 }
 
@@ -41,17 +42,22 @@ fn run() -> anyhow::Result<ExitCode> {
     match args[0].as_str() {
         "build" => {
             let dir = require_arg(&args, 1, "build <dir>")?;
+            let as_json = args.iter().skip(2).any(|a| a == "--json");
             let report = cleave::build(Path::new(dir))?;
-            println!(
-                "built .cleave at {}: {} files, {} nodes, {} edges (parsed {}, removed {}, unchanged {})",
-                dir,
-                report.total_files,
-                report.total_nodes,
-                report.total_edges,
-                report.parsed.len(),
-                report.removed.len(),
-                report.unchanged,
-            );
+            if as_json {
+                println!("{}", serde_json::to_string_pretty(&report)?);
+            } else {
+                println!(
+                    "built .cleave at {}: {} files, {} nodes, {} edges (parsed {}, removed {}, unchanged {})",
+                    dir,
+                    report.total_files,
+                    report.total_nodes,
+                    report.total_edges,
+                    report.parsed.len(),
+                    report.removed.len(),
+                    report.unchanged,
+                );
+            }
             Ok(ExitCode::SUCCESS)
         }
         "seed" => {
@@ -70,23 +76,50 @@ fn run() -> anyhow::Result<ExitCode> {
         }
         "update" => {
             let dir = require_arg(&args, 1, "update <dir> <rel-path>...")?;
-            if args.len() < 3 {
+            let mut as_json = false;
+            let mut paths: Vec<String> = Vec::new();
+            for arg in &args[2..] {
+                if arg == "--json" {
+                    as_json = true;
+                } else {
+                    paths.push(arg.clone());
+                }
+            }
+            if paths.is_empty() {
                 bail!("update requires at least one relative file path");
             }
-            let paths: Vec<String> = args[2..].to_vec();
             let report = cleave::update_files(Path::new(dir), &paths)?;
-            println!(
-                "updated .cleave at {}: {} updated, {} removed, {} flipped from planned",
-                dir,
-                report.updated.len(),
-                report.removed.len(),
-                report.flipped_from_planned.len(),
-            );
+            if as_json {
+                println!("{}", serde_json::to_string_pretty(&report)?);
+            } else {
+                println!(
+                    "updated .cleave at {}: {} updated, {} removed, {} flipped from planned",
+                    dir,
+                    report.updated.len(),
+                    report.removed.len(),
+                    report.flipped_from_planned.len(),
+                );
+            }
             Ok(ExitCode::SUCCESS)
         }
         "verify" => {
             let dir = require_arg(&args, 1, "verify <dir>")?;
+            let as_json = args.iter().skip(2).any(|a| a == "--json");
             let stale = cleave::verify_all(Path::new(dir))?;
+            if as_json {
+                println!(
+                    "{}",
+                    serde_json::to_string_pretty(&serde_json::json!({
+                        "fresh": stale.is_empty(),
+                        "stale": stale,
+                    }))?
+                );
+                return Ok(if stale.is_empty() {
+                    ExitCode::SUCCESS
+                } else {
+                    ExitCode::from(1)
+                });
+            }
             if stale.is_empty() {
                 println!("fresh");
                 Ok(ExitCode::SUCCESS)

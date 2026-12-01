@@ -1,47 +1,171 @@
 # Cleave
 
-> Anonymous Artifact Submission — ACM SIGIR 2027  
-> *"Cleave: Ranking–Slicing Decoupling for Zero-GPU Agentic Code Retrieval"*
+Zero-GPU polyglot code localization and token-budgeted context management for **Rust**, **Python**, **JavaScript/TypeScript**, **CLI**, and **MCP**.
 
-`cleave` is a standalone, single-binary Rust code knowledge graph, field-weighted AST BM25F file localizer, and token-budgeted context slicer. It builds and persists content-addressed shards under `.cleave/files/*.json` alongside a derived `.cleave/index.sqlite` index with zero external daemons or GPU dependencies.
+Cleave parses repositories locally on CPU with native `tree-sitter` grammars (Python, TypeScript/JavaScript/TSX/JSX, two-pass Rust) plus a polyglot AST-lite fallback (Go, Java, C/C++, Ruby, and 25+ extensions), stores deterministic content-addressed JSON shards under `.cleave/files/`, and maintains a derived gitignored SQLite cache (`.cleave/index.sqlite`) with zero external daemons, vector databases, or GPU requirements.
 
-## Build & Test
+> **Research & SIGIR 2027 Paper:** The full benchmark suite (`857` SWE-bench Lite / Verified OOD / Multi-SWE-bench issues), evaluation logs, scripts, and SIGIR 2027 manuscript live on [`research-branch`](../../tree/research-branch).
+
+---
+
+## What Cleave Gives Your Agent or Tool
+
+- **Fast AST + BM25F File Localization (`locate`)**: Ranks candidate files in milliseconds on CPU — ready for standalone use or as a top-$K$ candidate stage for lazy neural reranking.
+- **Token-Budgeted Dependency Context (`context` / `smart_context`)**: Assembles exact focus symbol spans (~65% of budget) plus 1–2 hop caller/callee/type/test signatures (~35% of budget) with exact token-savings accounting.
+- **Federated Symbol Search (`search`)**: Hybrid BM25F + structural centrality search across one or multiple repositories.
+- **Blast Radius & Static Taint (`impact`, `taint`)**: Reverse transitive callers, entrypoints, affected tests, and source-to-sink call-chain tracing.
+- **Incremental Updates (`update_files`, `reindex`)**: Skips unchanged files via `git_blob_sha` and updates single edited paths in milliseconds while keeping graphs resident in RAM.
+
+---
+
+## Quickstart
+
+### 1. Build the Rust Core & Binary
 
 ```bash
+cargo build --release
+# Binary is at ./target/release/cleave (optionally copy to PATH or set CLEAVE_BIN)
+```
+
+### 2. Rust Library
+
+Add `cleave` to `Cargo.toml` and use the stateful [`Cleave`](src/client.rs) client:
+
+```rust
+use cleave::{Cleave, ContextOptions};
+
+fn main() -> anyhow::Result<()> {
+    let mut ctx = Cleave::open(".")?;
+
+    // 1. Locate top-10 candidate files on CPU
+    let files = ctx.locate("verify_jwt_token authentication", 10)?;
+    for hit in &files {
+        println!("{} (score={:.2})", hit.path, hit.score);
+    }
+
+    // 2. Assemble a ~1,200-token dependency-aware context bundle
+    let bundle = ctx.context(
+        "verify_jwt_token",
+        ContextOptions::default().with_budget(4800).with_depth(2),
+    )?;
+    println!("{}", bundle.text);
+    println!("Tokens saved: {:.1}%", bundle.result.stats.saved_pct);
+
+    // 3. Incrementally re-index edited files
+    ctx.update_files(&["src/auth.rs"])?;
+    Ok(())
+}
+```
+
+### 3. Python SDK (`bindings/python`)
+
+Zero runtime dependencies (Python 3.9+); talks to a persistent in-memory `cleave` worker over stdio JSON-RPC 2.0:
+
+```bash
+pip install -e bindings/python
+```
+
+```python
+from cleave_ctx import Cleave
+
+with Cleave(".") as ctx:
+    files = ctx.locate("verify_jwt_token", limit=10)
+    print(files[0].path, files[0].score)
+
+    bundle = ctx.context("verify_jwt_token", budget=4800, depth=2)
+    print(bundle.text)
+    print(f"Saved {bundle.stats.saved_pct:.1f}% tokens")
+
+    ctx.update_files(["src/auth.py"])
+```
+
+### 4. JavaScript / TypeScript SDK (`bindings/js`)
+
+Zero runtime dependencies (Node 18+, ESM + full `.d.ts` types, supports `await using`):
+
+```bash
+npm install ./bindings/js
+```
+
+```ts
+import { Cleave } from "cleave-ctx";
+
+const ctx = new Cleave(".");
+try {
+  const files = await ctx.locate("verifySessionCookie", { limit: 10 });
+  console.log(files[0].path, files[0].score);
+
+  const bundle = await ctx.context("verifySessionCookie", {
+    budget: 4800,
+    depth: 2,
+  });
+  console.log(bundle.text);
+
+  await ctx.updateFiles(["src/auth.ts"]);
+} finally {
+  await ctx.close();
+}
+```
+
+### 5. CLI & Stdio MCP Server
+
+```bash
+# Build / incrementally refresh .cleave/
+cleave build . --json
+
+# Rank candidate files
+cleave locate . "verify_jwt_token" --limit 10 --json
+
+# Assemble budgeted context slice
+cleave smart . "verify_jwt_token" --budget 4800 --depth 2 --json
+
+# Blast radius & taint trace
+cleave impact . verify_jwt_token --depth 3 --json
+cleave taint . verify_jwt_token --depth 4 --json
+
+# Persistent in-memory MCP stdio server (8 tools with structuredContent)
+cleave mcp .
+```
+
+---
+
+## Repository Layout
+
+```text
+.
+├── Cargo.toml                 # Rust crate & `cleave` CLI binary
+├── src/
+│   ├── client.rs              # High-level stateful `Cleave` Rust API
+│   ├── lib.rs                 # Public crate exports
+│   ├── mcp.rs                 # Persistent stdio MCP JSON-RPC 2.0 server (with structuredContent)
+│   ├── search.rs              # AST-fielded BM25F + file BM25 + RRF fusion
+│   ├── retrieval.rs           # smart_context, blast_radius, trace_taint, federation
+│   ├── parse/                 # tree-sitter (Python/TS/JS/Rust) + polyglot fallback
+│   ├── resolve.rs             # Cross-file import, call, and type resolution
+│   ├── store.rs               # Deterministic JSON shards + SQLite cache
+│   ├── update.rs              # Incremental build/update/verify via git_blob_sha
+│   └── bin/cleave.rs          # Standalone CLI entrypoint
+└── bindings/
+    ├── python/                # `cleave-ctx` Python SDK + unittest suite
+    └── js/                    # `cleave-ctx` JS/TS ESM SDK + TypeScript types + node:test suite
+```
+
+---
+
+## Running All Test Suites
+
+```bash
+# Rust tests + clippy
 cargo test
 cargo clippy --all-targets -- -D warnings
-cargo build --release
+
+# Python SDK live tests
+PYTHONPATH=bindings/python python3 -W error -m unittest discover -s bindings/python/tests -v
+
+# JavaScript / TypeScript SDK live tests
+npm test --prefix bindings/js
 ```
 
-The release binary is built at `target/release/cleave`.
+## License
 
-## CLI & MCP Usage
-
-```bash
-# Build or incrementally refresh .cleave/
-./target/release/cleave build /path/to/repo
-
-# Rank candidate files (auto language policy: no_trigram on Python, bm25_ast on non-Python)
-./target/release/cleave locate /path/to/repo "BlockMatrix MatrixSymbol element" --ablation auto --limit 10
-
-# Assemble a token-budgeted context slice (focus symbols + 1-hop graph neighbors + tests)
-./target/release/cleave smart /path/to/repo "MigrationRecorder allow_migrate" --depth 1 --budget 4800
-
-# Run persistent in-memory stdio MCP server (7 tools: smart_context, cleave_locate, cleave_search,
-# cleave_impact, cleave_taint, cleave_source, cleave_reindex)
-./target/release/cleave mcp /path/to/repo
-```
-
-## Reproducing Paper Tables & Statistics
-
-All saved retrieval logs (`857` real issues across Python, TypeScript, Rust, and Go), uncapped GPU baseline logs (`CodeRankEmbed Full-File <= 512 KB`), and controlled E2E Docker agent logs (`78` runs) are packaged under `data/`. Reproduce all tables, identifier-present vs. identifier-absent splits, Holm-Bonferroni significance tests, and 10,000-resample E2E bootstrap CIs in one command:
-
-```bash
-python3 eval/sigir_analysis.py
-```
-
-### Repository Structure
-
-- `src/` — Standalone Rust implementation (`search.rs`, `retrieval.rs`, `parse/`, `resolve.rs`, `store.rs`, `update.rs`, `mcp.rs`, `agent_tool.rs`, `core.rs`, `bin/cleave.rs`).
-- `eval/` — Evaluation harnesses and statistical analysis scripts (`sigir_analysis.py`, `swebench_300_eval.py`, `verified_ood_eval.py`, `verified_ood_loo.py`, `multiswe_eval.py`, `dense_eval.py`, `modern_dense_eval.py`, `coderank_fullfile_eval.py`, `weight_sensitivity.py`, `e2e_harness.py`).
-- `data/` — Saved benchmark results (`857` retrieval issues + `CodeRankEmbed Full-File` + `78` E2E runs + precomputed identifier split map `id_split_857.jsonl`).
+MIT

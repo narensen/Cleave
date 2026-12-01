@@ -6,6 +6,7 @@
 //! `.cleave/index.sqlite`.
 
 pub mod agent_tool;
+pub mod client;
 pub mod core;
 pub mod env;
 pub mod eval;
@@ -21,6 +22,7 @@ pub mod store;
 pub mod update;
 
 pub use agent_tool::{CleaveAblationPolicy, CleaveSchemaMode, CleaveTools};
+pub use client::{Cleave, ContextBundle, ContextOptions};
 
 pub use env::{EnvFacts, read_env, write_env};
 pub use eval::{

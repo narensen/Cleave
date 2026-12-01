@@ -1,7 +1,0 @@
-tokio chunks: 2604
-Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-<All keys matched successfully>
-SentenceTransformer FP16 bs=16: 34465.3 ms (75.6 ch/s) | peak_vram=595.5 MB
-SentenceTransformer FP16 bs=24: 38880.9 ms (67.0 ch/s) | peak_vram=746.7 MB
-SentenceTransformer FP16 bs=32: 40189.3 ms (64.8 ch/s) | peak_vram=897.9 MB
-SentenceTransformer FP16 bs=48: 40770.2 ms (63.9 ch/s) | peak_vram=1200.3 MB
