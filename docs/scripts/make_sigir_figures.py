@@ -61,12 +61,12 @@ def make_fig1(data: dict) -> None:
     # Carefully separated (dx, dy) offsets in points so zero labels touch error bars, curves, or the 2-Tier Gate diamond
     offsets = {
         "CodeRank": {
-            "0": (-2, 12), "3": (7, -14), "5": (-18, 6), "10": (-22, 11),
-            "20": (6, 10), "30": (8, -11), "full": (-24, -12),
+            "0": (-6, -32), "3": (7, -14), "5": (-22, 6), "10": (-24, 20),
+            "20": (-6, 25), "30": (8, -11), "full": (-24, -12),
         },
         "SweRank": {
-            "0": (-2, -15), "3": (7, -13), "5": (-19, 7), "10": (8, -12),
-            "20": (-16, 13), "30": (8, -11), "full": (-24, 9),
+            "0": (-6, -34), "3": (7, -13), "5": (-21, 7), "10": (-30, 22),
+            "20": (-6, 32), "30": (8, -11), "full": (-24, 9),
         },
     }
 
@@ -113,8 +113,8 @@ def make_fig1(data: dict) -> None:
 
         ax.set_title(title, pad=6)
         ax.set_xlabel("Repository Chunks Encoded (%, issue-weighted)")
-        ax.set_xlim(-4, 106)
-        ax.set_ylim(0.585, 0.725)
+        ax.set_xlim(-7, 106)
+        ax.set_ylim(0.536, 0.742)
         ax.grid(True, linestyle=":", linewidth=0.5, alpha=0.5)
 
     axes[0].set_ylabel("MRR@10 (95% bootstrap CI)")
