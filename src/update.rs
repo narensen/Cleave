@@ -5,6 +5,7 @@ use std::path::Path;
 use std::process::Command;
 
 use globset::{Glob, GlobMatcher};
+use serde::{Deserialize, Serialize};
 use crate::core::Plan;
 
 use crate::model::{
@@ -40,7 +41,7 @@ const IGNORED_DIRS: [&str; 15] = [
     "vendor",
 ];
 
-#[derive(Debug, Clone, Default, PartialEq, Eq)]
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct BuildReport {
     pub parsed: Vec<String>,
     pub removed: Vec<String>,
@@ -50,7 +51,7 @@ pub struct BuildReport {
     pub total_edges: usize,
 }
 
-#[derive(Debug, Clone, Default, PartialEq, Eq)]
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct UpdateReport {
     pub updated: Vec<String>,
     pub removed: Vec<String>,
@@ -59,7 +60,7 @@ pub struct UpdateReport {
     pub moves: BTreeMap<String, String>,
 }
 
-#[derive(Debug, Clone, Default, PartialEq, Eq)]
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct SeedReport {
     pub contracts: usize,
     pub units: usize,

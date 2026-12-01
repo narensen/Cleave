@@ -20,7 +20,7 @@ use crate::retrieval::{
 };
 use crate::search::{SearchConfig, hybrid_locate_files_in_tree_with_config};
 use crate::store::CleaveDb;
-use crate::update::build;
+use crate::update::{build, update_files};
 
 struct CachedWorkspace {
     dir: PathBuf,
@@ -235,13 +235,25 @@ pub fn tool_definitions() -> Vec<Value> {
             "description": "Incrementally refresh the local .cleave index.",
             "inputSchema": { "type": "object", "properties": {} }
         }),
+        json!({
+            "name": "cleave_update",
+            "description": "Incrementally re-parse and refresh specific edited relative paths.",
+            "inputSchema": {
+                "type": "object",
+                "required": ["paths"],
+                "properties": {
+                    "paths": { "type": "array", "items": { "type": "string" } }
+                }
+            }
+        }),
     ]
 }
 
 fn call_tool(cache: &mut [CachedWorkspace], name: &str, args: &Value) -> Value {
-    let outcome: anyhow::Result<String> = (|| {
+    let outcome: anyhow::Result<(String, Value)> = (|| {
         if name == "cleave_reindex" {
             let mut lines = Vec::with_capacity(cache.len());
+            let mut reports = Vec::with_capacity(cache.len());
             for ws in cache.iter_mut() {
                 let r = ws.force_reindex()?;
                 lines.push(format!(
@@ -253,8 +265,33 @@ fn call_tool(cache: &mut [CachedWorkspace], name: &str, args: &Value) -> Value {
                     r.parsed.len(),
                     r.unchanged
                 ));
+                reports.push(r);
             }
-            return Ok(lines.join("\n"));
+            return Ok((lines.join("\n"), json!({ "reports": reports })));
+        }
+
+        if name == "cleave_update" {
+            let paths: Vec<String> = args["paths"]
+                .as_array()
+                .ok_or_else(|| anyhow::anyhow!("`paths` array is required"))?
+                .iter()
+                .filter_map(|v| v.as_str().map(str::to_string))
+                .collect();
+            let primary = cache
+                .first_mut()
+                .ok_or_else(|| anyhow::anyhow!("no primary workspace"))?;
+            let report = update_files(&primary.dir, &paths)?;
+            let db = CleaveDb::open_or_rebuild(&primary.dir)?;
+            primary.nodes = db.all_nodes()?;
+            primary.edges = db.all_edges()?;
+            primary.index_mtime = CachedWorkspace::sqlite_mtime(&primary.dir);
+            let text = format!(
+                "Updated {}: {} updated, {} removed",
+                primary.dir.display(),
+                report.updated.len(),
+                report.removed.len()
+            );
+            return Ok((text, serde_json::to_value(&report)?));
         }
 
         for ws in cache.iter_mut() {
@@ -285,7 +322,7 @@ fn call_tool(cache: &mut [CachedWorkspace], name: &str, args: &Value) -> Value {
                     .iter()
                     .map(|w| (w.label.as_str(), w.nodes.as_slice(), w.edges.as_slice()))
                     .collect();
-                smart_context_with_graph(
+                let (res, text) = smart_context_with_graph(
                     &primary.dir,
                     &primary.nodes,
                     &primary.edges,
@@ -294,8 +331,8 @@ fn call_tool(cache: &mut [CachedWorkspace], name: &str, args: &Value) -> Value {
                     depth,
                     include_tests,
                     &extra_refs,
-                )
-                .map(|(_, text)| text)
+                )?;
+                Ok((text, serde_json::to_value(&res)?))
             }
             "cleave_locate" => {
                 let query = args["query"].as_str().unwrap_or("").trim();
@@ -326,7 +363,7 @@ fn call_tool(cache: &mut [CachedWorkspace], name: &str, args: &Value) -> Value {
                         f.top_symbols.join(", ")
                     );
                 }
-                Ok(text)
+                Ok((text, json!({ "query": query, "files": files })))
             }
             "cleave_search" => {
                 let query = args["query"].as_str().unwrap_or("");
@@ -335,7 +372,8 @@ fn call_tool(cache: &mut [CachedWorkspace], name: &str, args: &Value) -> Value {
                     .iter()
                     .map(|w| (w.label.as_str(), w.nodes.as_slice(), w.edges.as_slice()))
                     .collect();
-                federated_search_graphs(&ws_refs, query, limit).map(|(_, text)| text)
+                let (hits, text) = federated_search_graphs(&ws_refs, query, limit)?;
+                Ok((text, json!({ "query": query, "hits": hits })))
             }
             "cleave_impact" => {
                 let target = args["target"]
@@ -348,14 +386,24 @@ fn call_tool(cache: &mut [CachedWorkspace], name: &str, args: &Value) -> Value {
                 }
                 let depth = args["depth"].as_u64().map(|n| n as usize).unwrap_or(3);
                 let limit = args["limit"].as_u64().map(|n| n as usize).unwrap_or(40);
-                blast_radius_with_graph(&primary.nodes, &primary.edges, target, depth, limit)
-                    .map(|(_, text)| text)
+                let (res, text) =
+                    blast_radius_with_graph(&primary.nodes, &primary.edges, target, depth, limit)?;
+                Ok((text, serde_json::to_value(&res)?))
             }
             "cleave_taint" => {
-                let target = args["target"].as_str().map(str::trim).filter(|s| !s.is_empty());
+                let target = args["target"]
+                    .as_str()
+                    .map(str::trim)
+                    .filter(|s| !s.is_empty());
                 let depth = args["depth"].as_u64().map(|n| n as usize).unwrap_or(4);
-                trace_taint_with_graph(&primary.dir, &primary.nodes, &primary.edges, target, depth)
-                    .map(|(_, text)| text)
+                let (res, text) = trace_taint_with_graph(
+                    &primary.dir,
+                    &primary.nodes,
+                    &primary.edges,
+                    target,
+                    depth,
+                )?;
+                Ok((text, serde_json::to_value(&res)?))
             }
             "cleave_source" => {
                 if let Some(id) = args["id"].as_str()
@@ -371,17 +419,25 @@ fn call_tool(cache: &mut [CachedWorkspace], name: &str, args: &Value) -> Value {
                     } else {
                         header
                     };
-                    return Ok(clipped);
+                    return Ok((clipped, serde_json::to_value(&slice)?));
                 }
-                execute_op(&primary.dir, "source", args).map(|o| o.text)
+                let out = execute_op(&primary.dir, "source", args)?;
+                Ok((out.text, out.json))
             }
             other => anyhow::bail!("unknown tool `{other}`"),
         }
     })();
 
     match outcome {
-        Ok(text) => json!({ "content": [{ "type": "text", "text": text }], "isError": false }),
-        Err(err) => json!({ "content": [{ "type": "text", "text": format!("{err:#}") }], "isError": true }),
+        Ok((text, structured)) => json!({
+            "content": [{ "type": "text", "text": text }],
+            "structuredContent": structured,
+            "isError": false
+        }),
+        Err(err) => json!({
+            "content": [{ "type": "text", "text": format!("{err:#}") }],
+            "isError": true
+        }),
     }
 }
 
