@@ -95,7 +95,7 @@ def main() -> None:
     ord_map = load_map(LOGS / "top30_ordered_chunks_857.jsonl")
     cr_lazy = load_map(LOGS / "lazy_top30_coderank.jsonl")
     cr_full_ood = load_map(LOGS / "coderank_fullfile_ood_results.jsonl")
-    p1_rows = [json.loads(l) for l in (LOGS / "e2e_grok_stratified.jsonl").read_text().splitlines() if l.strip()]
+    p1_rows = [json.loads(l) for l in (LOGS / "e2e_agent_stratified.jsonl").read_text().splitlines() if l.strip()]
     p1_ids = {r["task_id"] for r in p1_rows}
 
     # Phase 1 empirical variance inputs (completed paired n=19 baseline vs slim)

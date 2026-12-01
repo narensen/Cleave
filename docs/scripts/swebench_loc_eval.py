@@ -7,8 +7,8 @@ import subprocess
 import time
 from pathlib import Path
 
-TM_FLOW = "/home/naren/.t3/projects/taskmaster/target/release/tm-flow"
-DATA_PATH = Path("/home/naren/.t3/userdata/providers/antigravity/ac0a3dfd6dddb20962cecff6ee5fe65e19d3923be20e52c5ab52ff877f7e4c32/antigravity-acp/brain/3f6ce219-adfe-4cb2-986b-b69a18d591c9/scratch/swebench_lite.json")
+TM_FLOW = "target/release/cleave"
+DATA_PATH = Path("docs/logs/swebench_lite.json")
 REPOS_DIR = Path.home() / ".cache/swebench_repos"
 TARGET_REPOS = {"pallets/flask", "psf/requests", "pytest-dev/pytest", "pylint-dev/pylint"}
 
@@ -149,7 +149,7 @@ def main():
         print(f"Avg Query:   {sum(r['query_ms'] for r in results)/n:.1f} ms")
         print(f"Avg Tokens:  {sum(r['delivered_tok'] for r in results)/n:.0f} (vs {sum(r['naive_tok'] for r in results)/n:.0f} naive, {sum(r['saved_pct'] for r in results)/n:.1f}% saved)")
 
-    out = Path("/home/naren/.t3/userdata/providers/antigravity/ac0a3dfd6dddb20962cecff6ee5fe65e19d3923be20e52c5ab52ff877f7e4c32/antigravity-acp/brain/3f6ce219-adfe-4cb2-986b-b69a18d591c9/scratch/swebench_loc_results.json")
+    out = Path("docs/logs/swebench_loc_results.json")
     out.write_text(json.dumps(results, indent=2))
 
 if __name__ == "__main__":

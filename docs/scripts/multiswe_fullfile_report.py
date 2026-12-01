@@ -4,9 +4,9 @@ import json
 import sys
 from pathlib import Path
 
-SCRATCH = Path("/home/naren/.t3/userdata/providers/antigravity/ac0a3dfd6dddb20962cecff6ee5fe65e19d3923be20e52c5ab52ff877f7e4c32/antigravity-acp/brain/3f6ce219-adfe-4cb2-986b-b69a18d591c9/scratch")
-CLEAVE_DATA = Path("/home/naren/projects/cleave/data")
-sys.path.insert(0, "/home/naren/projects/cleave/eval")
+SCRATCH = Path("docs/logs")
+CLEAVE_DATA = Path("./data")
+sys.path.insert(0, "./eval")
 import sigir_analysis as sa
 
 

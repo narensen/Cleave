@@ -11,9 +11,9 @@ from collections import defaultdict
 from pathlib import Path
 import numpy as np
 
-SCRATCH = Path("/home/naren/.t3/userdata/providers/antigravity/ac0a3dfd6dddb20962cecff6ee5fe65e19d3923be20e52c5ab52ff877f7e4c32/antigravity-acp/brain/3f6ce219-adfe-4cb2-986b-b69a18d591c9/scratch")
-LOGS = Path("/home/naren/projects/cleave/docs/logs")
-DATA = Path("/home/naren/projects/cleave/data")
+SCRATCH = Path("docs/logs")
+LOGS = Path("docs/logs")
+DATA = Path("./data")
 load_map = lambda p: {r["instance_id"]: r for r in [json.loads(l) for l in p.read_text().splitlines() if l.strip()]}
 
 def perm_p(a, b, B=10000, seed=42):

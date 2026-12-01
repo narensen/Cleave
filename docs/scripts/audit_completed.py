@@ -12,7 +12,7 @@ import json, math, random, statistics
 from collections import defaultdict
 from pathlib import Path
 
-SCRATCH = Path("/home/naren/.t3/userdata/providers/antigravity/ac0a3dfd6dddb20962cecff6ee5fe65e19d3923be20e52c5ab52ff877f7e4c32/antigravity-acp/brain/3f6ce219-adfe-4cb2-986b-b69a18d591c9/scratch")
+SCRATCH = Path("docs/logs")
 load_jsonl = lambda name: [json.loads(l) for l in (SCRATCH / name).read_text().splitlines() if l.strip()]
 
 def mcnemar_p(a, b):
@@ -162,7 +162,7 @@ def main():
             print(f"  {lbl:18s} {k:18s}: A@1={f1:5.2f}% A@3={f3:5.2f}% A@5={f5:5.2f}% A@10={f10:5.2f}% MRR={mrr:.4f}")
 
     print("\n================ 2. E2E GROK-4.7 N=26 (78 RUNS) FULL AUDIT ================")
-    e2e = load_jsonl("e2e_grok_stratified.jsonl")
+    e2e = load_jsonl("e2e_agent_stratified.jsonl")
     by_id = defaultdict(dict)
     for r in e2e:
         by_id[r["task_id"]][r["arm"]] = r

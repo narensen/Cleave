@@ -12,9 +12,9 @@ from pathlib import Path
 import numpy as np
 from scipy.stats import t as student_t
 
-LOGS = Path("/home/naren/projects/cleave/docs/logs")
-SCRATCH = Path("/home/naren/.t3/userdata/providers/antigravity/ac0a3dfd6dddb20962cecff6ee5fe65e19d3923be20e52c5ab52ff877f7e4c32/antigravity-acp/brain/3f6ce219-adfe-4cb2-986b-b69a18d591c9/scratch")
-DATA = Path("/home/naren/projects/cleave/data")
+LOGS = Path("docs/logs")
+SCRATCH = Path("docs/logs")
+DATA = Path("./data")
 load_map = lambda p: {r["instance_id"]: r for r in [json.loads(l) for l in p.read_text().splitlines() if l.strip()]}
 
 def mrr_of(rk): return (1.0 / rk) if (rk is not None and rk <= 10) else 0.0

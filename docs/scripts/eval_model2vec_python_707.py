@@ -17,7 +17,7 @@ from pathlib import Path
 import numpy as np
 from model2vec import StaticModel
 
-SCRATCH = Path("/home/naren/.t3/userdata/providers/antigravity/ac0a3dfd6dddb20962cecff6ee5fe65e19d3923be20e52c5ab52ff877f7e4c32/antigravity-acp/brain/3f6ce219-adfe-4cb2-986b-b69a18d591c9/scratch")
+SCRATCH = Path("docs/logs")
 CLEAVE_BIN = "/tmp/cleave_ctx_ast_src/target/release/cleave"
 SW_REPOS = Path.home() / ".cache/swebench_repos"
 OUT_JSONL = SCRATCH / "model2vec_python_707_results.jsonl"

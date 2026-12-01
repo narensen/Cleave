@@ -8,8 +8,8 @@ import time
 from collections import Counter
 from pathlib import Path
 
-TM_FLOW = "/home/naren/.t3/projects/taskmaster/target/release/tm-flow"
-SCRATCH = Path("/home/naren/.t3/userdata/providers/antigravity/ac0a3dfd6dddb20962cecff6ee5fe65e19d3923be20e52c5ab52ff877f7e4c32/antigravity-acp/brain/3f6ce219-adfe-4cb2-986b-b69a18d591c9/scratch")
+TM_FLOW = "target/release/cleave"
+SCRATCH = Path("docs/logs")
 DATA_PATH = SCRATCH / "swebench_lite.json"
 REPOS_DIR = Path.home() / ".cache/swebench_repos"
 OUT_JSONL = SCRATCH / "swebench_115_results.jsonl"

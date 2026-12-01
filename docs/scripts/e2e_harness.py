@@ -23,9 +23,9 @@ import time
 from collections import Counter, defaultdict
 from pathlib import Path
 
-SCRATCH = Path("/home/naren/.t3/userdata/providers/antigravity/ac0a3dfd6dddb20962cecff6ee5fe65e19d3923be20e52c5ab52ff877f7e4c32/antigravity-acp/brain/3f6ce219-adfe-4cb2-986b-b69a18d591c9/scratch")
-CTX_BIN = Path("/home/naren/.t3/projects/taskmaster/target/release/examples/context_bench")
-TM_FLOW_BIN = Path("/home/naren/.t3/projects/taskmaster/target/release/tm-flow")
+SCRATCH = Path("docs/logs")
+CTX_BIN = Path("target/release/examples/context_bench")
+TM_FLOW_BIN = Path("target/release/cleave")
 SWE_LITE = SCRATCH / "swebench_lite.json"
 SWE_CACHE = Path.home() / ".cache/swebench_repos"
 MSWE_CACHE = Path.home() / ".cache/multiswe_repos"

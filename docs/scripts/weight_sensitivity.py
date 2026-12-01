@@ -6,8 +6,8 @@ import subprocess
 import sys
 from pathlib import Path
 
-TM_FLOW = "/home/naren/.t3/projects/taskmaster/target/release/tm-flow"
-SCRATCH = Path("/home/naren/.t3/userdata/providers/antigravity/ac0a3dfd6dddb20962cecff6ee5fe65e19d3923be20e52c5ab52ff877f7e4c32/antigravity-acp/brain/3f6ce219-adfe-4cb2-986b-b69a18d591c9/scratch")
+TM_FLOW = "target/release/cleave"
+SCRATCH = Path("docs/logs")
 
 WEIGHT_GRID = [
     ("0.58,0.42,3.5,25 (default)", "0.58,0.42,3.5,25"),
