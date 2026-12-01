@@ -4,8 +4,9 @@ Zero external runtime dependencies (Python 3.9+). Communicates with a persistent
 
 ## Installation
 
+Prebuilt wheels bundle the native `cleave` Rust binary directly (Linux x64/arm64, macOS arm64/x64, Windows x64) — **no Rust or Cargo needed**:
+
 ```bash
-cargo install cleave-ctx
 pip install cleave-ctx
 ```
 

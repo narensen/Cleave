@@ -1,6 +1,6 @@
 [package]
 name = "cleave-ctx"
-version = "1.0.0"
+version = "1.1.0"
 edition = "2024"
 license = "MIT"
 description = "Zero-GPU polyglot code knowledge graph, AST+BM25F file localizer, and token-budgeted context manager for Rust, Python, and JavaScript/TypeScript"
@@ -8,7 +8,7 @@ repository = "https://github.com/narensen/Cleave"
 readme = "README.md"
 keywords = ["code-search", "context", "ast", "bm25", "mcp"]
 categories = ["development-tools", "text-processing"]
-exclude = ["bindings/", "docs/", "mkdocs.yml", ".cleave/", "site/"]
+exclude = ["bindings/", "docs/", "scripts/", "mkdocs.yml", ".cleave/", "site/"]
 
 [lib]
 name = "cleave"

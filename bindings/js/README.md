@@ -2,13 +2,11 @@
 
 Zero-GPU polyglot code localization and token-budgeted context management powered by [Cleave](https://github.com/narensen/Cleave).
 
+Prebuilt platform binary packages (`cleave-ctx-linux-x64`, `cleave-ctx-linux-arm64`, `cleave-ctx-darwin-arm64`, `cleave-ctx-darwin-x64`, `cleave-ctx-win32-x64`) are installed automatically via `optionalDependencies` — **no Rust or Cargo installation required**.
+
 ## Install
 
 ```bash
-# 1. Install the Rust engine binary
-cargo install cleave-ctx
-
-# 2. Install the JS/TS SDK
 npm install cleave-ctx
 ```
 
@@ -32,4 +30,11 @@ try {
 } finally {
   await ctx.close();
 }
+```
+
+The bundled `cleave` CLI and MCP server are also available directly via `npx`:
+
+```bash
+npx cleave locate . "verifySessionCookie" --limit 10
+npx cleave mcp .
 ```

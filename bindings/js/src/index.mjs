@@ -1,8 +1,17 @@
 import { spawn } from "node:child_process";
 import fs from "node:fs";
+import { createRequire } from "node:module";
 import path from "node:path";
 import readline from "node:readline";
 import { fileURLToPath } from "node:url";
+
+const PLATFORM_PACKAGES = {
+  "linux-x64": "cleave-ctx-linux-x64",
+  "linux-arm64": "cleave-ctx-linux-arm64",
+  "darwin-arm64": "cleave-ctx-darwin-arm64",
+  "darwin-x64": "cleave-ctx-darwin-x64",
+  "win32-x64": "cleave-ctx-win32-x64",
+};
 
 export class CleaveError extends Error {
   constructor(message) {
@@ -12,7 +21,15 @@ export class CleaveError extends Error {
 }
 
 /**
- * Locate the compiled `cleave` binary via explicit path, `CLEAVE_BIN`, PATH, or local Cargo target/.
+ * Locate the bundled or installed `cleave` binary.
+ *
+ * Search order:
+ * 1. Explicit `binary` option
+ * 2. `CLEAVE_BIN` environment variable
+ * 3. Platform-specific npm optionalDependency (`cleave-ctx-<os>-<arch>`)
+ * 4. System `PATH`
+ * 5. Repo-local Cargo `target/release` or `target/debug` (source checkouts)
+ *
  * @param {string} [explicit]
  * @returns {string}
  */
@@ -27,6 +44,19 @@ export function resolveBinary(explicit) {
   }
 
   const exe = process.platform === "win32" ? "cleave.exe" : "cleave";
+
+  const platKey = `${process.platform}-${process.arch}`;
+  const platPkg = PLATFORM_PACKAGES[platKey];
+  if (platPkg) {
+    try {
+      const require = createRequire(import.meta.url);
+      const cand = require.resolve(`${platPkg}/bin/${exe}`);
+      if (fs.existsSync(cand)) return cand;
+    } catch {
+      // Optional dependency not installed; fall through to PATH / local target
+    }
+  }
+
   const pathDirs = (process.env.PATH || "").split(path.delimiter);
   for (const dir of pathDirs) {
     if (!dir) continue;
@@ -42,7 +72,9 @@ export function resolveBinary(explicit) {
   }
 
   throw new CleaveError(
-    "Could not locate the `cleave` binary. Build it with `cargo build --release`, add it to PATH, or set CLEAVE_BIN=/path/to/cleave."
+    `Could not locate the \`cleave\` binary for ${platKey}. ` +
+      "Reinstall `cleave-ctx` without `--no-optional`, install via `cargo install cleave-ctx`, " +
+      "or set CLEAVE_BIN=/path/to/cleave."
   );
 }
 

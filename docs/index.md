@@ -19,15 +19,15 @@ Cleave builds a deterministic, parser-backed code knowledge graph locally on CPU
 === "Python (PyPI)"
 
     ```bash
-    cargo install cleave-ctx   # installs the Rust engine binary
-    pip install cleave-ctx     # zero-dependency Python SDK
+    # Bundles the native `cleave` binary — no Rust or Cargo needed
+    pip install cleave-ctx
     ```
 
 === "JavaScript / TypeScript (npm)"
 
     ```bash
-    cargo install cleave-ctx   # installs the Rust engine binary
-    npm install cleave-ctx     # zero-dependency ESM + TypeScript SDK
+    # Installs the native platform binary automatically — no Rust or Cargo needed
+    npm install cleave-ctx
     ```
 
 ## Core Capabilities

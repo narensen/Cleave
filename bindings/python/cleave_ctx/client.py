@@ -6,6 +6,8 @@ import json
 import os
 import shutil
 import subprocess
+import sys
+import sysconfig
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Iterable, Optional, Sequence
@@ -107,7 +109,15 @@ class UpdateReport:
 
 
 def resolve_binary(explicit: Optional[str | os.PathLike[str]] = None) -> str:
-    """Locate the compiled `cleave` binary via explicit path, `CLEAVE_BIN`, PATH, or local target/."""
+    """Locate the bundled or installed `cleave` binary.
+
+    Search order:
+    1. Explicit `binary` argument
+    2. `CLEAVE_BIN` environment variable
+    3. Bundled wheel scripts directory (works even without activating the virtualenv)
+    4. System `PATH`
+    5. Repo-local Cargo `target/release` or `target/debug` (source checkouts)
+    """
     if explicit is not None:
         p = Path(explicit)
         if p.is_file():
@@ -118,6 +128,19 @@ def resolve_binary(explicit: Optional[str | os.PathLike[str]] = None) -> str:
     if env_bin and Path(env_bin).is_file():
         return env_bin
 
+    exe = "cleave.exe" if os.name == "nt" else "cleave"
+
+    # Check the active Python environment's scripts dir (where maturin bin wheels install `cleave`)
+    candidates: list[Path] = []
+    scripts_dir = sysconfig.get_path("scripts")
+    if scripts_dir:
+        candidates.append(Path(scripts_dir) / exe)
+    candidates.append(Path(sys.executable).resolve().parent / exe)
+    candidates.append(Path(sys.prefix) / ("Scripts" if os.name == "nt" else "bin") / exe)
+    for cand in candidates:
+        if cand.is_file():
+            return str(cand)
+
     on_path = shutil.which("cleave")
     if on_path:
         return on_path
@@ -125,13 +148,14 @@ def resolve_binary(explicit: Optional[str | os.PathLike[str]] = None) -> str:
     # Check repo-local cargo target directories when developing from source.
     repo_root = Path(__file__).resolve().parents[3]
     for profile in ("release", "debug"):
-        cand = repo_root / "target" / profile / ("cleave.exe" if os.name == "nt" else "cleave")
+        cand = repo_root / "target" / profile / exe
         if cand.is_file():
             return str(cand)
 
     raise FileNotFoundError(
-        "Could not locate the `cleave` binary. Build it with `cargo build --release`, "
-        "add it to PATH, or set CLEAVE_BIN=/path/to/cleave."
+        "Could not locate the `cleave` binary. Install a prebuilt wheel via "
+        "`pip install --upgrade cleave-ctx`, install via `cargo install cleave-ctx`, "
+        "or set CLEAVE_BIN=/path/to/cleave."
     )
 
 

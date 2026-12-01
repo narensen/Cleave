@@ -2,21 +2,14 @@
 
 This guide takes you from installation to your first localized files and budgeted context bundle in under two minutes.
 
-## 1. Install the `cleave` Engine Binary
+## 1. Install
 
-The Python and JavaScript/TypeScript SDKs communicate with a persistent in-memory `cleave` Rust worker over stdio JSON-RPC 2.0 (keeping the AST and dependency graph hot in RAM for millisecond warm queries).
-
-```bash
-cargo install cleave-ctx
-```
-
-Or build from source:
+Prebuilt packages for **Python** and **JavaScript/TypeScript** bundle the compiled Rust `cleave` binary directly (Linux x64/arm64, macOS arm64/x64, Windows x64) — **no Rust or Cargo installation required**:
 
 ```bash
-git clone https://github.com/narensen/Cleave.git
-cd Cleave
-cargo build --release
-# Binary is at ./target/release/cleave
+pip install cleave-ctx     # Python SDK + bundled `cleave` CLI
+npm install cleave-ctx     # JS/TS SDK + bundled platform binary
+cargo install cleave-ctx   # Standalone Rust CLI / crate
 ```
 
 ### Binary Discovery Order (Python & JS SDKs)
@@ -25,8 +18,9 @@ Both `cleave-ctx` SDKs locate the `cleave` binary automatically in this order:
 
 1. Explicit `binary` option passed to `Cleave(root, binary=...)` / `new Cleave(root, { binary })`.
 2. Environment variable `CLEAVE_BIN=/path/to/cleave`.
-3. `cleave` on your system `PATH` (e.g., from `cargo install cleave-ctx`).
-4. Repo-local `target/release/cleave` or `target/debug/cleave` when running inside a source checkout.
+3. Bundled binary shipped with the package (Python wheel scripts dir / npm `cleave-ctx-<os>-<arch>` optionalDependency).
+4. `cleave` on your system `PATH` (e.g., from `cargo install cleave-ctx`).
+5. Repo-local `target/release/cleave` or `target/debug/cleave` when running inside a source checkout.
 
 ## 2. Run Your First Query
 

@@ -26,9 +26,139 @@ jobs:
           PYTHONPATH=bindings/python python3 -W error -m unittest discover -s bindings/python/tests -v
           npm test --prefix bindings/js
 
-  publish-pypi:
-    name: Publish cleave-ctx to PyPI (OIDC Trusted Publishing)
+  build-wheels:
+    name: Build Python wheel (${{ matrix.target }})
     needs: verify
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-22.04
+            target: x86_64-unknown-linux-gnu
+            manylinux: "2_28"
+          - os: ubuntu-22.04-arm
+            target: aarch64-unknown-linux-gnu
+            manylinux: "2_28"
+          - os: macos-14
+            target: aarch64-apple-darwin
+            manylinux: ""
+          - os: macos-14
+            target: x86_64-apple-darwin
+            manylinux: ""
+          - os: windows-latest
+            target: x86_64-pc-windows-msvc
+            manylinux: ""
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+
+      - name: Build bundled-binary wheel with maturin
+        uses: PyO3/maturin-action@v1
+        with:
+          working-directory: bindings/python
+          target: ${{ matrix.target }}
+          manylinux: ${{ matrix.manylinux }}
+          args: --release --out dist
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wheel-${{ matrix.target }}
+          path: bindings/python/dist/*.whl
+
+  build-npm-binaries:
+    name: Build npm native binary (${{ matrix.npm_os }}-${{ matrix.npm_cpu }})
+    needs: verify
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-22.04
+            target: x86_64-unknown-linux-gnu
+            npm_os: linux
+            npm_cpu: x64
+            ext: ""
+          - runner: ubuntu-22.04-arm
+            target: aarch64-unknown-linux-gnu
+            npm_os: linux
+            npm_cpu: arm64
+            ext: ""
+          - runner: macos-14
+            target: aarch64-apple-darwin
+            npm_os: darwin
+            npm_cpu: arm64
+            ext: ""
+          - runner: macos-14
+            target: x86_64-apple-darwin
+            npm_os: darwin
+            npm_cpu: x64
+            ext: ""
+          - runner: windows-latest
+            target: x86_64-pc-windows-msvc
+            npm_os: win32
+            npm_cpu: x64
+            ext: ".exe"
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+
+      - name: Build release binary
+        run: cargo build --release --target ${{ matrix.target }} --bin cleave
+
+      - name: Strip Unix binary
+        if: runner.os != 'Windows'
+        run: strip target/${{ matrix.target }}/release/cleave || true
+
+      - name: Stage npm platform package
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Create staged platform package
+        run: >
+          node scripts/stage-npm-pkg.mjs
+          --os ${{ matrix.npm_os }}
+          --cpu ${{ matrix.npm_cpu }}
+          --binary target/${{ matrix.target }}/release/cleave${{ matrix.ext }}
+          --out staged-npm/cleave-ctx-${{ matrix.npm_os }}-${{ matrix.npm_cpu }}
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: npm-pkg-${{ matrix.npm_os }}-${{ matrix.npm_cpu }}
+          path: staged-npm/cleave-ctx-${{ matrix.npm_os }}-${{ matrix.npm_cpu }}
+
+  publish-pypi:
+    name: Publish cleave-ctx platform wheels to PyPI (OIDC)
+    needs: build-wheels
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: wheel-*
+          merge-multiple: true
+          path: dist/
+
+      - name: List wheels
+        run: ls -lh dist/
+
+      - name: Publish wheels to PyPI
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: dist/
+
+  publish-npm:
+    name: Publish cleave-ctx & 5 platform packages to npm
+    needs: build-npm-binaries
     runs-on: ubuntu-latest
     permissions:
       id-token: write
@@ -36,17 +166,29 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Install uv
-        uses: astral-sh/setup-uv@v5
-
-      - name: Build Python sdist & wheel
-        working-directory: bindings/python
-        run: uv build
-
-      - name: Publish to PyPI
-        uses: pypa/gh-action-pypi-publish@release/v1
+      - uses: actions/setup-node@v4
         with:
-          packages-dir: bindings/python/dist/
+          node-version: "22"
+          registry-url: "https://registry.npmjs.org"
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: npm-pkg-*
+          path: staged-npm/
+
+      - name: Publish platform binary packages & root cleave-ctx
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          if [ -z "$NODE_AUTH_TOKEN" ]; then
+            echo "NPM_TOKEN secret not set; skipping npm publish."
+            exit 0
+          fi
+          for dir in staged-npm/npm-pkg-*; do
+            echo "Publishing $dir ..."
+            (cd "$dir" && chmod +x bin/cleave 2>/dev/null || true; npm publish --access public)
+          done
+          (cd bindings/js && npm publish --access public)
 
   publish-crates:
     name: Publish cleave-ctx to crates.io
@@ -68,29 +210,3 @@ jobs:
             exit 0
           fi
           cargo publish
-
-  publish-npm:
-    name: Publish cleave-ctx to npm
-    needs: verify
-    runs-on: ubuntu-latest
-    permissions:
-      id-token: write
-      contents: read
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "22"
-          registry-url: "https://registry.npmjs.org"
-
-      - name: Publish npm package
-        working-directory: bindings/js
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-        run: |
-          if [ -z "$NODE_AUTH_TOKEN" ]; then
-            echo "NPM_TOKEN secret not set; skipping npm publish."
-            exit 0
-          fi
-          npm publish --provenance --access public

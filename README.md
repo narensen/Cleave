@@ -59,12 +59,12 @@ fn main() -> anyhow::Result<()> {
 }
 ```
 
-### 3. Python SDK (`bindings/python`)
+### 3. Python SDK (`pip install cleave-ctx`)
 
-Zero runtime dependencies (Python 3.9+); talks to a persistent in-memory `cleave` worker over stdio JSON-RPC 2.0:
+Zero runtime dependencies (Python 3.9+); prebuilt platform wheels bundle the native `cleave` binary directly — **no Rust or Cargo required**:
 
 ```bash
-pip install -e bindings/python
+pip install cleave-ctx
 ```
 
 ```python
@@ -81,12 +81,12 @@ with Cleave(".") as ctx:
     ctx.update_files(["src/auth.py"])
 ```
 
-### 4. JavaScript / TypeScript SDK (`bindings/js`)
+### 4. JavaScript / TypeScript SDK (`npm install cleave-ctx`)
 
-Zero runtime dependencies (Node 18+, ESM + full `.d.ts` types, supports `await using`):
+Zero runtime dependencies (Node 18+, ESM + full `.d.ts` types, supports `await using`); prebuilt platform binaries are installed automatically via `optionalDependencies` — **no Rust or Cargo required**:
 
 ```bash
-npm install ./bindings/js
+npm install cleave-ctx
 ```
 
 ```ts
