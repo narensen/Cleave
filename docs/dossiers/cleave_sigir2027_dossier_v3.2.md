@@ -248,7 +248,7 @@ Adding structural graph centrality and 1-hop spreading activation inside Stage-1
 | **Multi-SWE (`150`)** | `38.0% -> 46.0%` (`+12/-0`, `p = 4.88e-04`) | `34.0% -> 44.0%` (`+15/-0`, `p = 6.10e-05`) | `918.7` | `96.60%` |
 | **POOLED (`857`)** | **`53.7% -> 59.7%` (`+52/-0`, `p = 4.44e-16`)** | **`48.4% -> 55.1%` (`+57/-0`, `p = 1.39e-17`)** | **`1,009.8`** | **`97.16%`** |
 
-*(Note: `bm25_ast` Focus Recall [`48.0%` Lite, `54.1%` OOD, `34.0%` Multi-SWE] differs from Stage-1 File `Acc@1` [`53.3%`, `54.3%`, `43.3%`] because `smart_context` selects top **symbol-level** focus spans via `hybrid_search_with_config` rather than Stage-1 file-fused rank-1 files via `hybrid_locate_files_in_tree_with_config`; 1-hop BFS over structural edges is purely additive on top of symbol-focus selection, rescuing `+57 / -0` files with zero losses.)*
+*(Note: `bm25_ast` Focus Recall [`48.0%` Lite, `54.1%` OOD, `34.0%` Multi-SWE] differs from Stage-1 File `Acc@1` [`53.3%`, `54.3%`, `43.3%`] because `smart_context` selects top **symbol-level** focus spans via `hybrid_search_with_config` rather than Stage-1 file-fused rank-1 files via `hybrid_locate_files_in_tree_with_config`. Moreover, a **matched-budget slicing control** [`cpu_cone_and_slice_control.py`] shows that spending the remaining token/file budget on next-ranked `+AST BM25F` files reaches `71.8%` [count-matched] / `75.5%` [char-matched] file recall vs. `55.1%` for 1-hop graph expansion. Accordingly, `smart_context` is strictly a **symbol-dependency context packager** rather than a file-recall mechanism.)*
 
 ### 5.2 Empirical Regime Boundary: `n_code_repo` & Confound Controls (`N = 857`)
 
@@ -266,7 +266,9 @@ Zero-oracle query-repository anchor density `n_code_repo` governs the lexical-vs
 - **Language & Confound Controls (`closure_tasks_1_2.py`):** Regressing $\Delta \text{MRR} = \text{MRR}_{\text{CodeRank}} - \text{MRR}_{\text{+AST}}$ on $\log(1 + n_{\text{code\_repo}})$ with controls for $\log(1 + q\_len)$, $\log(1 + \text{repo\_tok})$, `is_multiswe`, and **repository fixed effects** confirms that `n_code_repo` is **not** a language or repo artifact:
   - **Python (`Lite + OOD`, `n = 707`):** `log1p(ncr)` $b = -0.0869$ ($t = -2.89$) with length/size controls; **$b = -0.0676$ ($\text{se}=0.0339, t = -1.99$) with Repo Fixed Effects**.
   - **Multi-SWE (`Go/Rust/TS`, `n = 150`):** `log1p(ncr)` $b = -0.1369$ ($t = -2.62$) with controls; **$b = -0.1463$ ($\text{se}=0.0721, t = -2.03$) with Repo Fixed Effects**.
-  - **Pooled (`N = 857`):** `log1p(ncr)` $b = -0.0973$ ($t = -3.76$) with controls (`is_multiswe` $b = +0.0496, t = +1.21$, n.s.); **$b = -0.0813$ ($\text{se}=0.0307, t = -2.65$) with Repo Fixed Effects**.
+  - **Pooled (`N = 857`, $G = 22$ repo clusters, `final_ols_and_sweep.py` & `wild_bootstrap_ols.py`):**
+    - **Model A (Benchmark Control, no FE):** `log1p(ncr)` $b = -0.0973$ ($\text{HC3 } t = -3.78, p = 0.0002$; `Cluster(22)` $t = -5.23, p = 0.0000$; **22-repo wild cluster bootstrap $p = 0.0001$**); `log1p(q_len)` $b = +0.0849$ ($p = 0.0002$); `is_multiswe` $b = +0.0496$ ($p = 0.232$, n.s.).
+    - **Model B (Within-Repo FE, no `is_multiswe`):** `log1p(ncr)` $b = -0.0813$ ($\text{HC3 } t = -2.52, p = 0.0118$; `Cluster(22)` $t = -2.91, p = 0.0084$; **22-repo wild cluster bootstrap $p = 0.0007$**).
 
 ### 5.3 Dual-Signal Gate vs. Matched Random Routing & Oracle Upper Bound (`N = 857` & `N = 450`)
 
@@ -283,6 +285,29 @@ Our **training-free two-threshold Dual-Signal Gate (`n_code_repo <= 2 OR margin1
 | **SweRank POOLED (`450`)** | **38.2% (`172`)** | 50.0% / 0.6030 | 53.0% / 0.6382 | 54.2% / 78.0% / 0.6432 | `0.2817` / `0.1576` (A@1) | 66.2% / 0.7613 | 57.8% / 0.6951 |
 
 *(Note: On the `CodeRank` Pooled `N = 857` micro-average, `Margin12` [`57.3% / 0.6769`] ties `Dual-Signal` [`57.2% / 0.6768`] solely due to **corpus-composition skew**: Python accounts for `82.5%` [`707/857`] of pooled issues, masking `Margin12`'s breakdown on polyglot Multi-SWE [`47.3% / 0.5807`, non-significant `p_perm = 0.1796` vs `Dual-Signal` `52.0% / 0.6109`, `p_perm = 0.0092`]. Across the three splits, **macro-averaging** puts `Dual-Signal` clearly ahead at **`56.0% Acc@1 / 0.6613 MRR`** vs. `Margin12` `55.2% / 0.6559` and `LORO-CV` `53.3% / 0.6445`, making `Dual-Signal` the only rule that statistically improves every split. With `SweRankEmbed-Small`, whose dense baseline is stronger [`57.8% / 0.6951` pooled], the uncalibrated CodeRank gate still beats Always-CPU [`p = 0.0001`] and edges Random [`54.2%` vs `53.0%`], leaving ~`12` points of headroom toward the `66.2%` Oracle bound.)*
+
+### 5.4 Lazy Top-30 Dense Reranking & 2-Tier / 3-Tier Cascade (`N = 857` & `N = 450`)
+
+- **Any-Gold Candidate Recall (`Plain +AST BM25F`, `cpu_cone_and_slice_control.py`):** `K=10` `87.2%` (`10.9%` chunks) -> `K=20` `91.8%` (`18.5%` chunks) -> **`K=30` `93.7%` (`24.2%` chunks; `91.7%` Lite, `97.3%` OOD, `88.0%` Multi-SWE)** vs. `17.7%` matched-chunk random. For `n_code_repo > 2` (`n = 697`), Top-30 captures **`94.1%`** recall at **`21.7%`** of chunks.
+- **Lazy Top-30 GPU Reranking (`lazy_top30_gpu_eval.py`, `analyze_lazy_top30.py`):**
+
+| Model & Split (`n`) | `% Chunks` | Full-Repo (`A@1 / A@5 / MRR`) | Lazy Top-30 (`A@1 / A@5 / MRR`) | Retention (`A@5` / `MRR`) |
+| :--- | :---: | :---: | :---: | :---: |
+| `SweRank` Lite (`300`) | `20.1%` | `58.7% / 87.7% / 0.7113` | **`59.3% / 86.3% / 0.7084`** | `98.5% / 99.6%` |
+| `SweRank` Multi (`150`) | `37.4%` | `56.0% / 79.3% / 0.6628` | `54.7% / 77.3% / 0.6407` | `97.5% / 96.7%` |
+| **`SweRank` Pooled (`450`)** | **`25.8%`** | `57.8% / 84.9% / 0.6951` | **`57.8% / 83.3% / 0.6858`** | **`98.2% / 98.7%`** |
+| `SweRank` (`ncr > 2`, `339`) | **`22.1%`** | `59.9% / 86.1% / 0.7131` | **`59.9% / 84.7% / 0.7045`** | **`98.3% / 98.8%`** |
+| `CodeRank` Lite (`300`) | `20.1%` | `53.7% / 82.0% / 0.6598` | **`54.0% / 84.7% / 0.6677`** | `103.3% / 101.2%` |
+| `CodeRank` OOD (`407`) | `22.4%` | `58.2% / 87.5% / 0.7110` | **`59.5% / 89.7% / 0.7259`** | **`102.5% / 102.1%`** ($p=0.034$) |
+| `CodeRank` Multi (`150`) | `37.3%` | `53.3% / 78.7% / 0.6420` | `52.0% / 78.0% / 0.6267` | `99.2% / 97.6%` |
+| **`CodeRank` Pooled (`857`)** | **`24.2%`** | `55.8% / 84.0% / 0.6810` | **`56.2% / 85.9% / 0.6882`** | **`102.2% / 101.1%`** |
+| `CodeRank` (`ncr > 2`, `697`) | **`21.7%`** | `55.1% / 84.6% / 0.6794` | **`55.8% / 86.7% / 0.6889`** | **`102.4% / 101.4%`** |
+
+- **2-Tier & 3-Tier Cascade (`tau=2, delta=0.05`):**
+  - **2-Tier Lazy (`CodeRank`, `N=857`):** **`57.3% / 83.0% / 0.6786`** at **`9.9%` chunks** (`6.9%` Lite, `7.6%` OOD `60.2% / 88.5% / 0.7174`, `22.2%` Multi-SWE; $p=0.0001$ vs. CPU).
+  - **2-Tier Lazy (`SweRank`, `N=450`):** **`54.4% / 77.6% / 0.6419`** at **`12.0%` chunks** (`6.9%` Lite; $p=0.0002$ vs. CPU).
+  - **3-Tier (`Tier 0`: 0%, `Tier 1`: Lazy30, `Tier 2`: 100%):** `CodeRank` `57.4% / 82.7% / 0.6791` (`22.0%` chunks); `SweRank` `54.4% / 78.0% / 0.6447` (`27.4%` chunks).
+- **Cold First-Commit Wall Clock (CPU `build` + `locate` + `Lazy30` GPU + `query`):** `SweRank` Lite **`9,012.9 ms`** (`2.86×` vs. `25.8s` Full); `CodeRank` Lite **`8,636.6 ms`** (`3.45×` vs. `29.8s` Full); `CodeRank` Multi-SWE **`4,787.0 ms`** (`2.71×` vs. `13.0s` Full).
 
 ---
 
