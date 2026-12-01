@@ -128,36 +128,30 @@ For token-budgeted agent consumption, \texttt{smart\_context} selects the top $1
 
 \begin{table*}[t]
 \centering
-\caption{Retrieval effectiveness (co-primary \textbf{Acc@1} and \textbf{MRR}) and cold-index cost across all 857 issues. \textbf{Bold} highlights the best value within each device group (CPU, Full GPU, Lazy) per split. Python \textsc{CodeRankEmbed} cold time ($29{,}774\,\text{ms}$) reflects unthrottled \texttt{FP16} \texttt{bs=16} 12-repo timing (within $0.7\%$ of Lite \texttt{bs=24} $29{,}978\,\text{ms}$); Multi-SWE \textsc{CodeRankEmbed} accuracy ran at \texttt{bs=24} with clean \texttt{bs=16} cold timing of $12{,}989\,\text{ms}$. Lazy rows report issue-weighted / chunk-weighted chunk fractions (\texttt{iss/ch}). Pooled per-issue Oracle ceilings ($\max(\text{+AST}, \text{Full})$) reach $69.8\%$ Acc@1 / $0.7859$ MRR for \textsc{CodeRank} ($N=857$) and $66.2\%$ / $0.7613$ for \textsc{SweRank} ($N=450$).}
+\caption{Full-index and zero-GPU retrieval effectiveness (co-primary \textbf{Acc@1} and \textbf{MRR}) and cold-index cost across all 857 issues (Uniform \texttt{Lazy-K} results appear in Table~\ref{tab:lazy_frontier}). \textbf{Bold} highlights the best value within each device group (CPU, Full GPU) per split. Standalone \texttt{bm25\_src} runs in memory without AST indexing (\texttt{in-mem}). Python \textsc{CodeRankEmbed} cold time ($29{,}774\,\text{ms}$) reflects unthrottled \texttt{FP16} \texttt{bs=16} 12-repo timing (within $0.7\%$ of Lite \texttt{bs=24} $29{,}978\,\text{ms}$); Multi-SWE \textsc{CodeRankEmbed} accuracy ran at \texttt{bs=24} with clean \texttt{bs=16} cold timing of $12{,}989\,\text{ms}$. \textsuperscript{\dag}Omitted on Verified OOD due to potential training-repository overlap.}
 \label{tab:main_retrieval}
 \small
 \begin{tabular}{@{}ll|cc|cc|cc|c@{}}
 \toprule
-\textbf{Method} & \textbf{Dev.} & \multicolumn{2}{c|}{\textbf{SWE-Lite ($n=300$)}} & \multicolumn{2}{c|}{\textbf{Verified OOD ($n=407$)}} & \multicolumn{2}{c|}{\textbf{Multi-SWE ($n=150$)}} & \textbf{Cold Cost / Chunks} \\
- & & Acc@1 / Acc@5 & MRR & Acc@1 / Acc@5 & MRR & Acc@1 / Acc@5 & MRR & \textbf{(Py / Poly)} \\
+\textbf{Method} & \textbf{Dev.} & \multicolumn{2}{c|}{\textbf{SWE-Lite ($n=300$)}} & \multicolumn{2}{c|}{\textbf{Verified OOD ($n=407$)}} & \multicolumn{2}{c|}{\textbf{Multi-SWE ($n=150$)}} & \textbf{Cold Cost (Py / Poly)} \\
+ & & Acc@1 / Acc@5 & MRR & Acc@1 / Acc@5 & MRR & Acc@1 / Acc@5 & MRR & \textbf{or Pooled Ceiling} \\
 \midrule
-\texttt{bm25\_src} (BM25 baseline) & CPU & 46.0\% / 67.7\% & 0.5552 & 42.8\% / 77.2\% & 0.5661 & 38.0\% / 64.7\% & 0.4989 & --- \\
+\texttt{bm25\_src} (BM25 baseline) & CPU & 46.0\% / 67.7\% & 0.5552 & 42.8\% / 77.2\% & 0.5661 & 38.0\% / 64.7\% & 0.4989 & in-mem \\
 \textsc{Model2Vec} \texttt{potion-32M} & CPU & 26.0\% / 51.7\% & 0.3688 & 28.5\% / 53.6\% & 0.3903 & 30.7\% / 54.7\% & 0.4041 & 11.7 / 4.8\,ms \\
 \texttt{bm25\_ast} (\textsc{Cleave} +AST) & CPU & 53.3\% / 77.0\% & 0.6306 & 54.3\% / \textbf{85.7\%} & 0.6716 & \textbf{43.3\%} / \textbf{73.3\%} & \textbf{0.5479} & \textbf{1,293 / 363\,ms} \\
 \texttt{no\_trigram} (Auto Python) & CPU & \textbf{54.3\%} / \textbf{77.7\%} & \textbf{0.6383} & \textbf{57.7\%} / 85.0\% & \textbf{0.6906} & 39.3\% / \textbf{73.3\%} & 0.5295 & \textbf{1,293 / 363\,ms} \\
 \midrule
-\textsc{SPLADE} (Full-File) & GPU & --- & --- & --- & --- & 36.7\% / 62.7\% & 0.4790 & --- / 12,397\,ms \\
-\textsc{Qwen3-0.6B} (6.4K) & GPU & 38.3\% / 65.3\% & 0.500 & --- & --- & 40.0\% / 71.3\% & 0.538 & 25,725\,ms / --- \\
 \textsc{CodeRankEmbed} (Full-File) & GPU & 53.7\% / 82.0\% & 0.6598 & \textbf{58.2\%} / \textbf{87.5\%} & \textbf{0.7110} & 53.3\% / 78.7\% & 0.6420 & 29,774 / 12,989\,ms \\
-\textsc{SweRankEmbed-Small} (Full) & GPU & \textbf{58.7\%} / \textbf{87.7\%} & \textbf{0.7113} & --- & --- & \textbf{56.0\%} / \textbf{79.3\%} & \textbf{0.6628} & 25,763 / 13,055\,ms \\
+\textsc{SweRankEmbed-Small} (Full) & GPU & \textbf{58.7\%} / \textbf{87.7\%} & \textbf{0.7113} & \multicolumn{2}{c|}{n/a\textsuperscript{\dag}} & \textbf{56.0\%} / \textbf{79.3\%} & \textbf{0.6628} & 25,763 / 13,055\,ms \\
 \midrule
-Uniform \texttt{Lazy-K10} (\textsc{CR}) & Lazy & 54.0\% / 82.7\% & 0.6634 & \textbf{60.0\%} / 89.7\% & 0.7264 & 50.7\% / 72.7\% & 0.6040 & 10.9\% / 6.0\% (iss/ch) \\
-Uniform \texttt{Lazy-K20} (\textsc{CR}) & Lazy & 54.0\% / 84.3\% & 0.6683 & \textbf{60.0\%} / \textbf{90.7\%} & \textbf{0.7292} & 52.0\% / \textbf{77.3\%} & 0.6285 & 18.5\% / 11.0\% (iss/ch) \\
-Uniform \texttt{Lazy-K10} (\textsc{SR}) & Lazy & 59.0\% / 83.3\% & 0.6943 & --- & --- & 54.0\% / 74.0\% & 0.6206 & 12.2\% / 5.7\% (iss/ch) \\
-Uniform \texttt{Lazy-K20} (\textsc{SR}) & Lazy & \textbf{59.3\%} / \textbf{86.0\%} & \textbf{0.7059} & --- & --- & \textbf{56.0\%} / \textbf{77.3\%} & \textbf{0.6469} & 20.2\% / 10.7\% (iss/ch) \\
-\midrule
-Oracle ($\max(\text{+AST}, \textsc{CR})$) & --- & 67.0\% / --- & 0.7582 & 74.0\% / --- & 0.8260 & 64.0\% / --- & 0.7323 & --- \\
+Oracle ($\max(\text{+AST}, \textsc{CR})$) & Ref. & 67.0\% / 87.7\% & 0.7582 & 74.0\% / 93.9\% & 0.8260 & 64.0\% / 86.7\% & 0.7323 & Pool: 69.8\% / 0.7859 \\
+Oracle ($\max(\text{+AST}, \textsc{SR})$) & Ref. & 67.7\% / 90.3\% & 0.7761 & \multicolumn{2}{c|}{n/a\textsuperscript{\dag}} & 63.3\% / 86.7\% & 0.7316 & Pool: 66.2\% / 0.7613 \\
 \bottomrule
 \end{tabular}
 \end{table*}
 
 \paragraph{Retrieval Effectiveness vs.\ Non-Dense and Dense Baselines.}
-Table~\ref{tab:main_retrieval} summarizes all \textbf{857} issues ($13{,}240$ baseline evaluations plus uniform lazy evaluations across $K \in \{3,5,10,20,30\}$). On CPU, adding AST symbol structure (\texttt{bm25\_ast}) lifts Acc@1 over standalone \texttt{bm25\_src} by $+7.3$ points on Lite and $+11.5$ on Verified OOD (Holm-adjusted $H \le 0.0003$ across Family~A), while the $+5.3$-point gain on Multi-SWE ($38.0\% \to 43.3\%$, $+18/-10$) is not statistically significant (exact McNemar $p=0.1849$). \textsc{Cleave} significantly outperforms \textsc{Model2Vec} \texttt{potion-32M} across every split ($p < 10^{-4}$ on Lite/OOD; $p=0.0066$ Acc@1 on Multi-SWE, where \texttt{potion-32M} scores $0.0\%$ Acc@1 on TypeScript) and beats GPU \textsc{SPLADE} on Multi-SWE ($p=0.0113$ Acc@5, $p=0.0260$ MRR) at $32.04\times$ lower cold-index latency ($95\%$ CI $[19.21\times, 47.33\times]$).
+Table~\ref{tab:main_retrieval} summarizes all \textbf{857} issues ($13{,}240$ baseline evaluations; uniform lazy evaluations across $K \in \{3,5,10,20,30\}$ appear in Table~\ref{tab:lazy_frontier}). On CPU, adding AST symbol structure (\texttt{bm25\_ast}) lifts Acc@1 over standalone \texttt{bm25\_src} by $+7.3$ points on Lite and $+11.5$ on Verified OOD (Holm-adjusted $H \le 0.0003$ across Family~A), while the $+5.3$-point gain on Multi-SWE ($38.0\% \to 43.3\%$, $+18/-10$) is not statistically significant (exact McNemar $p=0.1849$). \textsc{Cleave} significantly outperforms \textsc{Model2Vec} \texttt{potion-32M} across every split ($p < 10^{-4}$ on Lite/OOD; $p=0.0066$ Acc@1 on Multi-SWE, where \texttt{potion-32M} scores $0.0\%$ Acc@1 on TypeScript). Against additional single-split GPU baselines omitted from Table~\ref{tab:main_retrieval}, \textsc{Cleave} beats full-file GPU \textsc{SPLADE} on Multi-SWE ($36.7\%$ Acc@1 / $62.7\%$ Acc@5 / $0.4790$ MRR; $p=0.0113$ Acc@5, $p=0.0260$ MRR) at $32.04\times$ lower cold-index latency ($12{,}397\,\text{ms}$, $95\%$ CI $[19.21\times, 47.33\times]$), and outperforms $6.4\,\text{K}$-char-capped \textsc{Qwen3-0.6B} on both Lite ($38.3\%$ / $65.3\%$ / $0.500$ MRR at $25{,}725\,\text{ms}$) and Multi-SWE ($40.0\%$ / $71.3\%$ / $0.538$ MRR).
 
 Against full-file \textsc{CodeRankEmbed}, \texttt{bm25\_ast} shows no statistically significant Acc@1 difference on Lite ($p=1.0000$, $40/41$ discordant), Verified OOD ($p=0.2112$, $64/80$), or pooled across all $857$ issues ($52.0\%$ vs.\ $55.8\%$, $120/152$ discordant, exact binomial McNemar $p=0.0600$), whereas \textsc{CodeRankEmbed} leads by $10.0$ Acc@1 points on Multi-SWE ($53.3\%$ vs.\ $43.3\%$) and leads pooled MRR ($0.6810$ vs.\ $0.6356$, $p=0.0009$). Breaking Multi-SWE down by language shows that CPU \texttt{+AST BM25F} outperforms GPU \textsc{SPLADE} on both Go ($53.7\%$ vs.\ $39.0\%$ Acc@1) and Rust ($53.7\%$ vs.\ $49.3\%$), while the dense advantage over \textsc{Cleave} is concentrated in TypeScript ($42$ prose-heavy Vue UI issues: $31.0\%$ vs.\ $16.7\%$ Acc@1, MRR $p_{\text{holm}} = 0.0350$, whereas Rust shows $p_{\text{holm}} \ge 0.263$ across all metrics). For context on the $274$-issue \textsc{LocAgent} subset (unpaired comparison under different protocols, using the Python ablation variant \texttt{no\_trigram}), zero-LLM \textsc{Cleave} reaches $54.74\%$ Acc@1 / $78.10\%$ Acc@5, below multi-turn GPT-4o \textsc{SWE-agent} ($57.30\%$ Acc@1) and \textsc{OpenHands} ($60.95\%$ Acc@1) on Acc@1 while exceeding their reported Acc@5 ($68.98\%$ and $73.72\%$). Per-issue Oracle ceilings ($\max(\text{+AST}, \text{Full Dense})$) reach $74.0\%$ Acc@1 / $0.8260$ MRR on Verified OOD, $69.8\%$ / $0.7859$ pooled for \textsc{CodeRank}, and $66.2\%$ / $0.7613$ pooled for \textsc{SweRank}.
 
@@ -226,7 +220,7 @@ $>3{,}500$ & 396 & 89.9/85.4 & 5.6 & 92.4/89.6 & 10.3 & 94.7/92.7 & 14.5 \\
  & $K=10$ & 10.9\% & 6.0\% & 56.2\% & 84.2\% & 0.6829 & $+0.0020$ $[-0.0135, +0.0167]$ \\
  & $K=20$ & 18.5\% & 11.0\% & 56.5\% & 86.1\% & 0.6903 & $+0.0093$ $[-0.0012, +0.0194]$ \\
  & $K=30$ & 24.2\% & 15.4\% & 56.2\% & 85.9\% & 0.6882 & $+0.0072$ $[-0.0024, +0.0163]$ \\
- & Full ($100\%$) & 100.0\% & 100.0\% & 55.8\% & 84.0\% & 0.6810 & --- \\
+ & Full ($100\%$) & 100.0\% & 100.0\% & 55.8\% & 84.0\% & 0.6810 & 0.0000 (ref.) \\
 \midrule
 \multirow{7}{*}{\shortstack[l]{\textsc{SweRankEmbed-Small}\\($N=450$)}}
  & $K=0$ (CPU) & 0.0\% & 0.0\% & 50.0\% & 75.8\% & 0.6030 & $-0.0921$ $[-0.1251, -0.0587]$ \\
@@ -235,7 +229,7 @@ $>3{,}500$ & 396 & 89.9/85.4 & 5.6 & 92.4/89.6 & 10.3 & 94.7/92.7 & 14.5 \\
  & $K=10$ & 12.2\% & 5.7\% & 57.3\% & 80.2\% & 0.6697 & $-0.0254$ $[-0.0477, -0.0038]$ \\
  & $K=20$ & 20.2\% & 10.7\% & 58.2\% & 83.1\% & 0.6862 & $-0.0089$ $[-0.0243, +0.0058]$ \\
  & $K=30$ & 25.8\% & 15.0\% & 57.8\% & 83.3\% & 0.6858 & $-0.0093$ $[-0.0229, +0.0036]$ \\
- & Full ($100\%$) & 100.0\% & 100.0\% & 57.8\% & 84.9\% & 0.6951 & --- \\
+ & Full ($100\%$) & 100.0\% & 100.0\% & 57.8\% & 84.9\% & 0.6951 & 0.0000 (ref.) \\
 \bottomrule
 \end{tabular}
 \end{table*}
