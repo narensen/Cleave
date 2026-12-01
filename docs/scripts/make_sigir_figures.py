@@ -58,15 +58,15 @@ def make_fig1(data: dict) -> None:
     ]
     ks = ["0", "3", "5", "10", "20", "30", "full"]
     k_labels = {"0": "K=0", "3": "K=3", "5": "K=5", "10": "K=10", "20": "K=20", "30": "K=30", "full": "Full"}
-    # Custom label offsets (dx, dy) in points to guarantee zero overlap
+    # Carefully separated (dx, dy) offsets in points so zero labels touch error bars, curves, or the 2-Tier Gate diamond
     offsets = {
         "CodeRank": {
-            "0": (5, -10), "3": (5, -10), "5": (6, -9), "10": (-16, 8),
-            "20": (0, 8), "30": (6, -10), "full": (-22, -11),
+            "0": (-2, 12), "3": (7, -14), "5": (-18, 6), "10": (-22, 11),
+            "20": (6, 10), "30": (8, -11), "full": (-24, -12),
         },
         "SweRank": {
-            "0": (5, -10), "3": (6, -9), "5": (6, -9), "10": (-12, 8),
-            "20": (-10, 8), "30": (5, -10), "full": (-22, 7),
+            "0": (-2, -15), "3": (7, -13), "5": (-19, 7), "10": (8, -12),
+            "20": (-16, 13), "30": (8, -11), "full": (-24, 9),
         },
     }
 
@@ -159,24 +159,24 @@ def make_fig2() -> None:
     x = np.arange(len(repos))
     w = 0.16
 
-    for ax, title, d in [
-        (axes[0], "CodeRankEmbed (FP16 bs=16)", cr),
-        (axes[1], "SweRankEmbed-Small (FP16 bs=16)", sr),
+    for ax, title, d, callout_bar in [
+        (axes[0], "CodeRankEmbed (FP16 bs=16)", cr, "Lazy-10"),
+        (axes[1], "SweRankEmbed-Small (FP16 bs=16)", sr, "Lazy-20"),
     ]:
         for i, (name, col) in enumerate(series):
             vals = d[name]
             bars = ax.bar(x + (i - 2) * w, vals, width=w, color=col, label=name, edgecolor="white", linewidth=0.4)
-            if name == "Lazy-10":
+            if name == callout_bar:
                 for j, (b, v) in enumerate(zip(bars, vals)):
                     spd = d["Full"][j] / v
                     ax.text(
-                        b.get_x() + b.get_width() / 2.0, v + 0.6, f"{spd:.1f}x",
+                        b.get_x() + b.get_width() / 2.0, v + 1.1, f"{spd:.1f}x",
                         ha="center", va="bottom", fontsize=6.6, color="#1a1a1a", fontweight="bold",
                     )
         ax.set_title(title, pad=6)
         ax.set_xticks(x)
         ax.set_xticklabels(repos)
-        ax.set_ylim(0, 37.5)
+        ax.set_ylim(0, 38.5)
         ax.grid(True, axis="y", linestyle=":", linewidth=0.5, alpha=0.5)
 
     axes[0].set_ylabel("Cold End-to-End Latency (s)")
