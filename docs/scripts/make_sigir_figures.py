@@ -48,7 +48,7 @@ def set_acm_style() -> None:
 
 
 def make_fig1(data: dict) -> None:
-    fig, axes = plt.subplots(1, 2, figsize=(7.0, 2.85), sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(7.0, 2.55), sharey=True)
     frontier = data["lazy_frontier"]
     abl = data["bm25_src_ablation_holm6"]
 
@@ -61,12 +61,12 @@ def make_fig1(data: dict) -> None:
     # Carefully separated (dx, dy) offsets in points so zero labels touch error bars, curves, or the 2-Tier Gate diamond
     offsets = {
         "CodeRank": {
-            "0": (-6, -32), "3": (7, -14), "5": (-22, 6), "10": (-24, 20),
-            "20": (-6, 25), "30": (8, -11), "full": (-24, -12),
+            "0": (-6, -28), "3": (7, -14), "5": (-22, 6), "10": (-24, 18),
+            "20": (-6, 20), "30": (8, -11), "full": (-24, -12),
         },
         "SweRank": {
-            "0": (-6, -34), "3": (7, -13), "5": (-21, 7), "10": (-30, 22),
-            "20": (-6, 32), "30": (8, -11), "full": (-24, 9),
+            "0": (-6, -29), "3": (7, -13), "5": (-21, 7), "10": (-30, 20),
+            "20": (-6, 24), "30": (8, -11), "full": (-24, 9),
         },
     }
 
@@ -155,7 +155,7 @@ def make_fig2() -> None:
         ("Full",     C_ORANGE),
     ]
 
-    fig, axes = plt.subplots(1, 2, figsize=(7.0, 2.65), sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(7.0, 2.38), sharey=True)
     x = np.arange(len(repos))
     w = 0.16
 

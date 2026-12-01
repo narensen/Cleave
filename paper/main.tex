@@ -60,14 +60,11 @@ Localizing faulty files and symbols from a natural-language issue description is
 
 Fast CPU alternatives face a stark trade-off: naive file-level BM25 misses symbol structure, while static subword-distilled CPU embeddings (\textsc{Model2Vec}~\cite{tulkens2024model2vec}) collapse on polyglot codebases ($0.0\%$ Acc@1 on TypeScript). Meanwhile, heavyweight graph-database and LLM-agent localization pipelines such as \textsc{RepoGraph}~\cite{ouyang2025repograph}, \textsc{CodexGraph}~\cite{liu2024codexgraph}, and \textsc{LocAgent}~\cite{chen2025locagent} achieve high recall only by spending tens of thousands of LLM tokens per issue.
 
-We map this \textbf{cost--quality frontier} across \textbf{857} real-world issues spanning SWE-bench Lite ($n=300$)~\cite{jimenez2024swebench}, held-out SWE-bench Verified ($n=407$, \emph{zero issue overlap} across the same 12 Python repositories), and Multi-SWE-bench ($n=150$ across 10 disjoint Go, Rust, and TypeScript repositories)~\cite{zan2025multiswebench}. Evaluating \textbf{Acc@1} and \textbf{MRR} as co-primary metrics, we make four empirical and systems contributions:
+We map this \textbf{cost--quality frontier} across \textbf{857} real-world issues spanning SWE-bench Lite ($n=300$)~\cite{jimenez2024swebench}, held-out SWE-bench Verified ($n=407$, \emph{zero issue overlap} across the same 12 Python repositories), and Multi-SWE-bench ($n=150$ across 10 disjoint Go, Rust, and TypeScript repositories)~\cite{zan2025multiswebench}, evaluating \textbf{Acc@1} and \textbf{MRR} as co-primary metrics. We present \textsc{Cleave} (\S\ref{sec:arch}--\S\ref{sec:frontier}), a compiled Rust AST+BM25F localizer that indexes cold checkouts in $1.29\,\text{s}$ mean on Python and $0.36\,\text{s}$ on Multi-SWE-bench---$18.45\times$--$34.11\times$ faster in geometric mean than unthrottled \texttt{FP16} GPU cold indexing---while outperforming CPU static embeddings (\textsc{Model2Vec}, $p \le 0.0066$) and text-trained GPU \textsc{SPLADE}~\cite{formal2021splade} on Multi-SWE-bench (raw $p=0.0113$ Acc@5) at $32.04\times$ lower cold latency. Deriving the break-even query volume $Q^*$ separates ephemeral checkouts ($Q=1$) from persistent repositories.
 
-\begin{enumerate}
-    \item \textbf{Cold-Start Cost Framing \& Break-Even $Q^*$ (\S\ref{sec:arch}--\S\ref{sec:frontier}):} We present \textsc{Cleave}, a compiled Rust AST+BM25F localizer that builds cold indexes in $1.29\,\text{s}$ mean on Python and $0.36\,\text{s}$ mean on Multi-SWE-bench ($18.45\times$--$34.11\times$ faster in geometric mean than unthrottled \texttt{FP16} GPU cold indexing), outperforming CPU static embeddings (\textsc{Model2Vec}, $p \le 0.0066$) and text-trained GPU \textsc{SPLADE}~\cite{formal2021splade} on Multi-SWE-bench (raw $p=0.0113$ Acc@5) at $32.04\times$ lower cold-index latency. We derive the break-even query volume $Q^*$ separating ephemeral checkouts ($Q=1$) from persistent indexes.
-    \item \textbf{Uniform Lazy Top-$K$ Reranking \& Non-Inferiority (\S\ref{sec:lazy}):} Leading with pre-fixed $K=30$ and tracing $K \in \{0, 3, 5, 10, 20, 30, \text{Full}\}$ with 95\% paired bootstrap CIs, we show that uniform lazy reranking over \textsc{Cleave}'s candidates is \textbf{non-inferior to full-repository indexing at margin $\delta=0.02$ MRR} from $K=10$ upward on \textsc{CodeRankEmbed} ($6.0\%$ chunk-weighted / $10.9\%$ issue-weighted chunks), and passes at a looser margin $\delta=0.025$ from $K=20$ on \textsc{SweRankEmbed-Small} ($10.7\%$ / $20.2\%$ at $K=20$; $15.0\%$ / $25.8\%$ at pre-fixed $K=30$). Corpus-wide \texttt{Lazy-K30} cuts cold wall-clock latency $2.71\times$--$3.45\times$ over full indexing, while remaining $7$--$13\times$ slower than CPU-only localization.
-    \item \textbf{AST-BM25F vs.\ Plain BM25 Candidate-Generator Ablation (\S\ref{sec:lazy}):} Under a single 6-test Holm--Bonferroni family across $K \in \{10, 20, 30\}$ and both encoders, AST-fused Stage-1 candidates (\texttt{bm25\_ast}) significantly lift reranked MRR over plain source BM25 (\texttt{bm25\_src}) on 4 of 6 cells (including both encoders at $K=10$: $+0.0295$, $H=0.0036$ on \textsc{CodeRank}; $+0.0307$, $H=0.0188$ on \textsc{SweRank}), with AST at $K=10$ ($6.0\%$ ch-wt) exceeding plain BM25 at $K=20$ ($9.4\%$ ch-wt).
-    \item \textbf{Anchor-Density Regime Regression \& Pre-Specified Negative Controls (\S\ref{sec:lazy}, \S\ref{sec:regime}):} After controlling for query length, query-repository identifier density $n_{\text{code\_repo}}$ is negatively associated with the dense-over-lexical MRR gap ($b=-0.0973$, 22-repo wild bootstrap $p \le 10^{-4}$; repo fixed effects $p=0.0007$; holding separately on Python-only and polyglot-only subsets). Yet two pre-specified controls yield disciplined negative results: (i)~across $m=24$ held-out tests, \textbf{per-query budget routers provide no evidence of benefit over uniform lazy top-$K$ at matched chunks} ($p_{\text{holm}}=1.00$, excluding gains above $\sim 0.03$ MRR), and (ii)~a matched-budget BM25 control shows \textsc{Cleave}'s \texttt{smart\_context} serves strictly as a compact dependency packager rather than a file-recall mechanism.
-\end{enumerate}
+Because \textsc{Cleave} alone ties \textsc{CodeRankEmbed} on SWE-bench Lite Acc@1 ($53.3\%$ vs.\ $53.7\%$) but trails dense models on pooled MRR ($0.6356$ vs.\ $0.6810$, $p=0.0009$), we use \textsc{Cleave}'s top-$K$ files as candidates for \textbf{uniform lazy top-$K$ dense reranking} (\S\ref{sec:lazy}). Leading with our pre-fixed primary test ($K=30$) and tracing $K \in \{0, 3, 5, 10, 20, 30, \text{Full}\}$ with 95\% paired bootstrap CIs, \textsc{CodeRankEmbed} is non-inferior to full-repository indexing at margin $\delta=0.02$ MRR from $K=10$ upward ($6.0\%$ chunk-weighted / $10.9\%$ issue-weighted chunks), while \textsc{SweRankEmbed-Small} passes at a looser margin $\delta=0.025$ from $K=20$ ($10.7\%$ / $20.2\%$; pre-fixed $K=30$ at $15.0\%$ / $25.8\%$). Corpus-wide \texttt{Lazy-K30} cuts cold wall-clock latency $2.71\times$--$3.45\times$ over full indexing yet remains $7$--$13\times$ slower than CPU-only localization. Replacing AST-fused candidates (\texttt{bm25\_ast}) with plain source BM25 (\texttt{bm25\_src}) significantly degrades \texttt{Lazy-K10} MRR across both encoders ($+0.0295$, $H=0.0036$ on \textsc{CodeRank}; $+0.0307$, $H=0.0188$ on \textsc{SweRank}), with AST at $K=10$ ($6.0\%$ chunks) exceeding plain BM25 at $K=20$ ($9.4\%$ chunks).
+
+Finally, we analyze when lexical retrieval suffices and test two pre-specified controls (\S\ref{sec:lazy}, \S\ref{sec:regime}). Controlling for query length, query-repository identifier density $n_{\text{code\_repo}}$ is negatively associated with the dense-over-lexical MRR gap ($b=-0.0973$, 22-repo wild cluster bootstrap $p \le 10^{-4}$; repo fixed effects $p=0.0007$; holding separately on Python-only and polyglot-only splits). Yet across $m=24$ held-out tests, per-query budget routers provide no evidence of benefit over uniform lazy top-$K$ at matched chunks ($p_{\text{holm}}=1.00$, excluding gains above $\sim 0.03$ MRR), and a matched-budget BM25 control shows \textsc{Cleave}'s \texttt{smart\_context} serves strictly as a compact dependency packager rather than a file-recall mechanism.
 
 \section{Methodology, Metrics, and Statistical Protocol}
 \label{sec:method}
@@ -178,7 +175,7 @@ Rather than indexing an entire repository on GPU, we evaluate \textbf{uniform la
 
 Table~\ref{tab:size_bins} stratifies candidate recall and chunk savings by repository size. Savings are largest precisely on the large repositories where full-repo cold indexing is most expensive: on repositories with $>3{,}500$ chunks ($n=396$), $K=10$ encodes just $5.6\%$ of repository chunks while capturing $89.9\%$ any-gold ($85.4\%$ all-gold) recall, and $K=30$ reaches $94.7\%$ any-gold ($92.7\%$ all-gold) recall at $14.5\%$ of chunks, although recall across size bins is non-monotone and confounded with repository identity.
 
-\begin{table}[t]
+\begin{table}[b]
 \centering
 \caption{Stage-1 \texttt{+AST BM25F} candidate recall (any-gold / all-gold \%) and issue-weighted \% chunks encoded by repository-size bin ($N=857$).}
 \label{tab:size_bins}
@@ -203,57 +200,41 @@ $>3{,}500$ & 396 & 89.9/85.4 & 5.6 & 92.4/89.6 & 10.3 & 94.7/92.7 & 14.5 \\
 
 \begin{table*}[t]
 \centering
-\caption{Uniform Lazy Top-$K$ frontier ($K \in \{0, 3, 5, 10, 20, 30, \text{Full}\}$) with 95\% paired bootstrap CIs ($10{,}000$ resamples, \texttt{seed=42}) on $\Delta\text{MRR} = \text{MRR}_{\text{Lazy-}K} - \text{MRR}_{\text{Full}}$. Only $K=30$ was pre-fixed; $K \in \{3, 5, 10, 20\}$ trace the frontier following cascade analysis.}
+\caption{Uniform Lazy Top-$K$ frontier ($K \in \{0, 3, 5, 10, 20, 30, \text{Full}\}$) with 95\% paired bootstrap CIs ($10{,}000$ resamples, \texttt{seed=42}) on $\Delta\text{MRR} = \text{MRR}_{\text{Lazy-}K} - \text{MRR}_{\text{Full}}$ and non-inferiority margin sensitivity $\delta^* = \max(0, -\text{CI}_{\text{lo}})$ (\textbf{bold} where $\delta^* \le 0.02$). $K=30$ was pre-fixed as the primary test per encoder; other $K$ are descriptive.}
 \label{tab:lazy_frontier}
 \small
-\begin{tabular}{@{}ll|cc|ccc|c@{}}
+\begin{tabular}{@{}ll|cc|ccc|cc@{}}
 \toprule
-\textbf{Model} & \textbf{Budget $K$} & \multicolumn{2}{c|}{\textbf{\% Chunks}} & \textbf{Acc@1} & \textbf{Acc@5} & \textbf{MRR} & \textbf{$\Delta$MRR vs.\ Full [95\% CI]} \\
- & & \textbf{Iss-Wt} & \textbf{Ch-Wt} & & & & \\
+\textbf{Model} & \textbf{Budget $K$} & \multicolumn{2}{c|}{\textbf{\% Chunks}} & \textbf{Acc@1} & \textbf{Acc@5} & \textbf{MRR} & \textbf{$\Delta$MRR vs.\ Full [95\% CI]} & \textbf{$\delta^*$} \\
+ & & \textbf{Iss-Wt} & \textbf{Ch-Wt} & & & & & \\
 \midrule
 \multirow{7}{*}{\shortstack[l]{\textsc{CodeRankEmbed}\\($N=857$)}}
- & $K=0$ (CPU) & 0.0\% & 0.0\% & 52.0\% & 80.5\% & 0.6356 & $-0.0454$ $[-0.0721, -0.0186]$ \\
- & $K=3$ & 4.0\% & 2.0\% & 56.0\% & 71.6\% & 0.6340 & $-0.0470$ $[-0.0705, -0.0228]$ \\
- & $K=5$ & 6.2\% & 3.2\% & 55.8\% & 80.6\% & 0.6659 & $-0.0151$ $[-0.0355, +0.0047]$ \\
- & $K=10$ & 10.9\% & 6.0\% & 56.2\% & 84.2\% & 0.6829 & $+0.0020$ $[-0.0135, +0.0167]$ \\
- & $K=20$ & 18.5\% & 11.0\% & 56.5\% & 86.1\% & 0.6903 & $+0.0093$ $[-0.0012, +0.0194]$ \\
- & $K=30$ & 24.2\% & 15.4\% & 56.2\% & 85.9\% & 0.6882 & $+0.0072$ $[-0.0024, +0.0163]$ \\
- & Full ($100\%$) & 100.0\% & 100.0\% & 55.8\% & 84.0\% & 0.6810 & 0.0000 (ref.) \\
+ & $K=0$ (CPU) & 0.0\% & 0.0\% & 52.0\% & 80.5\% & 0.6356 & $-0.0454$ $[-0.0721, -0.0186]$ & 0.0721 \\
+ & $K=3$ & 4.0\% & 2.0\% & 56.0\% & 71.6\% & 0.6340 & $-0.0470$ $[-0.0705, -0.0228]$ & 0.0705 \\
+ & $K=5$ & 6.2\% & 3.2\% & 55.8\% & 80.6\% & 0.6659 & $-0.0151$ $[-0.0355, +0.0047]$ & 0.0355 \\
+ & $K=10$ & 10.9\% & 6.0\% & 56.2\% & 84.2\% & 0.6829 & $+0.0020$ $[-0.0135, +0.0167]$ & \textbf{0.0135} \\
+ & $K=20$ & 18.5\% & 11.0\% & 56.5\% & 86.1\% & 0.6903 & $+0.0093$ $[-0.0012, +0.0194]$ & \textbf{0.0012} \\
+ & $K=30$ (Pre-Fixed) & 24.2\% & 15.4\% & 56.2\% & 85.9\% & 0.6882 & $+0.0072$ $[-0.0024, +0.0163]$ & \textbf{0.0024} \\
+ & Full ($100\%$) & 100.0\% & 100.0\% & 55.8\% & 84.0\% & 0.6810 & 0.0000 (ref.) & 0.0000 \\
 \midrule
 \multirow{7}{*}{\shortstack[l]{\textsc{SweRankEmbed-Small}\\($N=450$)}}
- & $K=0$ (CPU) & 0.0\% & 0.0\% & 50.0\% & 75.8\% & 0.6030 & $-0.0921$ $[-0.1251, -0.0587]$ \\
- & $K=3$ & 4.6\% & 1.9\% & 56.7\% & 68.2\% & 0.6215 & $-0.0737$ $[-0.1055, -0.0419]$ \\
- & $K=5$ & 7.0\% & 3.0\% & 56.7\% & 76.0\% & 0.6492 & $-0.0460$ $[-0.0739, -0.0199]$ \\
- & $K=10$ & 12.2\% & 5.7\% & 57.3\% & 80.2\% & 0.6697 & $-0.0254$ $[-0.0477, -0.0038]$ \\
- & $K=20$ & 20.2\% & 10.7\% & 58.2\% & 83.1\% & 0.6862 & $-0.0089$ $[-0.0243, +0.0058]$ \\
- & $K=30$ & 25.8\% & 15.0\% & 57.8\% & 83.3\% & 0.6858 & $-0.0093$ $[-0.0229, +0.0036]$ \\
- & Full ($100\%$) & 100.0\% & 100.0\% & 57.8\% & 84.9\% & 0.6951 & 0.0000 (ref.) \\
+ & $K=0$ (CPU) & 0.0\% & 0.0\% & 50.0\% & 75.8\% & 0.6030 & $-0.0921$ $[-0.1251, -0.0587]$ & 0.1251 \\
+ & $K=3$ & 4.6\% & 1.9\% & 56.7\% & 68.2\% & 0.6215 & $-0.0737$ $[-0.1055, -0.0419]$ & 0.1055 \\
+ & $K=5$ & 7.0\% & 3.0\% & 56.7\% & 76.0\% & 0.6492 & $-0.0460$ $[-0.0739, -0.0199]$ & 0.0739 \\
+ & $K=10$ & 12.2\% & 5.7\% & 57.3\% & 80.2\% & 0.6697 & $-0.0254$ $[-0.0477, -0.0038]$ & 0.0477 \\
+ & $K=20$ & 20.2\% & 10.7\% & 58.2\% & 83.1\% & 0.6862 & $-0.0089$ $[-0.0243, +0.0058]$ & 0.0243 \\
+ & $K=30$ (Pre-Fixed) & 25.8\% & 15.0\% & 57.8\% & 83.3\% & 0.6858 & $-0.0093$ $[-0.0229, +0.0036]$ & 0.0229 \\
+ & Full ($100\%$) & 100.0\% & 100.0\% & 57.8\% & 84.9\% & 0.6951 & 0.0000 (ref.) & 0.0000 \\
 \bottomrule
 \end{tabular}
 \end{table*}
 
-Table~\ref{tab:lazy_frontier} and Figure~\ref{fig:frontier} trace the full frontier without crowning a single cutoff, while Table~\ref{tab:ni_sensitivity} reports $\delta^* = \max(0, -\text{CI}_{\text{lo}})$, the smallest non-inferiority margin at which each cell passes. (At $K=3$, capping candidates to $3$ files clips Acc@5 below $K=0$ even as Acc@1 rises $+4.0$ to $+6.7$ points.)
+Table~\ref{tab:lazy_frontier} and Figure~\ref{fig:frontier} trace the full frontier without crowning a single cutoff, with the rightmost column of Table~\ref{tab:lazy_frontier} reporting $\delta^* = \max(0, -\text{CI}_{\text{lo}})$, the smallest non-inferiority margin at which each cell passes. (At $K=3$, capping candidates to $3$ files clips Acc@5 below $K=0$ even as Acc@1 rises $+4.0$ to $+6.7$ points.)
 \begin{itemize}
     \item \textbf{Primary Pre-Fixed Test ($K=30$) \& Margin $\delta=0.02$:} On \textsc{CodeRankEmbed} ($N=857$), pre-fixed $K=30$ ($15.4\%$ ch-wt / $24.2\%$ iss-wt) passes non-inferiority at $\delta=0.02$ ($\Delta=+0.0072$, lower bound $-0.0024$, $\delta^*=0.0024$). Descriptively, \textsc{CodeRankEmbed} also passes $\delta=0.02$ at $K=20$ ($-0.0012$) and $K=10$ ($6.0\%$ ch-wt / $10.9\%$ iss-wt; $\Delta=+0.0020$, lower bound $-0.0135$), whereas $K \le 5$ fails ($K=5$ lower bound $-0.0355$).
     \item \textbf{\textsc{SweRankEmbed-Small} ($N=450$):} \textsc{SweRankEmbed-Small} is \emph{not} non-inferior at $\delta=0.02$ for any $K$: pre-fixed $K=30$ ($15.0\%$ ch-wt / $25.8\%$ iss-wt; $\Delta=-0.0093$, lower bound $-0.0229$) and descriptive $K=20$ ($10.7\%$ / $20.2\%$; $\Delta=-0.0089$, lower bound $-0.0243$) pass only at a looser margin $\delta \ge 0.025$, while $K=10$ ($5.7\%$ / $12.2\%$) incurs a measurable loss ($\Delta=-0.0254$, $[-0.0477, -0.0038]$). We therefore claim non-inferiority at $\delta=0.02$ for \textsc{CodeRankEmbed} from $K=10$ and a looser $\delta=0.025$ bound for \textsc{SweRankEmbed-Small} from $K=20$.
     \item \textbf{Low-Anchor Tail ($n_{\text{code\_repo}} \le 2$) \& Polyglot Multi-SWE ($n=150$):} On low-anchor issues, \textsc{CodeRankEmbed} ($n=160$, full MRR $0.6879$) retains $97.8\%$ ($0.6731$) at $K=10$, $100.0\%$ ($0.6876$) at $K=20$, and $99.6\%$ ($0.6851$) at $K=30$; \textsc{SweRankEmbed-Small} ($n=111$, full $0.6404$) retains $96.2\%$ ($0.6161$), $97.9\%$ ($0.6270$), and $98.2\%$ ($0.6289$). On Multi-SWE (smaller repos), \texttt{Lazy-K10} ($19.7\%$ iss-wt / $9.9\%$ ch-wt) retains $94.1\%$ (\textsc{CodeRank}, $0.6040$ vs.\ $0.6420$) and $93.6\%$ (\textsc{SweRank}, $0.6206$ vs.\ $0.6628$), rising at $K=20$ ($30.6\%$ / $17.9\%$) to $97.9\%$ / $97.6\%$ and at $K=30$ ($37.4\%$ / $24.4\%$) to $97.6\%$ / $96.7\%$.
 \end{itemize}
-
-\begin{table}[t]
-\centering
-\caption{Non-inferiority margin sensitivity ($\delta^* = \max(0, -\text{CI}_{\text{lo}})$ on $\Delta\text{MRR}$). Cells $\le 0.02$ pass our primary margin; $K=30$ is pre-fixed.}
-\label{tab:ni_sensitivity}
-\scriptsize
-\setlength{\tabcolsep}{6pt}
-\begin{tabular}{@{}lccc@{}}
-\toprule
-\textbf{Encoder} & \textbf{$K=10$} & \textbf{$K=20$} & \textbf{$K=30$ (Pre-Fixed)} \\
-\midrule
-\textsc{CodeRankEmbed} ($N=857$) & \textbf{0.0135} & \textbf{0.0012} & \textbf{0.0024} \\
-\textsc{SweRankEmbed-Small} ($N=450$) & 0.0477 & 0.0243 & 0.0229 \\
-\bottomrule
-\end{tabular}
-\end{table}
 
 \begin{figure*}[t]
 \centering
@@ -267,7 +248,7 @@ Across the full corpus at pre-fixed $K=30$, cold commit wall-clock latency (CPU 
 
 To measure $K=10$ and $K=20$ wall-clock savings directly under matched thermal conditions, Table~\ref{tab:lazy_timings} and Figure~\ref{fig:wallclock} report a single-pass ($n=1$ repetition per repository) \textbf{4-repository back-to-back sample} selected to span three languages and repository sizes from $973$ to $3{,}294$ chunks (\texttt{xarray}, \texttt{vuejs/core}, \texttt{tokio}, \texttt{django}; excluding our largest repositories \texttt{sympy} and \texttt{astropy}; \texttt{FP16 bs=16}, $T_0 \le 71^\circ\text{C}$, timer scope: CPU \texttt{build+locate} + GPU encode + query with a resident encoder). Full-index times in this cooled 4-repo run are lower than in the earlier sustained 22-repo sweep (e.g., $27.2\,\text{s}$ vs.\ $34.5\,\text{s}$ on \texttt{tokio}) because each repo started below $71^\circ\text{C}$ in a separate session. Across these four repositories, lazy-vs.-full speedups range from $1.35\times$--$4.69\times$ at $K=30$, $1.55\times$--$5.03\times$ at $K=20$, and $2.08\times$--$7.67\times$ at $K=10$ (distinct from the $18.45\times$--$34.11\times$ full-index-vs.-CPU ratios in \S\ref{sec:frontier}), while \texttt{Lazy-10} remains $1.30\times$--$8.62\times$ slower than CPU-only localization.
 
-\begin{table}[t]
+\begin{table}[b]
 \centering
 \caption{Four-repository back-to-back cold end-to-end timing sample (\texttt{FP16 bs=16}, resident encoder, single cooled pass $T_0 \le 71^\circ\text{C}$; CPU \texttt{build+locate} + GPU encode + query). Parentheses report lazy-vs.-full speedup.}
 \label{tab:lazy_timings}
@@ -328,25 +309,27 @@ To understand where lexical candidates suffice and where CPU-only ($K=0$) is alr
 
 Stratifying across $n_{\text{code\_repo}}$ bins makes the regime boundary concrete: on low-anchor issues ($n_{\text{code\_repo}} \le 2$, $n=160$), full \textsc{CodeRankEmbed} leads CPU \texttt{+AST BM25F} by $+13.8$ Acc@1 points ($58.8\%$ vs.\ $45.0\%$) and $+0.1021$ MRR ($0.6879$ vs.\ $0.5859$), peaking at $+28.6$ Acc@1 / $+0.226$ MRR in the zero-anchor bin ($n=28$, 6-bin Holm $p_{\text{perm}}=0.0039$). On medium-anchor ($3$--$5$, $n=224$) and high-anchor ($\ge 6$, $n=473$) issues, the Acc@1 gap narrows to $+0.4$ ($56.2\%$ vs.\ $55.8\%$) and $+1.9$ points ($54.5\%$ vs.\ $52.6\%$), with MRR gaps of $+0.0448$ and $+0.0265$, consistent with Top-30 lexical candidates reaching $94.1\%$ recall on $n_{\text{code\_repo}} \ge 3$.
 
-\begin{table*}[t]
+\begin{table}[b]
 \centering
-\caption{Pooled OLS regressions ($N=857$, $G=22$ repo clusters) predicting $\Delta\text{MRR} = \text{MRR}_{\text{CodeRank}} - \text{MRR}_{\text{+AST}}$.}
+\caption{Pooled OLS regressions ($N=857$, $G=22$ repo clusters) predicting $\Delta\text{MRR} = \text{MRR}_{\text{CodeRank}} - \text{MRR}_{\text{+AST}}$. Parentheses report HC3 $p$ (Univariate) or 22-repo cluster-robust $p$ (Models A/B; HC3 $p=0.0002$ / $0.0118$ for $\log(1+n_{\text{code\_repo}})$).}
 \label{tab:ols}
-\small
-\begin{tabular}{@{}l|cc|cc|cc@{}}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}l|c|c|c@{}}
 \toprule
-\textbf{Predictor} & \multicolumn{2}{c|}{\textbf{Univariate}} & \multicolumn{2}{c|}{\textbf{Model A (Controls)}} & \multicolumn{2}{c}{\textbf{Model B (Repo FE)}} \\
- & $b$ & HC3 $p$ & $b$ & HC3 / Clust($22$) $p$ & $b$ & HC3 / Clust($22$) $p$ \\
+\textbf{Predictor} & \textbf{Univariate} & \textbf{Model A (Ctrl)} & \textbf{Model B (Repo FE)} \\
 \midrule
-$\log(1+n_{\text{code\_repo}})$ & $-0.0326$ & $0.0760$ & $\mathbf{-0.0973}$ & \textbf{0.0002 / $<10^{-4}$} & $\mathbf{-0.0813}$ & \textbf{0.0118 / 0.0084} \\
-$\log(1+q_{\text{len}})$ & --- & --- & $+0.0849$ & $0.0002$ / $0.0001$ & $+0.0733$ & $0.0098$ / $0.0001$ \\
-$\log(1+\text{repo\_tok})$ & --- & --- & $+0.0288$ & $0.0734$ / $0.0275$ & $+0.1415$ & $0.1510$ / $0.0765$ \\
-\texttt{is\_multiswe} & --- & --- & $+0.0496$ & $0.2322$ / $0.1252$ & \multicolumn{2}{c}{(absorbed by FE)} \\
+$\log(1+n_{\text{code\_repo}})$ & $-0.0326$ (.076) & $\mathbf{-0.0973}$ (\textbf{$<10^{-4}$}) & $\mathbf{-0.0813}$ (\textbf{.0084}) \\
+$\log(1+q_{\text{len}})$ & --- & $+0.0849$ (.0001) & $+0.0733$ (.0001) \\
+$\log(1+\text{repo\_tok})$ & --- & $+0.0288$ (.0275) & $+0.1415$ (.0765) \\
+\texttt{is\_multiswe} & --- & $+0.0496$ (.1252) & (absorbed) \\
 \midrule
-Wild Cluster Bootstrap $p$ & \multicolumn{2}{c|}{---} & \multicolumn{2}{c|}{\textbf{$\le 10^{-4}$}} & \multicolumn{2}{c}{\textbf{0.0007}} \\
+Wild Boot.\ $p$ & --- & \textbf{$\le 10^{-4}$} & \textbf{0.0007} \\
 \bottomrule
-\end{tabular}
-\end{table*}
+\end{tabular}%
+}
+\end{table}
 
 \paragraph{Qualitative Case Studies.}
 Four representative issues illustrate these regimes in practice:
