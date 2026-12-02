@@ -1,93 +1,75 @@
+<p align="right">
+  <a href="https://crates.io/crates/cleave-ctx"><img src="https://img.shields.io/crates/v/cleave-ctx?style=flat-square&logo=rust&label=crates.io" alt="crates.io"></a>
+  <a href="https://pypi.org/project/cleave-ctx/"><img src="https://img.shields.io/pypi/v/cleave-ctx?style=flat-square&logo=pypi&logoColor=white&label=PyPI" alt="PyPI"></a>
+  <a href="https://www.npmjs.com/package/cleave-ctx"><img src="https://img.shields.io/npm/v/cleave-ctx?style=flat-square&logo=npm&label=npm" alt="npm"></a>
+  <a href="https://docs.rs/cleave-ctx"><img src="https://img.shields.io/docsrs/cleave-ctx?style=flat-square&logo=docsdotrs&label=docs.rs" alt="docs.rs"></a>
+  <a href="https://github.com/narensen/Cleave/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/narensen/Cleave/ci.yml?branch=main&style=flat-square&logo=github&label=CI" alt="CI"></a>
+  <a href="Cargo.toml"><img src="https://img.shields.io/badge/license-MIT-blue?style=flat-square" alt="License: MIT"></a>
+</p>
+
 # Cleave
 
-Zero-GPU polyglot code localization and token-budgeted context management for **Rust**, **Python**, **JavaScript/TypeScript**, **CLI**, and **MCP**.
+**Zero-GPU polyglot code localization and token-budgeted context management for Rust, Python, JavaScript/TypeScript, CLI, and MCP.**
 
-Cleave parses repositories locally on CPU with native `tree-sitter` grammars (Python, TypeScript/JavaScript/TSX/JSX, two-pass Rust) plus a polyglot AST-lite fallback (Go, Java, C/C++, Ruby, and 25+ extensions), stores deterministic content-addressed JSON shards under `.cleave/files/`, and maintains a derived gitignored SQLite cache (`.cleave/index.sqlite`) with zero external daemons, vector databases, or GPU requirements.
+Cleave builds a deterministic, parser-backed code knowledge graph locally on CPU — with **zero GPUs, zero vector databases, zero external daemons, and zero LLM calls**. Prebuilt Python and npm packages bundle the native Rust engine binary directly, so end users do not need Rust or Cargo installed.
 
-> **Documentation:** **[Full Docs Site](https://narensen.github.io/Cleave/)** · **[Rust API (docs.rs)](https://docs.rs/cleave-ctx)** · **[Local Markdown Docs](docs/index.md)**  
-> **Packages:** [`crates.io/cleave-ctx`](https://crates.io/crates/cleave-ctx) · [`PyPI/cleave-ctx`](https://pypi.org/project/cleave-ctx/) · [`npm/cleave-ctx`](https://www.npmjs.com/package/cleave-ctx)  
-> **Research & SIGIR 2027 Paper:** The full benchmark suite (`857` SWE-bench Lite / Verified OOD / Multi-SWE-bench issues), evaluation logs, scripts, and SIGIR 2027 manuscript live on [`research-branch`](../../tree/research-branch).
+[Documentation](docs/index.md) · [Getting Started](docs/getting-started.md) · [Rust API (`docs.rs`)](https://docs.rs/cleave-ctx) · [CLI & MCP](docs/cli-and-mcp.md) · [Architecture](docs/architecture.md) · [SIGIR 2027 Research (`research-branch`)](../../tree/research-branch)
 
 ---
 
-## What Cleave Gives Your Agent or Tool
+## Installation
 
-- **Fast AST + BM25F File Localization (`locate`)**: Ranks candidate files in milliseconds on CPU — ready for standalone use or as a top-$K$ candidate stage for lazy neural reranking.
-- **Token-Budgeted Dependency Context (`context` / `smart_context`)**: Assembles exact focus symbol spans (~65% of budget) plus 1–2 hop caller/callee/type/test signatures (~35% of budget) with exact token-savings accounting.
-- **Federated Symbol Search (`search`)**: Hybrid BM25F + structural centrality search across one or multiple repositories.
-- **Blast Radius & Static Taint (`impact`, `taint`)**: Reverse transitive callers, entrypoints, affected tests, and source-to-sink call-chain tracing.
-- **Incremental Updates (`update_files`, `reindex`)**: Skips unchanged files via `git_blob_sha` and updates single edited paths in milliseconds while keeping graphs resident in RAM.
+```bash
+# Python SDK + bundled `cleave` CLI (Linux x64/arm64, macOS arm64/x64, Windows x64 — no Cargo needed)
+pip install cleave-ctx
+
+# JavaScript / TypeScript SDK + bundled platform binary (no Cargo needed)
+npm install cleave-ctx
+
+# Standalone Rust CLI binary
+cargo install cleave-ctx
+
+# Rust library crate
+cargo add cleave-ctx
+```
+
+---
+
+## Core Capabilities
+
+| Capability | API / Command | Description |
+| --- | --- | --- |
+| **AST + BM25F File Localization** | `locate` | Ranks candidate files in milliseconds on CPU — standalone or as a top-$K$ candidate stage for lazy neural reranking. |
+| **Token-Budgeted Context** | `context` / `smart` | Packages focus symbol source spans (~65% of budget) plus 1–2 hop caller, callee, type, and test signatures (~35%) with exact token-savings metrics. |
+| **Federated Symbol Search** | `search` | Hybrid BM25F + structural centrality symbol search across one or multiple repositories. |
+| **Blast Radius Analysis** | `impact` | Reverse transitive callers, entrypoints, and affected tests for any symbol or file. |
+| **Static Taint Tracing** | `taint` | Lightweight source-to-sink call-chain risk tracing across resolved edges. |
+| **Incremental Updates** | `update_files` / `reindex` | Skips unchanged files via `git_blob_sha` and updates edited paths in milliseconds while keeping graphs resident in RAM. |
 
 ---
 
 ## Quickstart
 
-### 1. Build the Rust Core & Binary
-
-```bash
-cargo build --release
-# Binary is at ./target/release/cleave (optionally copy to PATH or set CLEAVE_BIN)
-```
-
-### 2. Rust Library
-
-Add `cleave` to `Cargo.toml` and use the stateful [`Cleave`](src/client.rs) client:
-
-```rust
-use cleave::{Cleave, ContextOptions};
-
-fn main() -> anyhow::Result<()> {
-    let mut ctx = Cleave::open(".")?;
-
-    // 1. Locate top-10 candidate files on CPU
-    let files = ctx.locate("verify_jwt_token authentication", 10)?;
-    for hit in &files {
-        println!("{} (score={:.2})", hit.path, hit.score);
-    }
-
-    // 2. Assemble a ~1,200-token dependency-aware context bundle
-    let bundle = ctx.context(
-        "verify_jwt_token",
-        ContextOptions::default().with_budget(4800).with_depth(2),
-    )?;
-    println!("{}", bundle.text);
-    println!("Tokens saved: {:.1}%", bundle.result.stats.saved_pct);
-
-    // 3. Incrementally re-index edited files
-    ctx.update_files(&["src/auth.rs"])?;
-    Ok(())
-}
-```
-
-### 3. Python SDK (`pip install cleave-ctx`)
-
-Zero runtime dependencies (Python 3.9+); prebuilt platform wheels bundle the native `cleave` binary directly — **no Rust or Cargo required**:
-
-```bash
-pip install cleave-ctx
-```
+### Python
 
 ```python
 from cleave_ctx import Cleave
 
 with Cleave(".") as ctx:
-    files = ctx.locate("verify_jwt_token", limit=10)
+    # 1. Rank candidate files on CPU
+    files = ctx.locate("verify_jwt_token authentication", limit=10)
     print(files[0].path, files[0].score)
 
+    # 2. Assemble a ~1,200-token dependency-aware context bundle
     bundle = ctx.context("verify_jwt_token", budget=4800, depth=2)
     print(bundle.text)
     print(f"Saved {bundle.stats.saved_pct:.1f}% tokens")
 
+    # 3. Incrementally re-index edited files
     ctx.update_files(["src/auth.py"])
 ```
 
-### 4. JavaScript / TypeScript SDK (`npm install cleave-ctx`)
-
-Zero runtime dependencies (Node 18+, ESM + full `.d.ts` types, supports `await using`); prebuilt platform binaries are installed automatically via `optionalDependencies` — **no Rust or Cargo required**:
-
-```bash
-npm install cleave-ctx
-```
+### JavaScript / TypeScript
 
 ```ts
 import { Cleave } from "cleave-ctx";
@@ -109,62 +91,81 @@ try {
 }
 ```
 
-### 5. CLI & Stdio MCP Server
+> Supports `await using ctx = new Cleave(".")` on Node 24+ / TypeScript 5.2+.
+
+### Rust
+
+```rust
+use cleave::{Cleave, ContextOptions};
+
+fn main() -> anyhow::Result<()> {
+    let mut ctx = Cleave::open(".")?;
+
+    let files = ctx.locate("verify_jwt_token authentication", 10)?;
+    for hit in &files {
+        println!("{:.2}  {}", hit.score, hit.path);
+    }
+
+    let bundle = ctx.context(
+        "verify_jwt_token",
+        ContextOptions::default().with_budget(4800).with_depth(2),
+    )?;
+    println!("{}", bundle.text);
+    println!("Tokens saved: {:.1}%", bundle.result.stats.saved_pct);
+
+    ctx.update_files(&["src/auth.rs"])?;
+    Ok(())
+}
+```
+
+### CLI
 
 ```bash
-# Build / incrementally refresh .cleave/
 cleave build . --json
-
-# Rank candidate files
 cleave locate . "verify_jwt_token" --limit 10 --json
-
-# Assemble budgeted context slice
 cleave smart . "verify_jwt_token" --budget 4800 --depth 2 --json
-
-# Blast radius & taint trace
 cleave impact . verify_jwt_token --depth 3 --json
 cleave taint . verify_jwt_token --depth 4 --json
+```
 
-# Persistent in-memory MCP stdio server (8 tools with structuredContent)
-cleave mcp .
+### MCP Server (Claude Desktop, Cursor, Windsurf, VS Code)
+
+`cleave mcp` exposes 8 persistent in-memory tools (`cleave_locate`, `smart_context`, `cleave_search`, `cleave_impact`, `cleave_taint`, `cleave_source`, `cleave_update`, `cleave_reindex`) with both markdown `content` and typed `structuredContent`:
+
+```json
+{
+  "mcpServers": {
+    "cleave": {
+      "command": "cleave",
+      "args": ["mcp", "/absolute/path/to/your/repo"]
+    }
+  }
+}
 ```
 
 ---
 
-## Repository Layout
+## Supported Languages
 
-```text
-.
-├── Cargo.toml                 # Rust crate & `cleave` CLI binary
-├── src/
-│   ├── client.rs              # High-level stateful `Cleave` Rust API
-│   ├── lib.rs                 # Public crate exports
-│   ├── mcp.rs                 # Persistent stdio MCP JSON-RPC 2.0 server (with structuredContent)
-│   ├── search.rs              # AST-fielded BM25F + file BM25 + RRF fusion
-│   ├── retrieval.rs           # smart_context, blast_radius, trace_taint, federation
-│   ├── parse/                 # tree-sitter (Python/TS/JS/Rust) + polyglot fallback
-│   ├── resolve.rs             # Cross-file import, call, and type resolution
-│   ├── store.rs               # Deterministic JSON shards + SQLite cache
-│   ├── update.rs              # Incremental build/update/verify via git_blob_sha
-│   └── bin/cleave.rs          # Standalone CLI entrypoint
-└── bindings/
-    ├── python/                # `cleave-ctx` Python SDK + unittest suite
-    └── js/                    # `cleave-ctx` JS/TS ESM SDK + TypeScript types + node:test suite
-```
+| Parser Backend | Languages |
+| --- | --- |
+| **Native `tree-sitter`** | Python, TypeScript / TSX, JavaScript / JSX, Rust (two-pass struct/trait/impl resolution) |
+| **Polyglot AST-lite** | Go, Java, C / C++, C#, Ruby, PHP, Swift, Kotlin, and 25+ additional source extensions |
 
 ---
 
-## Running All Test Suites
+## Development & Testing
 
 ```bash
-# Rust tests + clippy
+# Rust tests, clippy, and release binary
 cargo test
 cargo clippy --all-targets -- -D warnings
+cargo build --release
 
-# Python SDK live tests
+# Python SDK integration tests
 PYTHONPATH=bindings/python python3 -W error -m unittest discover -s bindings/python/tests -v
 
-# JavaScript / TypeScript SDK live tests
+# JavaScript / TypeScript SDK integration tests
 npm test --prefix bindings/js
 ```
 
