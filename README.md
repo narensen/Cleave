@@ -9,9 +9,9 @@
 
 # Cleave
 
-**Zero-GPU polyglot code localization and token-budgeted context management for Rust, Python, JavaScript/TypeScript, CLI, and MCP.**
+### Millisecond code localization and surgical context for AI coding agents — zero GPU required.
 
-Cleave builds a deterministic, parser-backed code knowledge graph locally on CPU — with **zero GPUs, zero vector databases, zero external daemons, and zero LLM calls**. Prebuilt Python and npm packages bundle the native Rust engine binary directly, so end users do not need Rust or Cargo installed.
+Index any repository on CPU with AST-aware BM25F, slice exact symbol dependencies to fit your token budget, and drop straight into **Python**, **JavaScript/TypeScript**, **Rust**, **CLI**, or **MCP**. No GPUs, no vector databases, no external daemons, and no Cargo needed for Python or npm users.
 
 [Documentation](docs/index.md) · [Getting Started](docs/getting-started.md) · [Rust API (`docs.rs`)](https://docs.rs/cleave-ctx) · [CLI & MCP](docs/cli-and-mcp.md) · [Architecture](docs/architecture.md) · [SIGIR 2027 Research (`research-branch`)](../../tree/research-branch)
 
