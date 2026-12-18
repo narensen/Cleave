@@ -1,171 +1,109 @@
 # Cleave
 
-Zero-GPU polyglot code localization and token-budgeted context management for **Rust**, **Python**, **JavaScript/TypeScript**, **CLI**, and **MCP**.
+Cleave builds a code knowledge graph on CPU and uses it for two jobs: ranking the files most relevant to a query, and packing a character-budgeted slice of the focus symbols plus their callers, callees, types and tests.
+It parses Python, TypeScript/JavaScript and Rust with `tree-sitter` and 37 other source extensions with a brace/indentation fallback, writes one deterministic JSON shard per file under `.cleave/files/`, and serves the graph from a derived SQLite cache. There is no daemon, embedding model or GPU.
 
-Cleave parses repositories locally on CPU with native `tree-sitter` grammars (Python, TypeScript/JavaScript/TSX/JSX, two-pass Rust) plus a polyglot AST-lite fallback (Go, Java, C/C++, Ruby, and 25+ extensions), stores deterministic content-addressed JSON shards under `.cleave/files/`, and maintains a derived gitignored SQLite cache (`.cleave/index.sqlite`) with zero external daemons, vector databases, or GPU requirements.
+Research evaluation (857 SWE-bench Lite / Verified OOD / Multi-SWE-bench issues, logs and the SIGIR 2027 manuscript) is on [`research-branch`](https://github.com/narensen/Cleave/tree/research-branch). The `cleave` library, CLI and MCP server ship as the `cleave-ctx` packages.
 
-> **Research & SIGIR 2027 Paper:** The full benchmark suite (`857` SWE-bench Lite / Verified OOD / Multi-SWE-bench issues), evaluation logs, scripts, and SIGIR 2027 manuscript live on [`research-branch`](../../tree/research-branch).
+## Architecture
 
----
+```text
+source files --git ls-files / walk--> parse -----------> resolve ------------> store
+  (skip 15 vendor/build dirs,        tree-sitter:        imports, calls,       .cleave/files/<path>.json
+   files > 512 KB, unchanged           py ts tsx js jsx rs  inheritance,         (sorted, deterministic)
+   git blob SHA-1)                   fallback: 37 exts    tests; confidence     .cleave/index.sqlite
+                                                          Exact/Import/Name     (derived, gitignored)
+                                                                              |
+   queries: locate (AST-fielded BM25F + file BM25 + RRF) <----------------------+-- SQLite cache
+            smart_context (focus spans 65% of budget + signatures of neighbours up to `depth` hops, 1-3)
+            search / impact (reverse callers) / taint (source-to-sink over call chains)
+            update (re-parse listed paths only)
+                 |
+   surfaces: Rust `Cleave` client | CLI `cleave` | stdio MCP (8 tools) | Python + JS SDKs (worker subprocess)
+```
 
-## What Cleave Gives Your Agent or Tool
+| File | What it implements |
+| --- | --- |
+| [`src/search.rs`](src/search.rs) | Field-weighted BM25F over AST nodes (name 5.5, signature 2.2, ...), top-4 symbol aggregation per file, fusion with whole-file BM25 and RRF; ablation profiles and the per-language default (`no_trigram` on Python, `bm25_ast` otherwise). |
+| [`src/retrieval.rs`](src/retrieval.rs) | `smart_context` budget split and BFS neighbour packing, `blast_radius`, `trace_taint` (sink and sanitizer name lists), federated search across workspaces. |
+| [`src/resolve.rs`](src/resolve.rs) | Cross-file resolution of imports, calls and type relations into typed edges with confidence levels. |
+| [`src/store.rs`](src/store.rs) | Deterministic shard writes, the shard fingerprint, and rebuild of `.cleave/index.sqlite` when it is missing, corrupt or stale. |
+| [`src/update.rs`](src/update.rs) | File discovery, `git_blob_sha` skip of unchanged files, `build`, `update_files`, `verify_all`. |
+| [`src/mcp.rs`](src/mcp.rs) | Persistent stdio JSON-RPC MCP server exposing 8 tools with `structuredContent`. |
 
-- **Fast AST + BM25F File Localization (`locate`)**: Ranks candidate files in milliseconds on CPU — ready for standalone use or as a top-$K$ candidate stage for lazy neural reranking.
-- **Token-Budgeted Dependency Context (`context` / `smart_context`)**: Assembles exact focus symbol spans (~65% of budget) plus 1–2 hop caller/callee/type/test signatures (~35% of budget) with exact token-savings accounting.
-- **Federated Symbol Search (`search`)**: Hybrid BM25F + structural centrality search across one or multiple repositories.
-- **Blast Radius & Static Taint (`impact`, `taint`)**: Reverse transitive callers, entrypoints, affected tests, and source-to-sink call-chain tracing.
-- **Incremental Updates (`update_files`, `reindex`)**: Skips unchanged files via `git_blob_sha` and updates single edited paths in milliseconds while keeping graphs resident in RAM.
+## Benchmark
 
----
+File localization on 857 real issues (300 SWE-bench Lite, 407 held-out SWE-bench Verified, 150 Multi-SWE-bench Go/Rust/TypeScript; 22 repositories). Acc@1 / Acc@5 / MRR:
+
+| Method | Device | SWE-bench Lite (300) | Verified OOD (407) | Multi-SWE-bench (150) |
+| --- | --- | --- | --- | --- |
+| Cleave `bm25_ast` | CPU | 53.3 / 77.0 / 0.631 | 54.3 / 85.7 / 0.672 | 43.3 / 73.3 / 0.548 |
+| Cleave `no_trigram` (default on Python) | CPU | 54.3 / 77.7 / 0.638 | 57.7 / 85.0 / 0.691 | 40.0 / 72.0 / 0.533 |
+| BM25 on source text | CPU | 46.0 / 67.7 / 0.555 | 42.8 / 77.2 / 0.566 | 38.0 / 64.7 / 0.499 |
+| Model2Vec `potion-retrieval-32M` | CPU | 26.0 / 51.7 / 0.369 | 28.5 / 53.6 / 0.390 | 30.7 / 54.7 / 0.404 |
+| CodeRankEmbed, full file | GPU | 53.7 / 82.0 / 0.660 | 58.2 / 87.5 / 0.711 | 53.3 / 78.7 / 0.642 |
+| SweRankEmbed-Small, full file | GPU | 58.7 / 87.7 / 0.711 | n/a | 56.0 / 79.3 / 0.663 |
+
+- **Cold indexing:** mean Cleave build 1,293 ms per Python repo and 363 ms per Multi-SWE repo, versus 29,774 ms and 12,989 ms for CodeRankEmbed (geometric-mean speedups 20.6x and 33.2x).
+- **Hardware (recorded on `research-branch`):** Intel Core i7-12650H (10 cores / 16 threads), 14 GiB RAM, NVIDIA RTX 4060 Laptop GPU (8 GB), GPU baselines in FP16 at batch size 16.
+- **Source and repro:** numbers are copied from [`grok-bot/LOCKED_NUMBERS_AND_CLAIMS.md`](https://github.com/narensen/Cleave/blob/research-branch/grok-bot/LOCKED_NUMBERS_AND_CLAIMS.md), reconciled from `docs/logs/`. On `research-branch`: `python3 eval/sigir_analysis.py`.
+- **Limitation:** GPU code embedders score higher on Acc@1 in every split (for example 58.7 vs 54.3 on Lite). Cleave's case is CPU-only indexing at much lower cold cost, and Acc@5 on Verified OOD is close (85.7 vs 87.5). None of the evaluation scripts or logs are on the default branch, and the default branch is `master`, which is behind `main` (1.0.0 vs 1.1.0).
+
+The binary also has a built-in suite, `cleave bench [--repo <dir>]`, which compares `smart_context` with full-file, grep, exact-graph, BM25 and trigram baselines on generated polyglot repos. It prints results and commits none, so no numbers from it are quoted here.
 
 ## Quickstart
 
-### 1. Build the Rust Core & Binary
-
 ```bash
-cargo build --release
-# Binary is at ./target/release/cleave (optionally copy to PATH or set CLEAVE_BIN)
+git clone https://github.com/narensen/Cleave && cd Cleave
+cargo build --release                      # ./target/release/cleave
+./target/release/cleave locate . "hybrid locate files bm25" --limit 3
+./target/release/cleave smart . "smart_context" --budget 4800 --depth 2 --json
 ```
 
-### 2. Rust Library
+The published packages are `cleave-ctx` on [crates.io](https://crates.io/crates/cleave-ctx) and [PyPI](https://pypi.org/project/cleave-ctx/) (1.0.0 and 1.1.0) and [npm](https://www.npmjs.com/package/cleave-ctx) (latest 1.0.0). On this branch the Python and JS SDKs do not bundle the binary; they find `cleave` through `CLEAVE_BIN`, `PATH`, or `target/{release,debug}`.
 
-Add `cleave` to `Cargo.toml` and use the stateful [`Cleave`](src/client.rs) client:
+Rust, after `cargo add cleave-ctx`:
 
 ```rust
 use cleave::{Cleave, ContextOptions};
 
 fn main() -> anyhow::Result<()> {
     let mut ctx = Cleave::open(".")?;
-
-    // 1. Locate top-10 candidate files on CPU
-    let files = ctx.locate("verify_jwt_token authentication", 10)?;
-    for hit in &files {
-        println!("{} (score={:.2})", hit.path, hit.score);
+    for hit in ctx.locate("verify_jwt_token authentication", 10)? {
+        println!("{:.2}  {}", hit.score, hit.path);
     }
-
-    // 2. Assemble a ~1,200-token dependency-aware context bundle
     let bundle = ctx.context(
         "verify_jwt_token",
         ContextOptions::default().with_budget(4800).with_depth(2),
     )?;
     println!("{}", bundle.text);
-    println!("Tokens saved: {:.1}%", bundle.result.stats.saved_pct);
-
-    // 3. Incrementally re-index edited files
     ctx.update_files(&["src/auth.rs"])?;
     Ok(())
 }
 ```
 
-### 3. Python SDK (`bindings/python`)
+Python, JS/TS, CLI and MCP usage: [docs/GUIDE.md](docs/GUIDE.md).
 
-Zero runtime dependencies (Python 3.9+); talks to a persistent in-memory `cleave` worker over stdio JSON-RPC 2.0:
+## Core Guarantees & Known Limits
 
-```bash
-pip install -e bindings/python
-```
+- **Shards are the source of truth.** `.cleave/files/*.json` are written in sorted, deterministic form. `.cleave/index.sqlite` is derived and rebuilt automatically when missing, corrupt, or out of date with the shard fingerprint (path, length and mtime of each shard).
+- **Incremental builds skip unchanged files** by comparing the git blob SHA-1 of the bytes on disk. `cleave verify <dir>` lists stale files and exits 1 if any are stale.
+- **Budgets are characters, not tokens.** `--budget` / `with_budget` count characters, clamped to 600–24,000 (default 4,800). Token counts in `stats` are estimates of `ceil(chars / 4)`.
+- **`saved_pct` compares against whole referenced files.** The naive baseline is the byte size of every file the bundle references, so savings look large (99.1% for `smart . "smart_context" --budget 4800` on this repo). It is not a comparison with another retrieval method.
+- **Taint tracing is name matching.** Sinks and sanitizers are fixed lists of substrings (`subprocess`, `eval(`, `innerHTML`, `sanitize`, ...), traced along resolved call edges. It is not dataflow analysis.
+- **Fallback parsing is syntactic only.** The 37 non-tree-sitter extensions get a brace/indentation scan, so symbol and edge extraction there is weaker than for Python, TS/JS and Rust.
 
-```python
-from cleave_ctx import Cleave
-
-with Cleave(".") as ctx:
-    files = ctx.locate("verify_jwt_token", limit=10)
-    print(files[0].path, files[0].score)
-
-    bundle = ctx.context("verify_jwt_token", budget=4800, depth=2)
-    print(bundle.text)
-    print(f"Saved {bundle.stats.saved_pct:.1f}% tokens")
-
-    ctx.update_files(["src/auth.py"])
-```
-
-### 4. JavaScript / TypeScript SDK (`bindings/js`)
-
-Zero runtime dependencies (Node 18+, ESM + full `.d.ts` types, supports `await using`):
+## Development
 
 ```bash
-npm install ./bindings/js
-```
-
-```ts
-import { Cleave } from "cleave-ctx";
-
-const ctx = new Cleave(".");
-try {
-  const files = await ctx.locate("verifySessionCookie", { limit: 10 });
-  console.log(files[0].path, files[0].score);
-
-  const bundle = await ctx.context("verifySessionCookie", {
-    budget: 4800,
-    depth: 2,
-  });
-  console.log(bundle.text);
-
-  await ctx.updateFiles(["src/auth.ts"]);
-} finally {
-  await ctx.close();
-}
-```
-
-### 5. CLI & Stdio MCP Server
-
-```bash
-# Build / incrementally refresh .cleave/
-cleave build . --json
-
-# Rank candidate files
-cleave locate . "verify_jwt_token" --limit 10 --json
-
-# Assemble budgeted context slice
-cleave smart . "verify_jwt_token" --budget 4800 --depth 2 --json
-
-# Blast radius & taint trace
-cleave impact . verify_jwt_token --depth 3 --json
-cleave taint . verify_jwt_token --depth 4 --json
-
-# Persistent in-memory MCP stdio server (8 tools with structuredContent)
-cleave mcp .
-```
-
----
-
-## Repository Layout
-
-```text
-.
-├── Cargo.toml                 # Rust crate & `cleave` CLI binary
-├── src/
-│   ├── client.rs              # High-level stateful `Cleave` Rust API
-│   ├── lib.rs                 # Public crate exports
-│   ├── mcp.rs                 # Persistent stdio MCP JSON-RPC 2.0 server (with structuredContent)
-│   ├── search.rs              # AST-fielded BM25F + file BM25 + RRF fusion
-│   ├── retrieval.rs           # smart_context, blast_radius, trace_taint, federation
-│   ├── parse/                 # tree-sitter (Python/TS/JS/Rust) + polyglot fallback
-│   ├── resolve.rs             # Cross-file import, call, and type resolution
-│   ├── store.rs               # Deterministic JSON shards + SQLite cache
-│   ├── update.rs              # Incremental build/update/verify via git_blob_sha
-│   └── bin/cleave.rs          # Standalone CLI entrypoint
-└── bindings/
-    ├── python/                # `cleave-ctx` Python SDK + unittest suite
-    └── js/                    # `cleave-ctx` JS/TS ESM SDK + TypeScript types + node:test suite
-```
-
----
-
-## Running All Test Suites
-
-```bash
-# Rust tests + clippy
 cargo test
 cargo clippy --all-targets -- -D warnings
-
-# Python SDK live tests
 PYTHONPATH=bindings/python python3 -W error -m unittest discover -s bindings/python/tests -v
-
-# JavaScript / TypeScript SDK live tests
 npm test --prefix bindings/js
 ```
 
+At `master` (`04229d6`) these pass locally: 31 Rust unit tests plus 1 doctest, 1 Python test, 1 JS test. `.github/workflows/ci.yml` triggers only on pushes and PRs to `main`.
+
 ## License
 
-MIT
+MIT, as declared in `Cargo.toml`. No `LICENSE` file is committed.
