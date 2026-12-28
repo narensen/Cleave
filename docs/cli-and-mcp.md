@@ -31,7 +31,19 @@ cleave taint <dir> [<target>] [--depth <k>] [--json]
 
 # Run persistent in-memory stdio MCP server
 cleave mcp <dir> [--workspace <dir>]...
+
+# Run one graph operation with JSON arguments
+cleave query <dir> <smart_context|locate|search|find|node|neighbors|source|impact|taint|batch> [json-args] [--json]
+
+# Built-in benchmark on generated repositories (prints results, stores none)
+cleave bench [--repo <dir>] [--json]
 ```
+
+`--budget` counts characters, not tokens. It is clamped to 600 to 24,000 and defaults to 4,800.
+
+`--ablation` picks the ranking profile. Without it, Cleave uses `no_trigram` when the repository is mostly Python and `bm25_ast` otherwise. It accepts `all`, `bm25_only`, `bm25_ast`, `no_anchors`, `no_trigram`, `no_graph`, `no_ast` and `no_file_bm25`.
+
+Three more commands, `seed`, `unit-map` and `env`, serve planning tools that write their own data into `.cleave/`. Run `cleave --help` for their arguments.
 
 ## Model Context Protocol (MCP) Server
 

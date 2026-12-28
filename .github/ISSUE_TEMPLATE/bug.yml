@@ -1,0 +1,22 @@
+name: Bug
+description: A crash, a wrong symbol or a broken install
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: The command you ran, what it printed, and what you expected.
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Smallest file or repository that shows it
+  - type: input
+    id: version
+    attributes:
+      label: Version, install method and operating system
+      placeholder: 1.1.0 from pip on macOS 15
+    validations:
+      required: true

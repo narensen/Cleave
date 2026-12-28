@@ -33,6 +33,17 @@ Rather than dumping entire files into an LLM prompt, `smart_context`:
 2. Allocates **~65%** of the character budget (default `4,800` chars ≈ `1,200` tokens) to exact focus symbol source spans.
 3. Runs 1–2 hop BFS over `Calls`, `Imports`, `Inherits`, `Implements`, and `Tests` edges to pack compact 1-line dependency signatures into the remaining **~35%** budget.
 
-## 4. Benchmarks & Research
+## 4. Where Things Live
 
-For full empirical benchmarks across 857 real-world issues (SWE-bench Lite, held-out SWE-bench Verified, and polyglot Multi-SWE-bench), cold-start amortization analysis, and lazy top-$K$ neural reranking results, see [`research-branch`](https://github.com/narensen/Cleave/tree/research-branch).
+| File | What it holds |
+| --- | --- |
+| `src/search.rs` | BM25F over symbols, whole-file BM25, the fusion, and the ablation profiles |
+| `src/retrieval.rs` | Context packing, impact, taint and search across workspaces |
+| `src/resolve.rs` | Imports, calls and type relations resolved across files |
+| `src/store.rs`, `src/update.rs` | JSON shards, the SQLite cache, and incremental builds |
+| `src/parse/` | tree-sitter parsers (Python, TypeScript/JavaScript, Rust) and the fallback parser |
+| `src/mcp.rs`, `src/client.rs`, `src/bin/cleave.rs` | MCP server, Rust client, command line |
+
+## 5. Evaluation
+
+Results on 857 GitHub issues are in the [README](https://github.com/narensen/Cleave#results). The logs and the scripts that rebuild every table are in [`replay/`](https://github.com/narensen/Cleave/tree/main/replay).

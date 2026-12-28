@@ -4,13 +4,16 @@ This guide takes you from installation to your first localized files and budgete
 
 ## 1. Install
 
-Prebuilt packages for **Python** and **JavaScript/TypeScript** bundle the compiled Rust `cleave` binary directly (Linux x64/arm64, macOS arm64/x64, Windows x64) — **no Rust or Cargo installation required**:
+The Python wheel includes the compiled `cleave` binary (Linux x64/arm64, macOS arm64/x64, Windows x64), so you don't need Rust:
 
 ```bash
 pip install cleave-ctx     # Python SDK + bundled `cleave` CLI
-npm install cleave-ctx     # JS/TS SDK + bundled platform binary
+npm install cleave-ctx     # JS/TS SDK (see the note below)
 cargo install cleave-ctx   # Standalone Rust CLI / crate
 ```
+
+!!! note
+    npm currently has version 1.0.0, which doesn't include the binary. Install `cleave` with `pip` or `cargo` first, so that it is on your `PATH`, or set `CLEAVE_BIN`. Version 1.1.0 of the npm package will bring its own binary.
 
 ### Binary Discovery Order (Python & JS SDKs)
 

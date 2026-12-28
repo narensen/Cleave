@@ -85,7 +85,9 @@ Runs an incremental rebuild across all loaded workspaces and returns `BuildRepor
 
 ## Recipe: Lazy Top-$K$ Dense Reranking
 
-Use Cleave as a millisecond CPU first stage and encode **only the top-$K$ candidate files** (`K = 10` to `20`) with any neural code embedder instead of indexing the whole repository:
+Use Cleave as a CPU first stage and encode **only the top-$K$ candidate files** with a neural code embedder, instead of indexing the whole repository. In the [replay logs](https://github.com/narensen/Cleave/tree/main/replay), the top 20 or 30 files kept CodeRankEmbed within 0.02 MRR of a full index over 857 issues. The same did not hold for SweRankEmbed-Small.
+
+This example needs `sentence-transformers` and `numpy`. It is a sketch, not the evaluation code:
 
 ```python
 from pathlib import Path
@@ -96,9 +98,9 @@ from cleave_ctx import Cleave
 repo = Path("/path/to/repo")
 query = "BlockMatrix indexing returns wrong block when nested"
 
-# Stage 1: CPU AST+BM25F candidates (~6-11% of repo chunks)
+# Stage 1: CPU candidates (20 files held about 11% of the chunks in the evaluation)
 with Cleave(repo) as ctx:
-    candidates = ctx.locate(query, limit=10)
+    candidates = ctx.locate(query, limit=20)
 
 # Stage 2: Lazily encode only those K candidate files on GPU
 model = SentenceTransformer("nomic-ai/CodeRankEmbed", trust_remote_code=True)

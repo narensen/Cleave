@@ -8,7 +8,7 @@ repository = "https://github.com/narensen/Cleave"
 readme = "README.md"
 keywords = ["code-search", "context", "ast", "bm25", "mcp"]
 categories = ["development-tools", "text-processing"]
-exclude = ["bindings/", "docs/", "scripts/", "mkdocs.yml", ".cleave/", "site/"]
+exclude = ["bindings/", "docs/", "scripts/", "mkdocs.yml", ".cleave/", "site/", ".github/", "assets/", "replay/"]
 
 [lib]
 name = "cleave"

@@ -1,0 +1,30 @@
+name: Wrong ranking
+description: Cleave ranked the wrong file for an issue or a query
+labels: ["bug"]
+body:
+  - type: input
+    id: repo
+    attributes:
+      label: Repository and commit
+      placeholder: https://github.com/owner/name at 1a2b3c4
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Command and output
+      description: The exact `cleave locate` command and what it printed.
+      render: shell
+    validations:
+      required: true
+  - type: input
+    id: expected
+    attributes:
+      label: File that should have ranked higher
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version and how you installed it
+      placeholder: 1.1.0 from pip

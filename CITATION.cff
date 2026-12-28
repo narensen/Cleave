@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+title: "Cleave"
+abstract: "A CPU-only tool that ranks the files of a repository for a GitHub issue."
+message: "If you use the tool or the logs, please cite this repository."
+type: software
+authors:
+  - family-names: Sengodan
+    given-names: Naren
+version: 1.1.0
+date-released: "2026-12-01"
+repository-code: "https://github.com/narensen/Cleave"
+license: MIT
+keywords:
+  - code search
+  - bug localization
+  - information retrieval
+  - BM25

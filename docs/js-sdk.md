@@ -4,11 +4,12 @@ Zero external runtime dependencies (Node.js 18+, native ESM, full `.d.ts` TypeSc
 
 ## Installation
 
-Platform-specific prebuilt binaries (`cleave-ctx-linux-x64`, `cleave-ctx-linux-arm64`, `cleave-ctx-darwin-arm64`, `cleave-ctx-darwin-x64`, `cleave-ctx-win32-x64`) are installed automatically via `optionalDependencies` — **no Rust or Cargo needed**:
-
 ```bash
 npm install cleave-ctx
 ```
+
+!!! note
+    npm currently has version 1.0.0, which doesn't include the binary. Install `cleave` with `pip` or `cargo` first, so that it is on your `PATH`, or set `CLEAVE_BIN`. Version 1.1.0 of the npm package will bring its own binary.
 
 ## Quickstart
 

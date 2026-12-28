@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 190" role="img" aria-label="Right file ranked first, percent of 857 issues. CodeRankEmbed on a GPU 55.8, Cleave 52.3, semble 44.0, BM25 42.8.">
+<line x1="300" y1="8" x2="300" y2="182" stroke="#3d444d"/>
+<text x="242" y="36" text-anchor="end" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="17" font-weight="400" fill="#f0f6fc">CodeRankEmbed, full index</text>
+<text x="286" y="35" text-anchor="end" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="13" fill="#9198a1">GPU</text>
+<path d="M300 19 H751.7 a4 4 0 0 1 4 4 V37 a4 4 0 0 1 -4 4 H300 Z" fill="#4a535e"/>
+<text x="765.7" y="36" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="17" font-weight="400" fill="#f0f6fc">55.8%</text>
+<text x="242" y="79" text-anchor="end" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="17" font-weight="700" fill="#f0f6fc">Cleave</text>
+<text x="286" y="78" text-anchor="end" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="13" fill="#9198a1">CPU</text>
+<path d="M300 62 H723.1 a4 4 0 0 1 4 4 V80 a4 4 0 0 1 -4 4 H300 Z" fill="#338ced"/>
+<text x="737.1" y="79" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="17" font-weight="700" fill="#f0f6fc">52.3%</text>
+<text x="242" y="122" text-anchor="end" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="17" font-weight="400" fill="#f0f6fc">semble</text>
+<text x="286" y="121" text-anchor="end" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="13" fill="#9198a1">CPU</text>
+<path d="M300 105 H655.3 a4 4 0 0 1 4 4 V123 a4 4 0 0 1 -4 4 H300 Z" fill="#4a535e"/>
+<text x="669.3" y="122" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="17" font-weight="400" fill="#f0f6fc">44.0%</text>
+<text x="242" y="165" text-anchor="end" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="17" font-weight="400" fill="#f0f6fc">BM25</text>
+<text x="286" y="164" text-anchor="end" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="13" fill="#9198a1">CPU</text>
+<path d="M300 148 H645.5 a4 4 0 0 1 4 4 V166 a4 4 0 0 1 -4 4 H300 Z" fill="#4a535e"/>
+<text x="659.5" y="165" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="17" font-weight="400" fill="#f0f6fc">42.8%</text>
+</svg>
