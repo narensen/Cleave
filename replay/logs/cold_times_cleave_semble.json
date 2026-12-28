@@ -1,0 +1,1209 @@
+{
+ "machine": {
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "cores": 4
+ },
+ "models": {
+  "dense": {
+   "name": "minishlab/blink-code-16M-int8",
+   "revision": "fab6ed20c9564d7c2b285cabcb977b21544bcd2c",
+   "is_default": true
+  },
+  "sparse": {
+   "name": "minishlab/shimmer",
+   "revision": "5340bba846fb05cd1f1b8f027f2659f5fdbf2f06",
+   "is_default": true
+  }
+ },
+ "repeats": 5,
+ "rows": [
+  {
+   "instance_id": "astropy__astropy-12907",
+   "repo": "astropy/astropy",
+   "median": {
+    "cleave_build_s": 3.76,
+    "cleave_command_s": 4.535,
+    "cleave_locate_s": 0.543,
+    "semble_build_s": 6.153,
+    "semble_command_s": 5.421,
+    "semble_search_s": 0.151
+   },
+   "runs": [
+    {
+     "semble_command_s": 6.12983203199974,
+     "semble_build_s": 6.153025298000102,
+     "semble_search_s": 0.14703103100009685,
+     "cleave_build_s": 4.07628140199995,
+     "cleave_locate_s": 0.5137771720001183,
+     "cleave_command_s": 4.590058574000068
+    },
+    {
+     "cleave_build_s": 3.4803124760001083,
+     "cleave_locate_s": 0.543070300999716,
+     "cleave_command_s": 4.023382776999824,
+     "semble_command_s": 5.321273594000104,
+     "semble_build_s": 5.512490829999933,
+     "semble_search_s": 0.14325141000017538
+    },
+    {
+     "semble_command_s": 5.421029758000259,
+     "semble_build_s": 6.227970648000337,
+     "semble_search_s": 0.2220849319996887,
+     "cleave_build_s": 3.6726963969999815,
+     "cleave_locate_s": 0.8626206720000482,
+     "cleave_command_s": 4.53531706900003
+    },
+    {
+     "cleave_build_s": 3.759594956000001,
+     "cleave_locate_s": 0.5075467850001587,
+     "cleave_command_s": 4.2671417410001595,
+     "semble_command_s": 5.343005363999964,
+     "semble_build_s": 5.855650352999874,
+     "semble_search_s": 0.1544264940002904
+    },
+    {
+     "semble_command_s": 5.77019832499991,
+     "semble_build_s": 6.921463755999866,
+     "semble_search_s": 0.15067048199989586,
+     "cleave_build_s": 5.296082759000001,
+     "cleave_locate_s": 0.678983745000096,
+     "cleave_command_s": 5.975066504000097
+    }
+   ]
+  },
+  {
+   "instance_id": "django__django-10914",
+   "repo": "django/django",
+   "median": {
+    "cleave_build_s": 4.657,
+    "cleave_command_s": 5.567,
+    "cleave_locate_s": 0.669,
+    "semble_build_s": 4.026,
+    "semble_command_s": 4.968,
+    "semble_search_s": 0.228
+   },
+   "runs": [
+    {
+     "semble_command_s": 4.968250497999634,
+     "semble_build_s": 3.848958595000113,
+     "semble_search_s": 0.2481561269996746,
+     "cleave_build_s": 4.588057040000422,
+     "cleave_locate_s": 0.9790183469999647,
+     "cleave_command_s": 5.567075387000386
+    },
+    {
+     "cleave_build_s": 4.657169945000078,
+     "cleave_locate_s": 0.6772483949998787,
+     "cleave_command_s": 5.3344183399999565,
+     "semble_command_s": 4.82146534200001,
+     "semble_build_s": 4.026082157000019,
+     "semble_search_s": 0.25440044800006945
+    },
+    {
+     "semble_command_s": 4.7754646680000405,
+     "semble_build_s": 3.9793074419999357,
+     "semble_search_s": 0.22596805400007725,
+     "cleave_build_s": 4.984459929999957,
+     "cleave_locate_s": 0.668933262000337,
+     "cleave_command_s": 5.653393192000294
+    },
+    {
+     "cleave_build_s": 5.010519145000217,
+     "cleave_locate_s": 0.6416104150002866,
+     "cleave_command_s": 5.652129560000503,
+     "semble_command_s": 5.066235198999948,
+     "semble_build_s": 4.081061588000011,
+     "semble_search_s": 0.2275456209999902
+    },
+    {
+     "semble_command_s": 5.58820119200027,
+     "semble_build_s": 4.039903652999783,
+     "semble_search_s": 0.21831438200024422,
+     "cleave_build_s": 4.626737398999921,
+     "cleave_locate_s": 0.6675642360000893,
+     "cleave_command_s": 5.294301635000011
+    }
+   ]
+  },
+  {
+   "instance_id": "matplotlib__matplotlib-18869",
+   "repo": "matplotlib/matplotlib",
+   "median": {
+    "cleave_build_s": 2.295,
+    "cleave_command_s": 2.723,
+    "cleave_locate_s": 0.28,
+    "semble_build_s": 3.416,
+    "semble_command_s": 3.927,
+    "semble_search_s": 0.086
+   },
+   "runs": [
+    {
+     "semble_command_s": 3.981950437999785,
+     "semble_build_s": 3.379646309000236,
+     "semble_search_s": 0.08027223499993852,
+     "cleave_build_s": 2.17419952299997,
+     "cleave_locate_s": 0.27195640200034177,
+     "cleave_command_s": 2.446155925000312
+    },
+    {
+     "cleave_build_s": 2.130532495999887,
+     "cleave_locate_s": 0.26746464600000763,
+     "cleave_command_s": 2.3979971419998947,
+     "semble_command_s": 3.856851314999858,
+     "semble_build_s": 3.402821519000099,
+     "semble_search_s": 0.08555848300011348
+    },
+    {
+     "semble_command_s": 3.8978878979996807,
+     "semble_build_s": 3.415593144000013,
+     "semble_search_s": 0.11830480100024943,
+     "cleave_build_s": 2.294906824000009,
+     "cleave_locate_s": 0.4278018689997225,
+     "cleave_command_s": 2.7227086929997313
+    },
+    {
+     "cleave_build_s": 2.6380002419996345,
+     "cleave_locate_s": 0.28894593299992266,
+     "cleave_command_s": 2.926946174999557,
+     "semble_command_s": 4.051963587000046,
+     "semble_build_s": 3.7841063810001287,
+     "semble_search_s": 0.09140177200015387
+    },
+    {
+     "semble_command_s": 3.926602386000013,
+     "semble_build_s": 4.029846454000108,
+     "semble_search_s": 0.08468269800005146,
+     "cleave_build_s": 2.6707877449998705,
+     "cleave_locate_s": 0.2795342780000283,
+     "cleave_command_s": 2.9503220229998988
+    }
+   ]
+  },
+  {
+   "instance_id": "mwaskom__seaborn-2848",
+   "repo": "mwaskom/seaborn",
+   "median": {
+    "cleave_build_s": 0.559,
+    "cleave_command_s": 0.632,
+    "cleave_locate_s": 0.067,
+    "semble_build_s": 0.402,
+    "semble_command_s": 1.707,
+    "semble_search_s": 0.098
+   },
+   "runs": [
+    {
+     "semble_command_s": 1.7395264169999791,
+     "semble_build_s": 0.4061531229999673,
+     "semble_search_s": 0.09259461100009503,
+     "cleave_build_s": 0.7606058850001318,
+     "cleave_locate_s": 0.09366827099984221,
+     "cleave_command_s": 0.854274155999974
+    },
+    {
+     "cleave_build_s": 0.5345589099997596,
+     "cleave_locate_s": 0.05901339799993366,
+     "cleave_command_s": 0.5935723079996933,
+     "semble_command_s": 1.7488852830001633,
+     "semble_build_s": 0.40187624300006064,
+     "semble_search_s": 0.09834443699992335
+    },
+    {
+     "semble_command_s": 1.6094222990000162,
+     "semble_build_s": 0.39935278399980234,
+     "semble_search_s": 0.0993966230003025,
+     "cleave_build_s": 0.5325827130000107,
+     "cleave_locate_s": 0.0674503300001561,
+     "cleave_command_s": 0.6000330430001668
+    },
+    {
+     "cleave_build_s": 0.5593039069999577,
+     "cleave_locate_s": 0.09126815899981011,
+     "cleave_command_s": 0.6505720659997678,
+     "semble_command_s": 1.7068789929999184,
+     "semble_build_s": 0.4018941230001474,
+     "semble_search_s": 0.09497090700006083
+    },
+    {
+     "semble_command_s": 1.6207296180000412,
+     "semble_build_s": 0.40591335999988587,
+     "semble_search_s": 0.0996633530003237,
+     "cleave_build_s": 0.5688868919996821,
+     "cleave_locate_s": 0.06354009300002872,
+     "cleave_command_s": 0.6324269849997108
+    }
+   ]
+  },
+  {
+   "instance_id": "pallets__flask-4045",
+   "repo": "pallets/flask",
+   "median": {
+    "cleave_build_s": 0.188,
+    "cleave_command_s": 0.21,
+    "cleave_locate_s": 0.019,
+    "semble_build_s": 0.119,
+    "semble_command_s": 1.247,
+    "semble_search_s": 0.016
+   },
+   "runs": [
+    {
+     "semble_command_s": 1.2197367730000224,
+     "semble_build_s": 0.1152872020002178,
+     "semble_search_s": 0.017917673999818362,
+     "cleave_build_s": 0.18569546400021864,
+     "cleave_locate_s": 0.018265351000081864,
+     "cleave_command_s": 0.2039608150003005
+    },
+    {
+     "cleave_build_s": 0.19034216799991555,
+     "cleave_locate_s": 0.019373012999949424,
+     "cleave_command_s": 0.20971518099986497,
+     "semble_command_s": 1.2466086909998921,
+     "semble_build_s": 0.11869028999990405,
+     "semble_search_s": 0.016041908000261174
+    },
+    {
+     "semble_command_s": 1.278098902000238,
+     "semble_build_s": 0.11774844800038409,
+     "semble_search_s": 0.016009447999749682,
+     "cleave_build_s": 0.18650252699990233,
+     "cleave_locate_s": 0.020074043000022357,
+     "cleave_command_s": 0.2065765699999247
+    },
+    {
+     "cleave_build_s": 0.18815079900014098,
+     "cleave_locate_s": 0.027356346000033227,
+     "cleave_command_s": 0.2155071450001742,
+     "semble_command_s": 1.2366111629999068,
+     "semble_build_s": 0.11852958999998009,
+     "semble_search_s": 0.015993595000054484
+    },
+    {
+     "semble_command_s": 1.4407195640001191,
+     "semble_build_s": 0.12290167699984522,
+     "semble_search_s": 0.018053237999993144,
+     "cleave_build_s": 0.2630084409997835,
+     "cleave_locate_s": 0.018660082000224065,
+     "cleave_command_s": 0.28166852300000755
+    }
+   ]
+  },
+  {
+   "instance_id": "psf__requests-1963",
+   "repo": "psf/requests",
+   "median": {
+    "cleave_build_s": 0.319,
+    "cleave_command_s": 0.341,
+    "cleave_locate_s": 0.021,
+    "semble_build_s": 0.273,
+    "semble_command_s": 1.478,
+    "semble_search_s": 0.018
+   },
+   "runs": [
+    {
+     "semble_command_s": 1.68510153599982,
+     "semble_build_s": 0.30895644100019126,
+     "semble_search_s": 0.03716030499981571,
+     "cleave_build_s": 0.3189554259997749,
+     "cleave_locate_s": 0.022508821999963402,
+     "cleave_command_s": 0.3414642479997383
+    },
+    {
+     "cleave_build_s": 0.4382894199998191,
+     "cleave_locate_s": 0.021223039999767934,
+     "cleave_command_s": 0.459512459999587,
+     "semble_command_s": 1.5181807419999132,
+     "semble_build_s": 0.2668964999998025,
+     "semble_search_s": 0.016485397999986162
+    },
+    {
+     "semble_command_s": 1.4784716880003543,
+     "semble_build_s": 0.27519749800012505,
+     "semble_search_s": 0.018206174000169995,
+     "cleave_build_s": 0.4299118969997835,
+     "cleave_locate_s": 0.020031407000260515,
+     "cleave_command_s": 0.449943304000044
+    },
+    {
+     "cleave_build_s": 0.28791416300009587,
+     "cleave_locate_s": 0.020268395000130113,
+     "cleave_command_s": 0.308182558000226,
+     "semble_command_s": 1.4120141819998935,
+     "semble_build_s": 0.27299064900034864,
+     "semble_search_s": 0.018526092999763932
+    },
+    {
+     "semble_command_s": 1.372001167000235,
+     "semble_build_s": 0.25842213999976593,
+     "semble_search_s": 0.01789619800001674,
+     "cleave_build_s": 0.29932776100031333,
+     "cleave_locate_s": 0.020930589000272448,
+     "cleave_command_s": 0.3202583500005858
+    }
+   ]
+  },
+  {
+   "instance_id": "pydata__xarray-3364",
+   "repo": "pydata/xarray",
+   "median": {
+    "cleave_build_s": 0.783,
+    "cleave_command_s": 0.879,
+    "cleave_locate_s": 0.08,
+    "semble_build_s": 0.609,
+    "semble_command_s": 1.806,
+    "semble_search_s": 0.066
+   },
+   "runs": [
+    {
+     "semble_command_s": 1.8439385329998004,
+     "semble_build_s": 0.6144428220000009,
+     "semble_search_s": 0.07049386600010621,
+     "cleave_build_s": 0.8060416470002565,
+     "cleave_locate_s": 0.07950163100031205,
+     "cleave_command_s": 0.8855432780005685
+    },
+    {
+     "cleave_build_s": 0.7830833719999646,
+     "cleave_locate_s": 0.08052055899997868,
+     "cleave_command_s": 0.8636039309999433,
+     "semble_command_s": 1.8061987219998628,
+     "semble_build_s": 0.611643094000101,
+     "semble_search_s": 0.06576982599972325
+    },
+    {
+     "semble_command_s": 1.7831562520000261,
+     "semble_build_s": 0.5984376679998604,
+     "semble_search_s": 0.06391076599993539,
+     "cleave_build_s": 0.7721995440001592,
+     "cleave_locate_s": 0.11474399899998389,
+     "cleave_command_s": 0.8869435430001431
+    },
+    {
+     "cleave_build_s": 0.7995941399999538,
+     "cleave_locate_s": 0.07975756199994066,
+     "cleave_command_s": 0.8793517019998944,
+     "semble_command_s": 1.8882456530000127,
+     "semble_build_s": 0.609380826999768,
+     "semble_search_s": 0.06516626300026473
+    },
+    {
+     "semble_command_s": 1.7534574910000629,
+     "semble_build_s": 0.5998273599998356,
+     "semble_search_s": 0.06589559600024586,
+     "cleave_build_s": 0.7628627130002315,
+     "cleave_locate_s": 0.07989526099981958,
+     "cleave_command_s": 0.842757974000051
+    }
+   ]
+  },
+  {
+   "instance_id": "pylint-dev__pylint-5859",
+   "repo": "pylint-dev/pylint",
+   "median": {
+    "cleave_build_s": 0.824,
+    "cleave_command_s": 0.963,
+    "cleave_locate_s": 0.14,
+    "semble_build_s": 0.684,
+    "semble_command_s": 2.412,
+    "semble_search_s": 0.061
+   },
+   "runs": [
+    {
+     "semble_command_s": 2.4116893089999394,
+     "semble_build_s": 0.6722503890000553,
+     "semble_search_s": 0.060525263999807066,
+     "cleave_build_s": 0.8243258339998647,
+     "cleave_locate_s": 0.13849210599983053,
+     "cleave_command_s": 0.9628179399996952
+    },
+    {
+     "cleave_build_s": 0.8413319940000292,
+     "cleave_locate_s": 0.14399721600011617,
+     "cleave_command_s": 0.9853292100001454,
+     "semble_command_s": 2.4842020880000746,
+     "semble_build_s": 0.6820359339999413,
+     "semble_search_s": 0.060355375000199274
+    },
+    {
+     "semble_command_s": 2.3970504149997396,
+     "semble_build_s": 0.6931358019996878,
+     "semble_search_s": 0.06136055600018153,
+     "cleave_build_s": 0.8162018699999862,
+     "cleave_locate_s": 0.14015597199977492,
+     "cleave_command_s": 0.9563578419997611
+    },
+    {
+     "cleave_build_s": 0.8225389760000326,
+     "cleave_locate_s": 0.13921371500009627,
+     "cleave_command_s": 0.9617526910001288,
+     "semble_command_s": 2.6680751389999386,
+     "semble_build_s": 0.6933517400002529,
+     "semble_search_s": 0.061221626000133256
+    },
+    {
+     "semble_command_s": 2.3956871629998204,
+     "semble_build_s": 0.6837391049998587,
+     "semble_search_s": 0.061930952000238904,
+     "cleave_build_s": 0.8510772449999422,
+     "cleave_locate_s": 0.1437625720000142,
+     "cleave_command_s": 0.9948398169999564
+    }
+   ]
+  },
+  {
+   "instance_id": "pytest-dev__pytest-11143",
+   "repo": "pytest-dev/pytest",
+   "median": {
+    "cleave_build_s": 0.76,
+    "cleave_command_s": 0.916,
+    "cleave_locate_s": 0.152,
+    "semble_build_s": 0.599,
+    "semble_command_s": 2.41,
+    "semble_search_s": 0.233
+   },
+   "runs": [
+    {
+     "semble_command_s": 2.43966353299993,
+     "semble_build_s": 0.5935479429999759,
+     "semble_search_s": 0.23344095099992046,
+     "cleave_build_s": 0.7635762419999992,
+     "cleave_locate_s": 0.15228524799977095,
+     "cleave_command_s": 0.9158614899997701
+    },
+    {
+     "cleave_build_s": 0.7598818510000456,
+     "cleave_locate_s": 0.15755889499996556,
+     "cleave_command_s": 0.9174407460000111,
+     "semble_command_s": 2.3638826860001245,
+     "semble_build_s": 0.5955224350000208,
+     "semble_search_s": 0.23770567600013237
+    },
+    {
+     "semble_command_s": 2.4111762580000686,
+     "semble_build_s": 0.6137841989998378,
+     "semble_search_s": 0.23254551500031084,
+     "cleave_build_s": 0.7473563559997274,
+     "cleave_locate_s": 0.1530457240000942,
+     "cleave_command_s": 0.9004020799998216
+    },
+    {
+     "cleave_build_s": 0.786615428999994,
+     "cleave_locate_s": 0.15199900200013872,
+     "cleave_command_s": 0.9386144310001328,
+     "semble_command_s": 2.4095977540000604,
+     "semble_build_s": 0.616148867999982,
+     "semble_search_s": 0.2415106020002895
+    },
+    {
+     "semble_command_s": 2.33529782100004,
+     "semble_build_s": 0.599235041999691,
+     "semble_search_s": 0.23078606700028104,
+     "cleave_build_s": 0.7360707249999905,
+     "cleave_locate_s": 0.15082483500009403,
+     "cleave_command_s": 0.8868955600000845
+    }
+   ]
+  },
+  {
+   "instance_id": "scikit-learn__scikit-learn-10297",
+   "repo": "scikit-learn/scikit-learn",
+   "median": {
+    "cleave_build_s": 1.846,
+    "cleave_command_s": 2.093,
+    "cleave_locate_s": 0.256,
+    "semble_build_s": 1.738,
+    "semble_command_s": 3.112,
+    "semble_search_s": 0.231
+   },
+   "runs": [
+    {
+     "semble_command_s": 3.1519084760002443,
+     "semble_build_s": 1.7295997750002243,
+     "semble_search_s": 0.23096647899956224,
+     "cleave_build_s": 1.8761802240001089,
+     "cleave_locate_s": 0.26868751499978316,
+     "cleave_command_s": 2.144867738999892
+    },
+    {
+     "cleave_build_s": 1.8140673200000492,
+     "cleave_locate_s": 0.25810368399970685,
+     "cleave_command_s": 2.072171003999756,
+     "semble_command_s": 3.1071117080000477,
+     "semble_build_s": 1.737895797999954,
+     "semble_search_s": 0.22486134900009347
+    },
+    {
+     "semble_command_s": 3.098184851000042,
+     "semble_build_s": 1.7395686960003331,
+     "semble_search_s": 0.23687102699977913,
+     "cleave_build_s": 1.8460378779996063,
+     "cleave_locate_s": 0.25586498600023333,
+     "cleave_command_s": 2.1019028639998396
+    },
+    {
+     "cleave_build_s": 1.8257482890003303,
+     "cleave_locate_s": 0.2559721879997596,
+     "cleave_command_s": 2.08172047700009,
+     "semble_command_s": 3.2250229819997003,
+     "semble_build_s": 1.9175311220001277,
+     "semble_search_s": 0.2521781329996884
+    },
+    {
+     "semble_command_s": 3.111869274000128,
+     "semble_build_s": 1.73557461900009,
+     "semble_search_s": 0.22740756699977283,
+     "cleave_build_s": 1.8541805900003965,
+     "cleave_locate_s": 0.2387832750000598,
+     "cleave_command_s": 2.0929638650004563
+    }
+   ]
+  },
+  {
+   "instance_id": "sphinx-doc__sphinx-10325",
+   "repo": "sphinx-doc/sphinx",
+   "median": {
+    "cleave_build_s": 1.383,
+    "cleave_command_s": 1.594,
+    "cleave_locate_s": 0.152,
+    "semble_build_s": 1.318,
+    "semble_command_s": 2.684,
+    "semble_search_s": 0.027
+   },
+   "runs": [
+    {
+     "semble_command_s": 2.5701952930003245,
+     "semble_build_s": 1.2491538469998886,
+     "semble_search_s": 0.027052252999965276,
+     "cleave_build_s": 1.3765118380001695,
+     "cleave_locate_s": 0.14460304000022006,
+     "cleave_command_s": 1.5211148780003896
+    },
+    {
+     "cleave_build_s": 1.3826131240002724,
+     "cleave_locate_s": 0.21151923800016448,
+     "cleave_command_s": 1.5941323620004368,
+     "semble_command_s": 2.6721178289999443,
+     "semble_build_s": 1.3830480599999646,
+     "semble_search_s": 0.026035597999907623
+    },
+    {
+     "semble_command_s": 2.7978131679997205,
+     "semble_build_s": 1.349769846000072,
+     "semble_search_s": 0.02713949799999682,
+     "cleave_build_s": 1.4988294989998394,
+     "cleave_locate_s": 0.15195696999990105,
+     "cleave_command_s": 1.6507864689997405
+    },
+    {
+     "cleave_build_s": 1.379571876999762,
+     "cleave_locate_s": 0.141515064000032,
+     "cleave_command_s": 1.521086940999794,
+     "semble_command_s": 2.684289386999808,
+     "semble_build_s": 1.284015472000192,
+     "semble_search_s": 0.028524748000108957
+    },
+    {
+     "semble_command_s": 2.961695706000228,
+     "semble_build_s": 1.318368480999652,
+     "semble_search_s": 0.02844700500008912,
+     "cleave_build_s": 1.429938169000252,
+     "cleave_locate_s": 0.21466148100034843,
+     "cleave_command_s": 1.6445996500006004
+    }
+   ]
+  },
+  {
+   "instance_id": "sympy__sympy-11400",
+   "repo": "sympy/sympy",
+   "median": {
+    "cleave_build_s": 4.592,
+    "cleave_command_s": 5.006,
+    "cleave_locate_s": 0.39,
+    "semble_build_s": 3.662,
+    "semble_command_s": 3.91,
+    "semble_search_s": 0.027
+   },
+   "runs": [
+    {
+     "semble_command_s": 4.042151116999776,
+     "semble_build_s": 3.6621967590003806,
+     "semble_search_s": 0.026837649999833957,
+     "cleave_build_s": 4.5404083019998325,
+     "cleave_locate_s": 0.38157151899986275,
+     "cleave_command_s": 4.921979820999695
+    },
+    {
+     "cleave_build_s": 4.65147147100015,
+     "cleave_locate_s": 0.5945215779997852,
+     "cleave_command_s": 5.245993048999935,
+     "semble_command_s": 4.007003832999999,
+     "semble_build_s": 3.782557934000124,
+     "semble_search_s": 0.025167515000248386
+    },
+    {
+     "semble_command_s": 3.738089777999903,
+     "semble_build_s": 3.709110172000237,
+     "semble_search_s": 0.028551983999932418,
+     "cleave_build_s": 4.530234649000249,
+     "cleave_locate_s": 0.38354564200017194,
+     "cleave_command_s": 4.913780291000421
+    },
+    {
+     "cleave_build_s": 6.033832407000318,
+     "cleave_locate_s": 0.3898934589997225,
+     "cleave_command_s": 6.423725866000041,
+     "semble_command_s": 3.690905271000247,
+     "semble_build_s": 3.6270546060000015,
+     "semble_search_s": 0.027348052999968786
+    },
+    {
+     "semble_command_s": 3.909921205000046,
+     "semble_build_s": 3.644654113999877,
+     "semble_search_s": 0.026893570000083855,
+     "cleave_build_s": 4.592074150999906,
+     "cleave_locate_s": 0.41368454099983865,
+     "cleave_command_s": 5.005758691999745
+    }
+   ]
+  },
+  {
+   "instance_id": "cli__cli-10388",
+   "repo": "cli/cli",
+   "median": {
+    "cleave_build_s": 0.414,
+    "cleave_command_s": 0.545,
+    "cleave_locate_s": 0.118,
+    "semble_build_s": 1.254,
+    "semble_command_s": 2.861,
+    "semble_search_s": 0.115
+   },
+   "runs": [
+    {
+     "semble_command_s": 2.78009109300001,
+     "semble_build_s": 1.1806353279998802,
+     "semble_search_s": 0.1128469270001915,
+     "cleave_build_s": 0.4020635469996705,
+     "cleave_locate_s": 0.158098775000326,
+     "cleave_command_s": 0.5601623219999965
+    },
+    {
+     "cleave_build_s": 0.4293371050002861,
+     "cleave_locate_s": 0.11439424899981532,
+     "cleave_command_s": 0.5437313540001014,
+     "semble_command_s": 2.7658050110003387,
+     "semble_build_s": 1.4470124640001814,
+     "semble_search_s": 0.11731348199964486
+    },
+    {
+     "semble_command_s": 2.8612545670002874,
+     "semble_build_s": 1.2021194030003244,
+     "semble_search_s": 0.11725916999967012,
+     "cleave_build_s": 0.41432718500027477,
+     "cleave_locate_s": 0.11779728900000919,
+     "cleave_command_s": 0.532124474000284
+    },
+    {
+     "cleave_build_s": 0.43822368300016024,
+     "cleave_locate_s": 0.10660922699980802,
+     "cleave_command_s": 0.5448329099999683,
+     "semble_command_s": 2.888363453999773,
+     "semble_build_s": 1.2759074489999875,
+     "semble_search_s": 0.10780077900017204
+    },
+    {
+     "semble_command_s": 3.041903244000423,
+     "semble_build_s": 1.2535877809996236,
+     "semble_search_s": 0.11527442000033261,
+     "cleave_build_s": 0.4027598169996054,
+     "cleave_locate_s": 0.15434537700002693,
+     "cleave_command_s": 0.5571051939996323
+    }
+   ]
+  },
+  {
+   "instance_id": "grpc__grpc-go-3476",
+   "repo": "grpc/grpc-go",
+   "median": {
+    "cleave_build_s": 0.33,
+    "cleave_command_s": 0.467,
+    "cleave_locate_s": 0.135,
+    "semble_build_s": 0.827,
+    "semble_command_s": 2.381,
+    "semble_search_s": 0.027
+   },
+   "runs": [
+    {
+     "semble_command_s": 2.6927488609999273,
+     "semble_build_s": 0.8455166380003902,
+     "semble_search_s": 0.026642267999704927,
+     "cleave_build_s": 0.3523368470000605,
+     "cleave_locate_s": 0.1345565209999222,
+     "cleave_command_s": 0.48689336799998273
+    },
+    {
+     "cleave_build_s": 0.32990325499986284,
+     "cleave_locate_s": 0.13739330799990057,
+     "cleave_command_s": 0.4672965629997634,
+     "semble_command_s": 2.3841408490002323,
+     "semble_build_s": 0.8223934689999624,
+     "semble_search_s": 0.026824906000001647
+    },
+    {
+     "semble_command_s": 2.3205259400001523,
+     "semble_build_s": 0.8268570659997749,
+     "semble_search_s": 0.025504845000341447,
+     "cleave_build_s": 0.3269947010003307,
+     "cleave_locate_s": 0.1334285580001051,
+     "cleave_command_s": 0.4604232590004358
+    },
+    {
+     "cleave_build_s": 0.32171637499959616,
+     "cleave_locate_s": 0.1347493400003259,
+     "cleave_command_s": 0.45646571499992206,
+     "semble_command_s": 2.3522493940004097,
+     "semble_build_s": 0.8058319530000517,
+     "semble_search_s": 0.026795720999871264
+    },
+    {
+     "semble_command_s": 2.3813965389999794,
+     "semble_build_s": 0.8404245890001221,
+     "semble_search_s": 0.027117036000163353,
+     "cleave_build_s": 0.33407673600004273,
+     "cleave_locate_s": 0.135023806999925,
+     "cleave_command_s": 0.46910054299996773
+    }
+   ]
+  },
+  {
+   "instance_id": "BurntSushi__ripgrep-2626",
+   "repo": "BurntSushi/ripgrep",
+   "median": {
+    "cleave_build_s": 0.361,
+    "cleave_command_s": 0.424,
+    "cleave_locate_s": 0.056,
+    "semble_build_s": 0.297,
+    "semble_command_s": 1.421,
+    "semble_search_s": 0.082
+   },
+   "runs": [
+    {
+     "semble_command_s": 1.396045451000191,
+     "semble_build_s": 0.29277685200031556,
+     "semble_search_s": 0.08124099699989529,
+     "cleave_build_s": 0.3695103399995787,
+     "cleave_locate_s": 0.055621665000217035,
+     "cleave_command_s": 0.42513200499979575
+    },
+    {
+     "cleave_build_s": 0.3537534560000495,
+     "cleave_locate_s": 0.05877826500000083,
+     "cleave_command_s": 0.4125317210000503,
+     "semble_command_s": 1.445608221999919,
+     "semble_build_s": 0.29831995700033076,
+     "semble_search_s": 0.08157936799989329
+    },
+    {
+     "semble_command_s": 1.4210596140001144,
+     "semble_build_s": 0.3117293950003841,
+     "semble_search_s": 0.08626703399977487,
+     "cleave_build_s": 0.3762547219998851,
+     "cleave_locate_s": 0.056176668999796675,
+     "cleave_command_s": 0.43243139099968175
+    },
+    {
+     "cleave_build_s": 0.3614635190001536,
+     "cleave_locate_s": 0.05489694400012013,
+     "cleave_command_s": 0.41636046300027374,
+     "semble_command_s": 1.4372405289996095,
+     "semble_build_s": 0.2964656079998349,
+     "semble_search_s": 0.08291609600019001
+    },
+    {
+     "semble_command_s": 1.3887022920002892,
+     "semble_build_s": 0.29706480900040333,
+     "semble_search_s": 0.08192451899958542,
+     "cleave_build_s": 0.36043071299991425,
+     "cleave_locate_s": 0.0637759369997184,
+     "cleave_command_s": 0.42420664999963265
+    }
+   ]
+  },
+  {
+   "instance_id": "rayon-rs__rayon-986",
+   "repo": "rayon-rs/rayon",
+   "median": {
+    "cleave_build_s": 0.334,
+    "cleave_command_s": 0.392,
+    "cleave_locate_s": 0.058,
+    "semble_build_s": 0.224,
+    "semble_command_s": 1.329,
+    "semble_search_s": 0.019
+   },
+   "runs": [
+    {
+     "semble_command_s": 1.3292158459998973,
+     "semble_build_s": 0.22389458900033787,
+     "semble_search_s": 0.018402749999950174,
+     "cleave_build_s": 0.3413178560003871,
+     "cleave_locate_s": 0.055731288000060886,
+     "cleave_command_s": 0.397049144000448
+    },
+    {
+     "cleave_build_s": 0.32139258999995945,
+     "cleave_locate_s": 0.055921352000041225,
+     "cleave_command_s": 0.3773139420000007,
+     "semble_command_s": 1.285765008999988,
+     "semble_build_s": 0.22536306500023784,
+     "semble_search_s": 0.018834221999895817
+    },
+    {
+     "semble_command_s": 1.338501726999766,
+     "semble_build_s": 0.24431312299975616,
+     "semble_search_s": 0.020482967000134522,
+     "cleave_build_s": 0.33755275099974824,
+     "cleave_locate_s": 0.08473926099986784,
+     "cleave_command_s": 0.4222920119996161
+    },
+    {
+     "cleave_build_s": 0.32580711200034784,
+     "cleave_locate_s": 0.05848103800008175,
+     "cleave_command_s": 0.3842881500004296,
+     "semble_command_s": 1.3015044280000438,
+     "semble_build_s": 0.22368907899999613,
+     "semble_search_s": 0.01824744700024894
+    },
+    {
+     "semble_command_s": 1.3390816520000044,
+     "semble_build_s": 0.22005716700004996,
+     "semble_search_s": 0.018724427000051946,
+     "cleave_build_s": 0.3343290520001574,
+     "cleave_locate_s": 0.05757684699983656,
+     "cleave_command_s": 0.39190589899999395
+    }
+   ]
+  },
+  {
+   "instance_id": "serde-rs__serde-2798",
+   "repo": "serde-rs/serde",
+   "median": {
+    "cleave_build_s": 0.315,
+    "cleave_command_s": 0.361,
+    "cleave_locate_s": 0.045,
+    "semble_build_s": 0.244,
+    "semble_command_s": 1.342,
+    "semble_search_s": 0.042
+   },
+   "runs": [
+    {
+     "semble_command_s": 1.3344764979997308,
+     "semble_build_s": 0.2444849299999987,
+     "semble_search_s": 0.04235573799996928,
+     "cleave_build_s": 0.3153397359997143,
+     "cleave_locate_s": 0.04531229099984557,
+     "cleave_command_s": 0.3606520269995599
+    },
+    {
+     "cleave_build_s": 0.30540090400018016,
+     "cleave_locate_s": 0.04501116500023272,
+     "cleave_command_s": 0.3504120690004129,
+     "semble_command_s": 1.34231468400003,
+     "semble_build_s": 0.24421870200012563,
+     "semble_search_s": 0.049426172000039514
+    },
+    {
+     "semble_command_s": 1.344022842999948,
+     "semble_build_s": 0.23289808500021536,
+     "semble_search_s": 0.04099480600007155,
+     "cleave_build_s": 0.31721693399958895,
+     "cleave_locate_s": 0.04428563000010399,
+     "cleave_command_s": 0.36150256399969294
+    },
+    {
+     "cleave_build_s": 0.2981834140000501,
+     "cleave_locate_s": 0.04127732200004175,
+     "cleave_command_s": 0.33946073600009186,
+     "semble_command_s": 1.330838957999731,
+     "semble_build_s": 0.2572178579998763,
+     "semble_search_s": 0.0427040270001271
+    },
+    {
+     "semble_command_s": 1.395847650000178,
+     "semble_build_s": 0.25112987600005,
+     "semble_search_s": 0.04099110399965866,
+     "cleave_build_s": 0.33225894099996367,
+     "cleave_locate_s": 0.04643544100008512,
+     "cleave_command_s": 0.3786943820000488
+    }
+   ]
+  },
+  {
+   "instance_id": "sharkdp__bat-3189",
+   "repo": "sharkdp/bat",
+   "median": {
+    "cleave_build_s": 0.852,
+    "cleave_command_s": 0.902,
+    "cleave_locate_s": 0.045,
+    "semble_build_s": 2.993,
+    "semble_command_s": 3.142,
+    "semble_search_s": 0.197
+   },
+   "runs": [
+    {
+     "semble_command_s": 3.142140129999916,
+     "semble_build_s": 2.972985243999574,
+     "semble_search_s": 0.1961363860000347,
+     "cleave_build_s": 0.9459175520000827,
+     "cleave_locate_s": 0.0455170850000286,
+     "cleave_command_s": 0.9914346370001113
+    },
+    {
+     "cleave_build_s": 0.85801104400025,
+     "cleave_locate_s": 0.04397016899974915,
+     "cleave_command_s": 0.9019812129999991,
+     "semble_command_s": 2.8499469539997335,
+     "semble_build_s": 3.040994046000378,
+     "semble_search_s": 0.1969112479996511
+    },
+    {
+     "semble_command_s": 2.8510507780001717,
+     "semble_build_s": 2.993254710999736,
+     "semble_search_s": 0.1994133830003193,
+     "cleave_build_s": 0.8461401110002953,
+     "cleave_locate_s": 0.04129498300017076,
+     "cleave_command_s": 0.887435094000466
+    },
+    {
+     "cleave_build_s": 0.8517391560003489,
+     "cleave_locate_s": 0.0634815189996516,
+     "cleave_command_s": 0.9152206750000005,
+     "semble_command_s": 3.2247281729996757,
+     "semble_build_s": 3.100137951000306,
+     "semble_search_s": 0.1973183599998265
+    },
+    {
+     "semble_command_s": 3.2098725440000635,
+     "semble_build_s": 2.976238481999644,
+     "semble_search_s": 0.20003745600024558,
+     "cleave_build_s": 0.8398745470003632,
+     "cleave_locate_s": 0.04467086900012873,
+     "cleave_command_s": 0.884545416000492
+    }
+   ]
+  },
+  {
+   "instance_id": "sharkdp__fd-1394",
+   "repo": "sharkdp/fd",
+   "median": {
+    "cleave_build_s": 0.108,
+    "cleave_command_s": 0.119,
+    "cleave_locate_s": 0.009,
+    "semble_build_s": 0.055,
+    "semble_command_s": 1.132,
+    "semble_search_s": 0.007
+   },
+   "runs": [
+    {
+     "semble_command_s": 1.0734727290000592,
+     "semble_build_s": 0.054021119000026374,
+     "semble_search_s": 0.0074878410000565054,
+     "cleave_build_s": 0.10615131700023994,
+     "cleave_locate_s": 0.008437616000264825,
+     "cleave_command_s": 0.11458893300050477
+    },
+    {
+     "cleave_build_s": 0.09996166800010542,
+     "cleave_locate_s": 0.008312415000091278,
+     "cleave_command_s": 0.1082740830001967,
+     "semble_command_s": 1.1379696799999692,
+     "semble_build_s": 0.05020097199985685,
+     "semble_search_s": 0.006740336999882857
+    },
+    {
+     "semble_command_s": 1.1281428239999514,
+     "semble_build_s": 0.05540710500008572,
+     "semble_search_s": 0.007464399999662419,
+     "cleave_build_s": 0.1107187900001918,
+     "cleave_locate_s": 0.008532849999937753,
+     "cleave_command_s": 0.11925164000012956
+    },
+    {
+     "cleave_build_s": 0.11714540200000556,
+     "cleave_locate_s": 0.011186652000105823,
+     "cleave_command_s": 0.12833205400011138,
+     "semble_command_s": 1.1319446590000553,
+     "semble_build_s": 0.07453867899994293,
+     "semble_search_s": 0.006945720000203437
+    },
+    {
+     "semble_command_s": 1.3553817809997781,
+     "semble_build_s": 0.06320729600020059,
+     "semble_search_s": 0.007491334999940591,
+     "cleave_build_s": 0.10814820600035091,
+     "cleave_locate_s": 0.011095338000359334,
+     "cleave_command_s": 0.11924354400071024
+    }
+   ]
+  },
+  {
+   "instance_id": "tokio-rs__tokio-7124",
+   "repo": "tokio-rs/tokio",
+   "median": {
+    "cleave_build_s": 1.161,
+    "cleave_command_s": 1.299,
+    "cleave_locate_s": 0.14,
+    "semble_build_s": 0.986,
+    "semble_command_s": 2.438,
+    "semble_search_s": 0.027
+   },
+   "runs": [
+    {
+     "semble_command_s": 2.587258579999798,
+     "semble_build_s": 1.0094562060003227,
+     "semble_search_s": 0.027586097000039445,
+     "cleave_build_s": 1.1645122390000324,
+     "cleave_locate_s": 0.14060095500008174,
+     "cleave_command_s": 1.3051131940001142
+    },
+    {
+     "cleave_build_s": 1.1583960890002345,
+     "cleave_locate_s": 0.14049391599974115,
+     "cleave_command_s": 1.2988900049999756,
+     "semble_command_s": 2.41369720900002,
+     "semble_build_s": 0.9775907049997841,
+     "semble_search_s": 0.026702735000071698
+    },
+    {
+     "semble_command_s": 2.438264318000165,
+     "semble_build_s": 0.9858964469999592,
+     "semble_search_s": 0.02715536699997756,
+     "cleave_build_s": 1.161107009999796,
+     "cleave_locate_s": 0.13775080899995373,
+     "cleave_command_s": 1.2988578189997497
+    },
+    {
+     "cleave_build_s": 1.1451566569999159,
+     "cleave_locate_s": 0.145700553000097,
+     "cleave_command_s": 1.2908572100000129,
+     "semble_command_s": 2.501464698000291,
+     "semble_build_s": 1.0041941569998016,
+     "semble_search_s": 0.027470407000237174
+    },
+    {
+     "semble_command_s": 2.3842097950000607,
+     "semble_build_s": 0.9666985039998508,
+     "semble_search_s": 0.025697511000089435,
+     "cleave_build_s": 1.1961092610004016,
+     "cleave_locate_s": 0.13823058800016952,
+     "cleave_command_s": 1.3343398490005711
+    }
+   ]
+  },
+  {
+   "instance_id": "darkreader__darkreader-7241",
+   "repo": "darkreader/darkreader",
+   "median": {
+    "cleave_build_s": 0.286,
+    "cleave_command_s": 0.327,
+    "cleave_locate_s": 0.038,
+    "semble_build_s": 0.215,
+    "semble_command_s": 2.467,
+    "semble_search_s": 0.497
+   },
+   "runs": [
+    {
+     "semble_command_s": 2.512731337999867,
+     "semble_build_s": 0.24661105299992414,
+     "semble_search_s": 0.4970551420001357,
+     "cleave_build_s": 0.2859871830000884,
+     "cleave_locate_s": 0.03797805599970161,
+     "cleave_command_s": 0.32396523899979
+    },
+    {
+     "cleave_build_s": 0.2935729390001143,
+     "cleave_locate_s": 0.03724634100035473,
+     "cleave_command_s": 0.330819280000469,
+     "semble_command_s": 2.484005419999903,
+     "semble_build_s": 0.2146434539999973,
+     "semble_search_s": 0.4901477429998522
+    },
+    {
+     "semble_command_s": 2.4299040830001104,
+     "semble_build_s": 0.21549539900024683,
+     "semble_search_s": 0.5038442839995696,
+     "cleave_build_s": 0.28112286899977335,
+     "cleave_locate_s": 0.04053994099967895,
+     "cleave_command_s": 0.3216628099994523
+    },
+    {
+     "cleave_build_s": 0.28942714499999056,
+     "cleave_locate_s": 0.03758096599995042,
+     "cleave_command_s": 0.327008110999941,
+     "semble_command_s": 2.467351050999696,
+     "semble_build_s": 0.21051226400004452,
+     "semble_search_s": 0.4939001160000771
+    },
+    {
+     "semble_command_s": 2.4617771179996453,
+     "semble_build_s": 0.2212772190000578,
+     "semble_search_s": 0.4980004760000156,
+     "cleave_build_s": 0.28536939500008884,
+     "cleave_locate_s": 0.04244745599999078,
+     "cleave_command_s": 0.3278168510000796
+    }
+   ]
+  },
+  {
+   "instance_id": "vuejs__core-11899",
+   "repo": "vuejs/core",
+   "median": {
+    "cleave_build_s": 0.999,
+    "cleave_command_s": 1.111,
+    "cleave_locate_s": 0.111,
+    "semble_build_s": 0.874,
+    "semble_command_s": 2.702,
+    "semble_search_s": 0.391
+   },
+   "runs": [
+    {
+     "semble_command_s": 2.7331486580001183,
+     "semble_build_s": 0.8726398939998035,
+     "semble_search_s": 0.3974635300000955,
+     "cleave_build_s": 1.0019177390004188,
+     "cleave_locate_s": 0.10872002299993255,
+     "cleave_command_s": 1.1106377620003514
+    },
+    {
+     "cleave_build_s": 0.9845391769999878,
+     "cleave_locate_s": 0.11153414499995051,
+     "cleave_command_s": 1.0960733219999383,
+     "semble_command_s": 2.7568004350000592,
+     "semble_build_s": 0.9024594120000984,
+     "semble_search_s": 0.3920001470000898
+    },
+    {
+     "semble_command_s": 2.6844791990001795,
+     "semble_build_s": 0.853398746000039,
+     "semble_search_s": 0.3862977479998335,
+     "cleave_build_s": 0.9980890970000473,
+     "cleave_locate_s": 0.11118292299988752,
+     "cleave_command_s": 1.1092720199999349
+    },
+    {
+     "cleave_build_s": 1.0172474470000452,
+     "cleave_locate_s": 0.11138740800015512,
+     "cleave_command_s": 1.1286348550002003,
+     "semble_command_s": 2.702031142999658,
+     "semble_build_s": 0.8736683889997039,
+     "semble_search_s": 0.3788864289999765
+    },
+    {
+     "semble_command_s": 2.6557782869999755,
+     "semble_build_s": 0.8925743629997669,
+     "semble_search_s": 0.3913667430001624,
+     "cleave_build_s": 0.9986725200001274,
+     "cleave_locate_s": 0.11301562699964052,
+     "cleave_command_s": 1.111688146999768
+    }
+   ]
+  }
+ ]
+}

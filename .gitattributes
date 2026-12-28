@@ -1,0 +1,3 @@
+# Keep GitHub's language bar about the tool, not the evaluation scripts and logs.
+replay/** linguist-documentation
+replay/logs/** -diff

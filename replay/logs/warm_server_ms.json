@@ -1,0 +1,23 @@
+{
+ "note": "Median (p50) milliseconds of Cleave's persistent MCP server on a warm index.",
+ "vuejs/core": {
+  "search": 25.9,
+  "context": 27.3,
+  "locate": 34.1
+ },
+ "cli/cli": {
+  "search": 52.7,
+  "context": 54.7,
+  "locate": 66.3
+ },
+ "tokio-rs/tokio": {
+  "search": 58.9,
+  "context": 60.8,
+  "locate": 73.3
+ },
+ "sympy/sympy": {
+  "search": 364.7,
+  "context": 384.7,
+  "locate": 448.1
+ }
+}

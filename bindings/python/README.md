@@ -2,13 +2,11 @@
 
 Zero-GPU polyglot code localization and token-budgeted context management powered by [Cleave](https://github.com/narensen/Cleave).
 
+Prebuilt wheels bundle the native `cleave` Rust binary directly — **no Rust or Cargo installation required**.
+
 ## Install
 
 ```bash
-# 1. Install the Rust engine binary
-cargo install cleave-ctx
-
-# 2. Install the Python SDK
 pip install cleave-ctx
 ```
 
@@ -26,4 +24,11 @@ with Cleave(".") as ctx:
     print(f"Saved {bundle.stats.saved_pct:.1f}% tokens")
 
     ctx.update_files(["src/auth.py"])
+```
+
+The bundled `cleave` CLI and MCP server are also installed automatically:
+
+```bash
+cleave locate . "verify_jwt_token" --limit 10
+cleave mcp .
 ```

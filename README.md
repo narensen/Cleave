@@ -1,109 +1,225 @@
-# Cleave
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+  <img src="assets/banner-light.svg" width="100%" alt="Cleave. Find the file behind a GitHub issue. A CPU-only code localizer in Rust: no GPU, no server, no LLM. Example: for the issue “Module imported twice under import-mode=importlib”, Cleave ranks src/_pytest/pathlib.py first.">
+</picture>
 
-Cleave builds a code knowledge graph on CPU and uses it for two jobs: ranking the files most relevant to a query, and packing a character-budgeted slice of the focus symbols plus their callers, callees, types and tests.
-It parses Python, TypeScript/JavaScript and Rust with `tree-sitter` and 37 other source extensions with a brace/indentation fallback, writes one deterministic JSON shard per file under `.cleave/files/`, and serves the graph from a derived SQLite cache. There is no daemon, embedding model or GPU.
+<p>
+  <a href="https://pypi.org/project/cleave-ctx/"><img src="https://img.shields.io/pypi/v/cleave-ctx?style=flat-square&label=PyPI" alt="PyPI version"></a>
+  <a href="https://crates.io/crates/cleave-ctx"><img src="https://img.shields.io/crates/v/cleave-ctx?style=flat-square&label=crates.io" alt="crates.io version"></a>
+  <a href="https://www.npmjs.com/package/cleave-ctx"><img src="https://img.shields.io/npm/v/cleave-ctx?style=flat-square&label=npm" alt="npm version"></a>
+  <a href="https://github.com/narensen/Cleave/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/narensen/Cleave/ci.yml?branch=main&style=flat-square&label=CI" alt="CI status"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue?style=flat-square" alt="MIT license"></a>
+</p>
 
-Research evaluation (857 SWE-bench Lite / Verified OOD / Multi-SWE-bench issues, logs and the SIGIR 2027 manuscript) is on [`research-branch`](https://github.com/narensen/Cleave/tree/research-branch). The `cleave` library, CLI and MCP server ship as the `cleave-ctx` packages.
+Give Cleave an issue title or a few terms from a bug report, and it ranks the repository's files by how well they match. From a fresh checkout, that took about a second for most of the 22 projects we timed, on a CPU.
 
-## Architecture
+[Install](#install) · [Results](#results) · [How it works](#how-it-works) · [Python, JavaScript, Rust, MCP](#use-it-from) · [Replay logs](#replay-logs) · [Limits](#limits)
 
-```text
-source files --git ls-files / walk--> parse -----------> resolve ------------> store
-  (skip 15 vendor/build dirs,        tree-sitter:        imports, calls,       .cleave/files/<path>.json
-   files > 512 KB, unchanged           py ts tsx js jsx rs  inheritance,         (sorted, deterministic)
-   git blob SHA-1)                   fallback: 37 exts    tests; confidence     .cleave/index.sqlite
-                                                          Exact/Import/Name     (derived, gitignored)
-                                                                              |
-   queries: locate (AST-fielded BM25F + file BM25 + RRF) <----------------------+-- SQLite cache
-            smart_context (focus spans 65% of budget + signatures of neighbours up to `depth` hops, 1-3)
-            search / impact (reverse callers) / taint (source-to-sink over call chains)
-            update (re-parse listed paths only)
-                 |
-   surfaces: Rust `Cleave` client | CLI `cleave` | stdio MCP (8 tools) | Python + JS SDKs (worker subprocess)
-```
-
-| File | What it implements |
-| --- | --- |
-| [`src/search.rs`](src/search.rs) | Field-weighted BM25F over AST nodes (name 5.5, signature 2.2, ...), top-4 symbol aggregation per file, fusion with whole-file BM25 and RRF; ablation profiles and the per-language default (`no_trigram` on Python, `bm25_ast` otherwise). |
-| [`src/retrieval.rs`](src/retrieval.rs) | `smart_context` budget split and BFS neighbour packing, `blast_radius`, `trace_taint` (sink and sanitizer name lists), federated search across workspaces. |
-| [`src/resolve.rs`](src/resolve.rs) | Cross-file resolution of imports, calls and type relations into typed edges with confidence levels. |
-| [`src/store.rs`](src/store.rs) | Deterministic shard writes, the shard fingerprint, and rebuild of `.cleave/index.sqlite` when it is missing, corrupt or stale. |
-| [`src/update.rs`](src/update.rs) | File discovery, `git_blob_sha` skip of unchanged files, `build`, `update_files`, `verify_all`. |
-| [`src/mcp.rs`](src/mcp.rs) | Persistent stdio JSON-RPC MCP server exposing 8 tools with `structuredContent`. |
-
-## Benchmark
-
-File localization on 857 real issues (300 SWE-bench Lite, 407 held-out SWE-bench Verified, 150 Multi-SWE-bench Go/Rust/TypeScript; 22 repositories). Acc@1 / Acc@5 / MRR:
-
-| Method | Device | SWE-bench Lite (300) | Verified OOD (407) | Multi-SWE-bench (150) |
-| --- | --- | --- | --- | --- |
-| Cleave `bm25_ast` | CPU | 53.3 / 77.0 / 0.631 | 54.3 / 85.7 / 0.672 | 43.3 / 73.3 / 0.548 |
-| Cleave `no_trigram` (default on Python) | CPU | 54.3 / 77.7 / 0.638 | 57.7 / 85.0 / 0.691 | 40.0 / 72.0 / 0.533 |
-| BM25 on source text | CPU | 46.0 / 67.7 / 0.555 | 42.8 / 77.2 / 0.566 | 38.0 / 64.7 / 0.499 |
-| Model2Vec `potion-retrieval-32M` | CPU | 26.0 / 51.7 / 0.369 | 28.5 / 53.6 / 0.390 | 30.7 / 54.7 / 0.404 |
-| CodeRankEmbed, full file | GPU | 53.7 / 82.0 / 0.660 | 58.2 / 87.5 / 0.711 | 53.3 / 78.7 / 0.642 |
-| SweRankEmbed-Small, full file | GPU | 58.7 / 87.7 / 0.711 | n/a | 56.0 / 79.3 / 0.663 |
-
-- **Cold indexing:** mean Cleave build 1,293 ms per Python repo and 363 ms per Multi-SWE repo, versus 29,774 ms and 12,989 ms for CodeRankEmbed (geometric-mean speedups 20.6x and 33.2x).
-- **Hardware (recorded on `research-branch`):** Intel Core i7-12650H (10 cores / 16 threads), 14 GiB RAM, NVIDIA RTX 4060 Laptop GPU (8 GB), GPU baselines in FP16 at batch size 16.
-- **Source and repro:** numbers are copied from [`grok-bot/LOCKED_NUMBERS_AND_CLAIMS.md`](https://github.com/narensen/Cleave/blob/research-branch/grok-bot/LOCKED_NUMBERS_AND_CLAIMS.md), reconciled from `docs/logs/`. On `research-branch`: `python3 eval/sigir_analysis.py`.
-- **Limitation:** GPU code embedders score higher on Acc@1 in every split (for example 58.7 vs 54.3 on Lite). Cleave's case is CPU-only indexing at much lower cold cost, and Acc@5 on Verified OOD is close (85.7 vs 87.5). None of the evaluation scripts or logs are on the default branch, and the default branch is `master`, which is behind `main` (1.0.0 vs 1.1.0).
-
-The binary also has a built-in suite, `cleave bench [--repo <dir>]`, which compares `smart_context` with full-file, grep, exact-graph, BM25 and trigram baselines on generated polyglot repos. It prints results and commits none, so no numbers from it are quoted here.
-
-## Quickstart
+## Install
 
 ```bash
-git clone https://github.com/narensen/Cleave && cd Cleave
-cargo build --release                      # ./target/release/cleave
-./target/release/cleave locate . "hybrid locate files bm25" --limit 3
-./target/release/cleave smart . "smart_context" --budget 4800 --depth 2 --json
+pip install cleave-ctx
 ```
 
-The published packages are `cleave-ctx` on [crates.io](https://crates.io/crates/cleave-ctx) and [PyPI](https://pypi.org/project/cleave-ctx/) (1.0.0 and 1.1.0) and [npm](https://www.npmjs.com/package/cleave-ctx) (latest 1.0.0). On this branch the Python and JS SDKs do not bundle the binary; they find `cleave` through `CLEAVE_BIN`, `PATH`, or `target/{release,debug}`.
+This installs the `cleave` command and the Python SDK. The wheel holds a compiled binary for Linux (x64, arm64), macOS (Apple silicon, Intel) and Windows (x64), so you don't need Rust. With Rust installed, `cargo install cleave-ctx` works too.
 
-Rust, after `cargo add cleave-ctx`:
+## Try it on a real issue
+
+This is a real pytest bug, at the commit just before it was fixed:
+
+```bash
+git clone https://github.com/pytest-dev/pytest && cd pytest
+git checkout 2f7415cfbc4b6ca62f9013f1abd27136f46b9653
+
+cleave build .
+cleave locate . "Module imported twice under import-mode=importlib" --limit 3
+```
+
+```text
+built .cleave at .: 257 files, 5501 nodes, 15238 edges (parsed 257, removed 0, unchanged 0)
+
+locate `Module imported twice under import-mode=importlib` (3 files):
+- src/_pytest/pathlib.py (score=1.27, hits=13, top=py:src/_pytest/pathlib.py#insert_missing_modules, …)
+- src/_pytest/config/__init__.py (score=1.05, hits=46, top=py:src/_pytest/config/__init__.py#PytestPluginManager._getconftestmodules, …)
+- src/_pytest/_py/path.py (score=0.96, hits=34, top=py:src/_pytest/_py/path.py#LocalPath.pyimport, …)
+```
+
+The fix changed `src/_pytest/pathlib.py`. The symbol lists are shortened here (`…`); the rest is the real output. This issue was chosen because Cleave gets it right. The results below show how often it does.
+
+The index goes into a `.cleave/` folder in the repository. Add that folder to your `.gitignore`.
+
+## Results
+
+How often the right file came first, on 857 real GitHub issues from 22 repositories:
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/results-dark.svg">
+  <img src="assets/results-light.svg" width="760" alt="Right file ranked first, percent of 857 issues: CodeRankEmbed on a GPU 55.8, Cleave on a CPU 52.3, semble on a CPU 44.0, BM25 on a CPU 42.8.">
+</picture>
+
+| Tool | Runs on | Right file first | In the top 5 | MRR |
+| --- | --- | ---: | ---: | ---: |
+| **Cleave** 1.1.0 | CPU | **52.3%** | **80.6%** | **0.637** |
+| [semble](https://pypi.org/project/semble/) 0.9.2 | CPU | 44.0% | 72.8% | 0.564 |
+| BM25 | CPU | 42.8% | 71.4% | 0.551 |
+| [CodeRankEmbed](https://huggingface.co/nomic-ai/CodeRankEmbed), full index | GPU | 55.8% | 84.0% | 0.681 |
+
+MRR is the mean of 1 / rank of the first right file, counted to rank 10. The three CPU tools got the same query: up to 20 terms from the issue, code-like terms first. CodeRankEmbed read the first 1,500 characters of the issue.
+
+**What this shows, and what it doesn't**
+
+- **Cleave ranks better than semble on these issues.** The MRR gap is 0.073, with a 95% interval of 0.044 to 0.090 when whole repositories are resampled.
+- **Not on every language.** On the 150 Go, Rust and TypeScript issues the gap (0.557 against 0.511) is within chance.
+- **Some of the issues were used for tuning.** Cleave's weights were tuned on the 300 SWE-bench Lite issues. On the 407 SWE-bench Verified issues outside that set, from the same 12 Python projects, it is 0.672 against 0.603.
+- **GPU encoders score higher.** CodeRankEmbed leads by 0.045 MRR. SweRankEmbed-Small, run on 450 of the issues, scores 0.695 where Cleave scores 0.603.
+- **The query matters.** With the raw issue text in place of picked terms, Cleave drops to 0.592 and semble to 0.524.
+- **This is about finding files for issues.** We did not test code search in general.
+
+**Speed.** From a fresh checkout, `cleave build` plus `cleave locate` took 1.43 s on average over the 22 repositories, on a 4-core cloud machine. `semble search` took 2.56 s, which includes starting Python and loading its models. With its models already loaded, semble took 1.53 s, so the two are about equally fast at the work itself.
+
+These rows use Cleave's `bm25_ast` profile. By default, Cleave adds two more signals on mostly-Python repositories, which scored slightly higher (0.638 on Lite, 0.691 on Verified). Every number here comes from the [replay logs](#replay-logs).
+
+## How it works
+
+1. **Parse.** `cleave build` lists the files that git tracks and splits them into classes, functions, methods, types and constants. Python, TypeScript, JavaScript and Rust use tree-sitter. Go, Java, C, C++ and other languages use a simpler parser based on braces and indentation.
+2. **Score each file twice.** Once with BM25 on the whole file, and once with BM25F on its symbols, where a match in a name counts more than one in a docstring.
+3. **Fuse.** The two scores and the two rankings are added with fixed weights. No model is involved, so the same input gives the same ranking.
+
+Unchanged files are skipped on the next build. Details are in [docs/architecture.md](docs/architecture.md).
+
+## Use it from
+
+<details open>
+<summary><b>Python</b></summary>
+
+```python
+from cleave_ctx import Cleave
+
+with Cleave(".") as repo:
+    for hit in repo.locate("Module imported twice under import-mode=importlib", limit=3):
+        print(f"{hit.score:.2f}  {hit.path}")
+```
+
+```text
+1.27  src/_pytest/pathlib.py
+1.05  src/_pytest/config/__init__.py
+0.96  src/_pytest/_py/path.py
+```
+
+[Python reference](docs/python-sdk.md)
+</details>
+
+<details>
+<summary><b>JavaScript and TypeScript</b></summary>
+
+```bash
+npm install cleave-ctx
+```
+
+npm currently has version 1.0.0, which doesn't include the binary. Install that with `pip` or `cargo` first, so that `cleave` is on your `PATH`, or set `CLEAVE_BIN` to its location.
+
+```js
+import { Cleave } from "cleave-ctx";
+
+const repo = new Cleave(".");
+try {
+  const hits = await repo.locate("Module imported twice under import-mode=importlib", { limit: 3 });
+  for (const hit of hits) console.log(hit.score.toFixed(2), hit.path);
+} finally {
+  await repo.close();
+}
+```
+
+[JavaScript reference](docs/js-sdk.md)
+</details>
+
+<details>
+<summary><b>Coding agents (MCP)</b></summary>
+
+`cleave mcp <dir>` is an MCP server over stdio with 8 tools. For Claude Code:
+
+```bash
+claude mcp add cleave -- cleave mcp /absolute/path/to/repo
+```
+
+For clients that read a JSON file:
+
+```json
+{
+  "mcpServers": {
+    "cleave": {
+      "command": "cleave",
+      "args": ["mcp", "/absolute/path/to/repo"]
+    }
+  }
+}
+```
+
+[Command line and MCP reference](docs/cli-and-mcp.md)
+</details>
+
+<details>
+<summary><b>Rust</b></summary>
+
+```bash
+cargo add cleave-ctx
+```
+
+The library is called `cleave`:
 
 ```rust
 use cleave::{Cleave, ContextOptions};
 
-fn main() -> anyhow::Result<()> {
-    let mut ctx = Cleave::open(".")?;
-    for hit in ctx.locate("verify_jwt_token authentication", 10)? {
-        println!("{:.2}  {}", hit.score, hit.path);
-    }
-    let bundle = ctx.context(
-        "verify_jwt_token",
-        ContextOptions::default().with_budget(4800).with_depth(2),
-    )?;
-    println!("{}", bundle.text);
-    ctx.update_files(&["src/auth.rs"])?;
-    Ok(())
-}
+let mut ctx = Cleave::open(".")?;
+let files = ctx.locate("authentication middleware", 10)?;
+let bundle = ctx.context("verify_jwt_token", ContextOptions::default())?;
 ```
 
-Python, JS/TS, CLI and MCP usage: [docs/GUIDE.md](docs/GUIDE.md).
+[Rust reference](docs/rust-api.md)
+</details>
 
-## Core Guarantees & Known Limits
+## Once you have the file
 
-- **Shards are the source of truth.** `.cleave/files/*.json` are written in sorted, deterministic form. `.cleave/index.sqlite` is derived and rebuilt automatically when missing, corrupt, or out of date with the shard fingerprint (path, length and mtime of each shard).
-- **Incremental builds skip unchanged files** by comparing the git blob SHA-1 of the bytes on disk. `cleave verify <dir>` lists stale files and exits 1 if any are stale.
-- **Budgets are characters, not tokens.** `--budget` / `with_budget` count characters, clamped to 600–24,000 (default 4,800). Token counts in `stats` are estimates of `ceil(chars / 4)`.
-- **`saved_pct` compares against whole referenced files.** The naive baseline is the byte size of every file the bundle references, so savings look large (99.1% for `smart . "smart_context" --budget 4800` on this repo). It is not a comparison with another retrieval method.
-- **Taint tracing is name matching.** Sinks and sanitizers are fixed lists of substrings (`subprocess`, `eval(`, `innerHTML`, `sanitize`, ...), traced along resolved call edges. It is not dataflow analysis.
-- **Fallback parsing is syntactic only.** The 37 non-tree-sitter extensions get a brace/indentation scan, so symbol and edge extraction there is weaker than for Python, TS/JS and Rust.
+The same index answers a few follow-up questions. These run in the pytest checkout from above:
 
-## Development
+| Command | What you get |
+| --- | --- |
+| `cleave smart . import_path --budget 4800` | The code of the best-matching symbols, with one-line signatures of what they call and what calls them, cut to a character budget |
+| `cleave impact . import_path` | What calls or imports a symbol, directly or through others, and the tests that reach it |
+| `cleave search . "import mode"` | Matching functions, classes and methods instead of files |
+
+Add `--json` to any of them.
+
+## Replay logs
+
+[`replay/`](replay/) holds the per-issue logs behind the results: ranked files from Cleave, BM25 and semble, the score that two GPU encoders gave each candidate, and timings. You can test a cut-off, a fusion rule or a router on a laptop, without a GPU or a clone of any repository.
 
 ```bash
-cargo test
-cargo clippy --all-targets -- -D warnings
-PYTHONPATH=bindings/python python3 -W error -m unittest discover -s bindings/python/tests -v
-npm test --prefix bindings/js
+git clone https://github.com/narensen/Cleave && cd Cleave/replay
+pip install numpy
+python3 analysis/reproduce_tables.py --out results.json
 ```
 
-At `master` (`04229d6`) these pass locally: 31 Rust unit tests plus 1 doctest, 1 Python test, 1 JS test. `.github/workflows/ci.yml` triggers only on pushes and PRs to `main`.
+That rebuilds every result table in under a minute. [`replay/README.md`](replay/README.md) shows how to score your own rule, and [`replay/DATA_CARD.md`](replay/DATA_CARD.md) describes every field.
+
+## Limits
+
+- **It matches words.** If the issue and the code share no terms, Cleave won't find the file. Queries with identifiers, option names or error names work best.
+- **Expect to look at more than one file.** The right file is first about half the time and in the top 5 about four times out of five.
+- **Packed context is not a search method.** At the same number of characters, reading the top-ranked files covers the right file more often than `cleave smart` does (75.5% against 55.1%).
+- **Symbols are weaker outside Python, TypeScript, JavaScript and Rust**, where there is no full parser.
+- **Large files are skipped.** Files over 512 KB and vendored folders such as `node_modules` are not indexed.
+
+More in [docs/limits.md](docs/limits.md).
+
+## Contributing
+
+Bug reports are welcome, above all issues where Cleave ranks the wrong file. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Cite
+
+Please cite the software. GitHub's "Cite this repository" button gives you BibTeX, taken from [`CITATION.cff`](CITATION.cff).
 
 ## License
 
-MIT, as declared in `Cargo.toml`. No `LICENSE` file is committed.
+[MIT](LICENSE). The benchmarks, repositories and models behind the replay logs keep their own licenses.
