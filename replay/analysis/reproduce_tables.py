@@ -68,9 +68,14 @@ def main():
     a = ap.parse_args(); L = Path(a.root) / "logs"; R = {}
     cand = load(L / "cleave_top30.jsonl"); split = {i: r["split"] for i, r in cand.items()}
     gold = {i: set(r["gt_files"]) for i, r in cand.items()}
-    cpu = load(L / "cpu_lite.jsonl", L / "cpu_verified_django.jsonl", L / "cpu_verified_other.jsonl", L / "cpu_multiswe.jsonl")
-    notri = load(L / "cpu_verified_loo_django.jsonl", L / "cpu_verified_loo_other.jsonl")
-    repo = {i: r["repo"] for i, r in cpu.items()}
+    Q = load(L / "query_forms.jsonl"); S = load(L / "semble.jsonl"); abl = load(L / "cleave_ablations.jsonl")
+    repo = {i: r["repo"] for i, r in S.items()}
+    # One run of the released package behind every Cleave and BM25 score. Test files are dropped for every tool.
+    def res(ranked, g):
+        k = next((k for k, f in enumerate(ranked[:10], 1) if f in g), None)
+        return {"rank": k, "mrr": 1 / k if k else 0.0, "f1": int(k == 1), "f5": int(bool(k) and k <= 5)}
+    cpu = {i: {"arms": {"bm25_src": res(Q[i]["bm25"]["terms20"], gold[i]), "bm25_ast": res(Q[i]["cleave"]["terms20"], gold[i]),
+                        "bm25_internal": res(abl[i]["arms"]["bm25_only"], gold[i]), "no_trigram": res(abl[i]["arms"]["no_trigram"], gold[i])}} for i in cand}
     full = {"CodeRankEmbed": load(L / "coderank_full_lite.jsonl", L / "coderank_full_verified.jsonl", L / "coderank_full_multiswe.jsonl"),
             "SweRankEmbed-Small": load(L / "swerank_full_lite.jsonl", L / "swerank_full_multiswe.jsonl")}
     lazy = {"CodeRankEmbed": load(L / "coderank_scores_cleave.jsonl"), "SweRankEmbed-Small": load(L / "swerank_scores_cleave.jsonl")}
@@ -87,7 +92,7 @@ def main():
     for s, I in ids.items():
         for arm in ("bm25_src", "bm25_internal", "bm25_ast"):
             eff[arm][s] = summ([cpu[i]["arms"][arm] for i in I])
-        eff["no_trigram"][s] = summ([(notri[i] if i in notri else cpu[i])["arms"]["no_trigram"] for i in I])
+        eff["no_trigram"][s] = summ([cpu[i]["arms"]["no_trigram"] for i in I])
         for m, F in full.items():
             if all(i in F for i in I):
                 eff[m][s] = summ([F[i]["dense"] for i in I]); eff[m + "+bm25"][s] = summ([F[i]["bm25_plus_dense"] for i in I])
@@ -123,29 +128,36 @@ def main():
         d = {f: k for k, f in enumerate(order(c, s), 1)}; l = {f: k for k, f in enumerate(c, 1)}
         return sorted(c, key=lambda f: (-(1 / (60 + d[f]) + 1 / (60 + l[f])), f))
     R["frontier"], R["recall"], R["by_split"] = {}, {}, {}
-    for m in lazy:
-        I = sorted(lazy[m]); rp = [repo[i] for i in I]; fu = np.array([full[m][i]["dense"]["mrr"] for i in I]); rows = {}
+    both = sorted(lazy["SweRankEmbed-Small"])
+    for label, m, I in (("CodeRankEmbed", "CodeRankEmbed", sorted(lazy["CodeRankEmbed"])), ("SweRankEmbed-Small", "SweRankEmbed-Small", both), ("CodeRankEmbed, same 450", "CodeRankEmbed", both)):
+        rp = [repo[i] for i in I]; fu = np.array([full[m][i]["dense"]["mrr"] for i in I]); rows = {}
         for K in (0, 3, 5, 10, 20, 30):
-            v, h, ch, g1, g5 = [], [], [], [], []
+            v, h, ch, g1, g5, hit = [], [], [], [], [], []
             for i in I:
                 if K == 0:
-                    x = cpu[i]["arms"]["bm25_ast"]; v.append(x["mrr"]); h.append(x["mrr"]); ch.append(0); g1.append(x["f1"]); g5.append(x["f5"]); continue
-                c, s = cands(m, i); f = [x for x, _ in c[:K]]; o = order(f, s)
+                    x = cpu[i]["arms"]["bm25_ast"]; v.append(x["mrr"]); h.append(x["mrr"]); ch.append(0); g1.append(x["f1"]); g5.append(x["f5"]); hit.append(0); continue
+                c, s = cands(m, i); f = [x for x, _ in c[:K]]; o = order(f, s); hit.append(bool(set(f) & gold[i]))
                 v.append(rr(o, gold[i])); h.append(rr(rrf(f, s), gold[i])); ch.append(sum(n for _, n in c[:K]))
                 g1.append(bool(o) and o[0] in gold[i]); g5.append(any(x in gold[i] for x in o[:5]))
             tot = np.array([lazy[m][i]["total_chunks"] for i in I]); tf = np.array([full[m][i]["n_chunks"] for i in I]); ch = np.array(ch)
             rows[K] = {"iss_pct": round(100 * float(np.minimum(1, ch / tot).mean()), 1), "chunk_pct": round(100 * float(ch.sum() / tot.sum()), 1),
                        "iss_pct_full_denominator": round(100 * float(np.minimum(1, ch / tf).mean()), 1), "chunk_pct_full_denominator": round(100 * float(ch.sum() / tf.sum()), 1),
-                       "a1": round(100 * float(np.mean(g1)), 1), "a5": round(100 * float(np.mean(g5)), 1), "mrr": round(float(np.mean(v)), 4),
+                       "success": round(100 * float(np.mean(hit)), 1), "a1": round(100 * float(np.mean(g1)), 1), "a5": round(100 * float(np.mean(g5)), 1), "mrr": round(float(np.mean(v)), 4),
                        "delta": boot(np.array(v) - fu), "delta_repo_ci": boot_repo(np.array(v) - fu, rp),
                        "rrf_mrr": round(float(np.mean(h)), 4), "rrf_delta": boot(np.array(h) - fu), "rrf_delta_repo_ci": boot_repo(np.array(h) - fu, rp)}
             for s in SPLITS:
                 J = [k for k, i in enumerate(I) if split[i] == s]
-                if J: R["by_split"][f"{m}/K{K}/{s}"] = {"mrr": round(float(np.mean([v[k] for k in J])), 4), "full": round(float(fu[J].mean()), 4), "delta": boot([v[k] - fu[k] for k in J])}
+                if J and label == m: R["by_split"][f"{m}/K{K}/{s}"] = {"mrr": round(float(np.mean([v[k] for k in J])), 4), "full": round(float(fu[J].mean()), 4), "delta": boot([v[k] - fu[k] for k in J])}
         per = {K: [rr(order([x for x, _ in cands(m, i)[0][:K]], cands(m, i)[1]), gold[i]) if K else cpu[i]["arms"]["bm25_ast"]["mrr"] for i in I] for K in (0, 5, 10, 20, 30)}
-        R.setdefault("oracle", {})[m] = {"best_of_cleave_and_full": round(float(np.maximum(per[0], fu).mean()), 4), "best_k_per_issue": round(float(np.max(list(per.values()), axis=0).mean()), 4)}
+        R.setdefault("oracle", {})[label] = {"best_of_cleave_and_full": round(float(np.maximum(per[0], fu).mean()), 4), "best_k_per_issue": round(float(np.max(list(per.values()), axis=0).mean()), 4)}
         rows["full"] = {"mrr": round(float(fu.mean()), 4), "a1": round(100 * float(np.mean([full[m][i]["dense"]["f1"] for i in I])), 1), "a5": round(100 * float(np.mean([full[m][i]["dense"]["f5"] for i in I])), 1)}
-        R["frontier"][m] = rows
+        R["frontier"][label] = rows
+    # Does the loss differ between the two encoders on the 450 issues that have both?
+    loss = lambda m, i, K: rr(order([x for x, _ in cands(m, i)[0][:K]], cands(m, i)[1]), gold[i]) - full[m][i]["dense"]["mrr"]
+    R["matched_450_difference"] = {}
+    for K in (5, 10, 20, 30):
+        d = [loss("CodeRankEmbed", i, K) - loss("SweRankEmbed-Small", i, K) for i in both]
+        R["matched_450_difference"][K] = {"delta": boot(d), "delta_repo_ci": boot_repo(d, [repo[i] for i in both])}
     for K in (10, 20, 30):
         f = {i: {x for x, _ in cands("CodeRankEmbed", i)[0][:K]} for i in cand}
         R["recall"][K] = {"any": round(100 * float(np.mean([bool(f[i] & gold[i]) for i in cand])), 1), "all": round(100 * float(np.mean([gold[i] <= f[i] for i in cand])), 1)}
@@ -196,7 +208,6 @@ def main():
     # semble: a file ranks by its best chunk among the top 100 (10 and 300 as a check); other languages and test files are dropped, then 30 kept.
     # Cleave's list was cut to 30 before the test filter, so this order can only help semble.
     FORMS = ("terms20", "terms20_first1500", "terms_first1500", "raw_first1500", "terms_all")
-    Q = load(L / "query_forms.jsonl"); S = load(L / "semble.jsonl")
     keep = lambda i, k, form: [f for f in S[i]["semble"][form][k] if f.endswith(EXTS[S[i]["lang"]]) and not is_test(f)][:30]
     get = {"cleave": lambda i, f: Q[i]["cleave"][f], "bm25": lambda i, f: Q[i]["bm25"][f], **{f"semble@{k}": (lambda i, f, k=str(k): keep(i, k, f)) for k in (100, 10, 300)}}
     R["query_form"] = {}
@@ -216,6 +227,21 @@ def main():
     same = lambda i: [x for x, _ in cand[i]["top30"]]; I = ids["all"]
     R["rerun_check"] = {"cleave_same_set": sum(set(Q[i]["cleave"]["terms20"]) == set(same(i)) for i in I), "cleave_same_list": sum(Q[i]["cleave"]["terms20"] == same(i) for i in I),
                         "bm25_same_list": sum(Q[i]["bm25"]["terms20"] == [x[0] for x in src[i]["top30"]] for i in I), "mrr_logged": round(float(np.mean([rr(same(i), gold[i]) for i in I])), 4), "mrr_rerun": R["query_form"]["all"]["cleave/terms20"]["mrr"]}
+    # Four other settings of the fusion constants, on the benchmark that they were not tuned on.
+    R["fusion_weights_multiswe"] = {k: float(np.mean([rr(abl[i]["weights"][k], gold[i]) for i in ids["multiswe"]])) for k in abl[ids["multiswe"][0]]["weights"]}
+
+    # --- by language, on Multi-SWE-bench -----------------------------------------------------------
+    R["by_language"] = {}
+    for g in ("go", "rust", "ts"):
+        I = [i for i in ids["multiswe"] if S[i]["lang"] == g]
+        sys_ = {"BM25": lambda i: cpu[i]["arms"]["bm25_src"], "Cleave, no symbols": lambda i: cpu[i]["arms"]["bm25_internal"], "Cleave": lambda i: cpu[i]["arms"]["bm25_ast"],
+                "Semble": lambda i: res(keep(i, "100", "terms20"), gold[i]), "CodeRankEmbed": lambda i: full["CodeRankEmbed"][i]["dense"], "SweRankEmbed-Small": lambda i: full["SweRankEmbed-Small"][i]["dense"]}
+        v = {n: np.array([f(i)["mrr"] if (f(i)["rank"] or 99) <= 10 else 0.0 for i in I]) for n, f in sys_.items()}; rp = [repo[i] for i in I]
+        R["by_language"][g] = {"issues": len(I), "repos": len(set(rp)), "mrr": {n: float(x.mean()) for n, x in v.items()}, "a1": {n: 100 * float(np.mean([f(i)["f1"] for i in I])) for n, f in sys_.items()},
+                               "cleave_success30": 100 * float(np.mean([bool(set(Q[i]["cleave"]["terms20"]) & gold[i]) for i in I])),
+                               "top30_minus_full": {m: {"delta": boot([loss(m, i, 30) for i in I]), "delta_repo_ci": boot_repo([loss(m, i, 30) for i in I], rp)} for m in lazy},
+                               **{f"Cleave-{n}": {"delta": boot(v["Cleave"] - v[n]), "delta_repo_ci": boot_repo(v["Cleave"] - v[n], rp)} for n in ("BM25", "Cleave, no symbols", "Semble", "CodeRankEmbed")}}
+
     T = json.load(open(L / "cold_times_cleave_semble.json"))["rows"]
     R["cleave_semble_cold_s"] = {"repos": len(T), **{k: round(float(np.mean([r["median"][k] for r in T])), 2) for k in T[0]["median"]}, "semble_builds_faster": sum(r["median"]["semble_build_s"] < r["median"]["cleave_build_s"] for r in T),
                                  "cleave_command_faster": sum(r["median"]["cleave_command_s"] < r["median"]["semble_command_s"] for r in T)}

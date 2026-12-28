@@ -248,19 +248,19 @@ def run_suite():
     anc = load_map(DATA / "identifier_counts.jsonl")
     ctx = load_map(LOGS / "cleave_context.jsonl")
     ord_map = load_map(LOGS / "cleave_top30.jsonl")
-    sw = load_map(LOGS / "cpu_lite.jsonl")
-    ood = {**load_map(LOGS / "cpu_verified_django.jsonl"), **load_map(LOGS / "cpu_verified_other.jsonl")}
-    ms = load_map(LOGS / "cpu_multiswe.jsonl")
+    # Cleave alone (K=0) comes from the released package's run, with test files dropped, as in reproduce_tables.py.
+    qf = load_map(LOGS / "query_forms.jsonl")
+    base = {i: {"arms": {"bm25_ast": {"rank": next((k for k, f in enumerate(r["cleave"]["terms20"][:10], 1) if f in set(ord_map[i]["gt_files"])), None)}}} for i, r in qf.items()}
 
     cr_recs, cr_unm = prepare_records(
         "coderank_scores_cleave.jsonl",
         [load_map(LOGS / "coderank_full_lite.jsonl"), load_map(LOGS / "coderank_full_verified.jsonl"), load_map(LOGS / "coderank_full_multiswe.jsonl")],
-        [sw, ood, ms], ord_map, anc, ctx,
+        [base], ord_map, anc, ctx,
     )
     sr_recs, sr_unm = prepare_records(
         "swerank_scores_cleave.jsonl",
         [load_map(LOGS / "swerank_full_lite.jsonl"), load_map(LOGS / "swerank_full_multiswe.jsonl")],
-        [sw, ms], ord_map, anc, ctx,
+        [base], ord_map, anc, ctx,
     )
 
     cr_lite = [r for r in cr_recs if r["split"] == "swe_lite"]
