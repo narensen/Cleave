@@ -48,7 +48,7 @@ Issue text and patches are not redistributed here. The collection scripts expect
 - `multi_swe/<language>__<org>__<repo>_dataset.jsonl`: the files of `ByteDance-Seed/Multi-SWE-bench`.
 
 Repositories are read from `~/.cache/swebench_repos/<owner>__<name>` and `~/.cache/multiswe_repos/<owner>__<name>`.
-The `cleave` binary is expected at `target/release/cleave`, except by `collect/query_forms.py`, which uses the one on `PATH`.
+The `cleave` binary is expected at `target/release/cleave`, except by `collect/query_forms.py` and `collect/query_links.py`, which use the one on `PATH`.
 
 ## License
 

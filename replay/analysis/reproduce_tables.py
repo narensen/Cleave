@@ -242,6 +242,14 @@ def main():
                                "top30_minus_full": {m: {"delta": boot([loss(m, i, 30) for i in I]), "delta_repo_ci": boot_repo([loss(m, i, 30) for i in I], rp)} for m in lazy},
                                **{f"Cleave-{n}": {"delta": boot(v["Cleave"] - v[n]), "delta_repo_ci": boot_repo(v["Cleave"] - v[n], rp)} for n in ("BM25", "Cleave, no symbols", "Semble", "CodeRankEmbed")}}
 
+    # Web addresses in the query: how many selected terms occur only there, and Vue's issues with the addresses removed.
+    W = load(L / "query_links.jsonl"); I = [i for i in ids["all"] if "no_links" in W[i]]; heavy = [i for i in ids["all"] if 2 * W[i]["terms_only_in_links"] >= W[i]["terms"]]
+    R["query_links"] = {"vue_issues": len(I), "half_or_more_terms_from_links": {"vue": len(set(heavy) & set(I)), "other": len(set(heavy) - set(I)), "other_issues": len(ids["all"]) - len(I)}}
+    for s in ("cleave", "bm25"):
+        b, c = (np.array([rr(x[i], gold[i]) for i in I]) for x in ({i: Q[i][s]["terms20"] for i in I}, {i: W[i]["no_links"][s]["terms20"] for i in I}))
+        R["query_links"][s] = {"mrr": float(b.mean()), "mrr_no_links": float(c.mean()), "delta": boot(c - b),
+                               **{k: 100 * float(np.mean([bool(set(x[i]) & gold[i]) for i in I])) for k, x in (("success30", {i: Q[i][s]["terms20"] for i in I}), ("success30_no_links", {i: W[i]["no_links"][s]["terms20"] for i in I}))}}
+
     T = json.load(open(L / "cold_times_cleave_semble.json"))["rows"]
     R["cleave_semble_cold_s"] = {"repos": len(T), **{k: round(float(np.mean([r["median"][k] for r in T])), 2) for k in T[0]["median"]}, "semble_builds_faster": sum(r["median"]["semble_build_s"] < r["median"]["cleave_build_s"] for r in T),
                                  "cleave_command_faster": sum(r["median"]["cleave_command_s"] < r["median"]["semble_command_s"] for r in T)}
