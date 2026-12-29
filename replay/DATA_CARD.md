@@ -19,7 +19,7 @@ The lexical query is up to 20 distinct terms with code-like terms first (`terms2
 | --- | --- |
 | `cleave_top30.jsonl` | `top30`: `[path, chunks]` in Cleave's order; `gt_files`; `split`. 196 issues list fewer than 30 files, mostly because test files are dropped after the top-30 cut. |
 | `bm25_top30.jsonl` | `top30`: `[path, git blob ID, chunks]` in BM25's order; `total_chunks` in the repository. |
-| `coderank_scores_cleave.jsonl`, `swerank_scores_cleave.jsonl` | `top30_scores`: `{path: score}`; `cand_chunks`, `total_chunks`; `cpu_build_ms`, `locate_ms`, `gpu_enc_ms`, `query_ms`; `is_cold_repo`: first commit of a repository, with an empty embedding cache (use only these rows for cold timings); `encoded_now`: chunks encoded for this issue after cache hits. |
+| `coderank_scores_cleave.jsonl`, `swerank_scores_cleave.jsonl` | `top30_scores`: `{path: score}`; `cand_chunks`, `total_chunks`; `cpu_build_ms`, `locate_ms`, `gpu_enc_ms`, `query_ms`; `is_cold_repo`: first commit of a repository, with an empty embedding cache (use only these rows for cold timings); `encoded_now`: chunks encoded for this issue after cache hits. SweRankEmbed-Small's rows for SWE-bench Verified came later, from `collect/swerank_verified.py`: they score the logged candidates with the vectors of the full index, so `cpu_build_ms`, `locate_ms` and `gpu_enc_ms` are null and `is_cold_repo` is false. |
 | `coderank_scores_bm25.jsonl`, `swerank_scores_bm25.jsonl` | `top30_scores` for the BM25 candidates. |
 | `query_forms.jsonl` | All 857 issues. `cleave` and `bm25`: top files under five query forms (`terms20`, `terms20_first1500`, `terms_first1500`, `raw_first1500`, `terms_all`); `locate_ms`. CPU only, on a different machine (4 cores, shared), so do not compare its times with the other logs. |
 | `cleave_ablations.jsonl` | All 857 issues, same package, query and file filter as `query_forms.jsonl`. `arms`: top files without symbol fields (`bm25_only`) and with the setting that the tool picks for Python (`no_trigram`). `weights`, Multi-SWE-bench only: top files under four other settings of the fusion constants. |
@@ -36,7 +36,7 @@ except in `model2vec_multiswe.jsonl`, where `mrr` counts lower ranks too; cut at
 
 | File | Fields |
 | --- | --- |
-| `coderank_full_{lite,verified,multiswe}.jsonl`, `swerank_full_{lite,multiswe}.jsonl`, `splade_full_multiswe.jsonl` | Full index: `dense` or `splade`, `bm25_plus_dense` (reciprocal rank fusion, constant 60), `n_chunks`, `query_ms`, `cold_repo_idx_ms` (first commit of a repository only). CodeRankEmbed on Lite and Multi-SWE-bench ran at batch size 24. |
+| `coderank_full_{lite,verified,multiswe}.jsonl`, `swerank_full_{lite,verified,multiswe}.jsonl`, `splade_full_multiswe.jsonl` | Full index: `dense` or `splade`, `bm25_plus_dense` (reciprocal rank fusion, constant 60), `n_chunks`, `query_ms`, `cold_repo_idx_ms` (first commit of a repository only). CodeRankEmbed on Lite and Multi-SWE-bench ran at batch size 24. |
 | `coderank_6k_*`, `qwen3_6k_*`, `jina_6k_*` | The same, reading only the first 6,400 characters of each file. |
 | `model2vec_*` | Static embeddings (`potion32`: potion-retrieval-32M, `potion8`: potion-base-8M). |
 | `cpu_lite`, `cpu_verified_{django,other}`, `cpu_verified_loo_{django,other}`, `cpu_multiswe` | `arms`: `bm25_all` (BM25 with test files), `bm25_src` (BM25 baseline), `bm25_internal` (Cleave without symbol fields), `bm25_ast` (Cleave as reported), `bm25_ast_anchors`, `no_anchors`, `no_trigram`, `no_graph`, `full` (channel ablations); `index_ms`, `query_ms`. From the first collection runs. The result tables take Cleave and BM25 from `query_forms.jsonl` and `cleave_ablations.jsonl` instead. |
@@ -54,7 +54,7 @@ except in `model2vec_multiswe.jsonl`, where `mrr` counts lower ranks too; cut at
   which vendors its dependencies; about 1% for `django` and `sympy`). Against the full index's own counts, the top 10, 20
   and 30 files are 6.2%, 11.5% and 16.0% of chunks instead of 6.0%, 11.0% and 15.4%.
 - Each time was measured once per repository, and full-index and top-30 times come from separate sessions.
-- SweRankEmbed-Small was not run on the Verified issues. Compare the two encoders on the 450 issues that have both.
+- `swerank_full_verified.jsonl` was collected later than the other full-index logs, on the same laptop. It holds cold times for 12 repositories at other commits (mean 32.2 s against 25.8 s in `cold_index_bs16.json`), and the cost table does not use them.
 - The `bm25_plus_dense` results use BM25 ranks from the first collection runs. Test files are dropped there too, but those fused ranks cannot be rebuilt from the logs.
 - `cpu_multiswe.jsonl` ranks test files too, which puts Cleave's MRR on Multi-SWE-bench at 0.548. Without them it is 0.557. The other logs and all result tables drop test files.
 - 40 of the 42 TypeScript issues come from one repository, `vuejs/core`.

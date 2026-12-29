@@ -259,7 +259,7 @@ def run_suite():
     )
     sr_recs, sr_unm = prepare_records(
         "swerank_scores_cleave.jsonl",
-        [load_map(LOGS / "swerank_full_lite.jsonl"), load_map(LOGS / "swerank_full_multiswe.jsonl")],
+        [load_map(LOGS / "swerank_full_lite.jsonl"), load_map(LOGS / "swerank_full_verified.jsonl"), load_map(LOGS / "swerank_full_multiswe.jsonl")],
         [base], ord_map, anc, ctx,
     )
 
@@ -270,7 +270,7 @@ def run_suite():
     best_a, ga, best_b, gb, best_c, gc_val = loro_cv_tune_on_lite(cr_lite)
     sr_a, sga, sr_b, sgb, sr_c, sgc = loro_cv_tune_on_lite(sr_lite)
 
-    print(f"Note: tie-alignment fallback used on CR={cr_unm}/857, SR={sr_unm}/450 issues.")
+    print(f"Note: tie-alignment fallback used on CR={cr_unm}/857, SR={sr_unm}/857 issues.")
     print(f"\n=== TUNED STRICTLY ON SWE-BENCH LITE (CodeRank) ===")
     print(f"  Router (a) Static   : {best_a[0]} (Lite excess MRR={ga:+.4f})")
     print(f"  Router (b) Adaptive : gamma={best_b[0]} (Lite excess MRR={gb:+.4f})")
@@ -303,7 +303,7 @@ def run_suite():
 
     for mkey, recs, policies, split_list in [
         ("coderank", cr_recs, policies_cr, ["swe_lite", "verified_ood", "multiswe", "ALL"]),
-        ("swerank", sr_recs, policies_sr, ["swe_lite", "multiswe", "ALL"]),
+        ("swerank", sr_recs, policies_sr, ["swe_lite", "verified_ood", "multiswe", "ALL"]),
     ]:
         print(f"\n====================================================================================")
         print(f"FRONTIER & ROUTER EVALUATION: {mkey.upper()} (N={len(recs)})")

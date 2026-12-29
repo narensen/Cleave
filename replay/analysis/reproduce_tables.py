@@ -77,7 +77,7 @@ def main():
     cpu = {i: {"arms": {"bm25_src": res(Q[i]["bm25"]["terms20"], gold[i]), "bm25_ast": res(Q[i]["cleave"]["terms20"], gold[i]),
                         "bm25_internal": res(abl[i]["arms"]["bm25_only"], gold[i]), "no_trigram": res(abl[i]["arms"]["no_trigram"], gold[i])}} for i in cand}
     full = {"CodeRankEmbed": load(L / "coderank_full_lite.jsonl", L / "coderank_full_verified.jsonl", L / "coderank_full_multiswe.jsonl"),
-            "SweRankEmbed-Small": load(L / "swerank_full_lite.jsonl", L / "swerank_full_multiswe.jsonl")}
+            "SweRankEmbed-Small": load(L / "swerank_full_lite.jsonl", L / "swerank_full_verified.jsonl", L / "swerank_full_multiswe.jsonl")}
     lazy = {"CodeRankEmbed": load(L / "coderank_scores_cleave.jsonl"), "SweRankEmbed-Small": load(L / "swerank_scores_cleave.jsonl")}
     src = load(L / "bm25_top30.jsonl")
     srcs = {"CodeRankEmbed": load(L / "coderank_scores_bm25.jsonl"), "SweRankEmbed-Small": load(L / "swerank_scores_bm25.jsonl")}
@@ -128,8 +128,8 @@ def main():
         d = {f: k for k, f in enumerate(order(c, s), 1)}; l = {f: k for k, f in enumerate(c, 1)}
         return sorted(c, key=lambda f: (-(1 / (60 + d[f]) + 1 / (60 + l[f])), f))
     R["frontier"], R["recall"], R["by_split"] = {}, {}, {}
-    both = sorted(lazy["SweRankEmbed-Small"])
-    for label, m, I in (("CodeRankEmbed", "CodeRankEmbed", sorted(lazy["CodeRankEmbed"])), ("SweRankEmbed-Small", "SweRankEmbed-Small", both), ("CodeRankEmbed, same 450", "CodeRankEmbed", both)):
+    for m in lazy:
+        I = sorted(lazy[m])
         rp = [repo[i] for i in I]; fu = np.array([full[m][i]["dense"]["mrr"] for i in I]); rows = {}
         for K in (0, 3, 5, 10, 20, 30):
             v, h, ch, g1, g5, hit = [], [], [], [], [], []
@@ -147,17 +147,17 @@ def main():
                        "rrf_mrr": round(float(np.mean(h)), 4), "rrf_delta": boot(np.array(h) - fu), "rrf_delta_repo_ci": boot_repo(np.array(h) - fu, rp)}
             for s in SPLITS:
                 J = [k for k, i in enumerate(I) if split[i] == s]
-                if J and label == m: R["by_split"][f"{m}/K{K}/{s}"] = {"mrr": round(float(np.mean([v[k] for k in J])), 4), "full": round(float(fu[J].mean()), 4), "delta": boot([v[k] - fu[k] for k in J])}
+                if J: R["by_split"][f"{m}/K{K}/{s}"] = {"mrr": round(float(np.mean([v[k] for k in J])), 4), "full": round(float(fu[J].mean()), 4), "delta": boot([v[k] - fu[k] for k in J])}
         per = {K: [rr(order([x for x, _ in cands(m, i)[0][:K]], cands(m, i)[1]), gold[i]) if K else cpu[i]["arms"]["bm25_ast"]["mrr"] for i in I] for K in (0, 5, 10, 20, 30)}
-        R.setdefault("oracle", {})[label] = {"best_of_cleave_and_full": round(float(np.maximum(per[0], fu).mean()), 4), "best_k_per_issue": round(float(np.max(list(per.values()), axis=0).mean()), 4)}
+        R.setdefault("oracle", {})[m] = {"best_of_cleave_and_full": round(float(np.maximum(per[0], fu).mean()), 4), "best_k_per_issue": round(float(np.max(list(per.values()), axis=0).mean()), 4)}
         rows["full"] = {"mrr": round(float(fu.mean()), 4), "a1": round(100 * float(np.mean([full[m][i]["dense"]["f1"] for i in I])), 1), "a5": round(100 * float(np.mean([full[m][i]["dense"]["f5"] for i in I])), 1)}
-        R["frontier"][label] = rows
-    # Does the loss differ between the two encoders on the 450 issues that have both?
+        R["frontier"][m] = rows
+    # The two encoders against each other: with a full index, and in what they lose when only the top K files are encoded.
     loss = lambda m, i, K: rr(order([x for x, _ in cands(m, i)[0][:K]], cands(m, i)[1]), gold[i]) - full[m][i]["dense"]["mrr"]
-    R["matched_450_difference"] = {}
-    for K in (5, 10, 20, 30):
-        d = [loss("CodeRankEmbed", i, K) - loss("SweRankEmbed-Small", i, K) for i in both]
-        R["matched_450_difference"][K] = {"delta": boot(d), "delta_repo_ci": boot_repo(d, [repo[i] for i in both])}
+    I = ids["all"]; rp = [repo[i] for i in I]; R["swerank_minus_coderank"] = {}
+    for k, d in {"full": [full["SweRankEmbed-Small"][i]["dense"]["mrr"] - full["CodeRankEmbed"][i]["dense"]["mrr"] for i in I],
+                 **{f"loss at K={K}": [loss("SweRankEmbed-Small", i, K) - loss("CodeRankEmbed", i, K) for i in I] for K in (5, 10, 20, 30)}}.items():
+        R["swerank_minus_coderank"][k] = {"delta": boot(d), "delta_repo_ci": boot_repo(d, rp)}
     for K in (10, 20, 30):
         f = {i: {x for x, _ in cands("CodeRankEmbed", i)[0][:K]} for i in cand}
         R["recall"][K] = {"any": round(100 * float(np.mean([bool(f[i] & gold[i]) for i in cand])), 1), "all": round(100 * float(np.mean([gold[i] <= f[i] for i in cand])), 1)}
@@ -190,7 +190,7 @@ def main():
     R["cost"] = cost
 
     warm = json.load(open(L / "warm_server_ms.json")); fl = fc(load(L / "coderank_full_lite.jsonl"))["sympy/sympy"]; tk = clean["coderank_multiswe"]["tokio-rs/tokio"]["total_ms"]
-    qms = {n: round(float(np.mean([r["query_ms"] for r in load(L / n).values()])), 1) for n in ("coderank_full_lite.jsonl", "coderank_full_verified.jsonl", "coderank_full_multiswe.jsonl", "swerank_full_lite.jsonl", "swerank_full_multiswe.jsonl")}
+    qms = {n: round(float(np.mean([r["query_ms"] for r in load(L / n).values()])), 1) for n in ("coderank_full_lite.jsonl", "coderank_full_verified.jsonl", "coderank_full_multiswe.jsonl", "swerank_full_lite.jsonl", "swerank_full_verified.jsonl", "swerank_full_multiswe.jsonl")}
     cb = {r["repo"]: r["cpu_build_ms"] for r in lazy["CodeRankEmbed"].values() if r["is_cold_repo"]}
     R["warm"] = {"dense_query_ms": qms, "break_even_queries": {"sympy/sympy": round((fl - cb["sympy/sympy"]) / (warm["sympy/sympy"]["locate"] - qms["coderank_full_lite.jsonl"])), "tokio-rs/tokio": round((tk - cb["tokio-rs/tokio"]) / (warm["tokio-rs/tokio"]["locate"] - qms["coderank_full_multiswe.jsonl"]))}}
     cx = load(L / "context_control.jsonl").values()

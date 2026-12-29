@@ -11,7 +11,7 @@ R = json.load(open(sys.argv[1]))["frontier"]
 plt.rcParams.update({"font.family": "serif", "font.size": 7.5, "axes.spines.top": False, "axes.spines.right": False, "axes.linewidth": .6, "pdf.fonttype": 42})
 BLUE, INK, MUTED = "#257de0", "#191919", "#666666"
 fig, ax = plt.subplots(1, 2, figsize=(3.35, 1.95), sharey=True)
-for a, (m, n) in zip(ax, (("CodeRankEmbed", 857), ("SweRankEmbed-Small", 450))):
+for a, m in zip(ax, ("CodeRankEmbed", "SweRankEmbed-Small")):
     Ks = ["0", "5", "10", "20", "30"]; x = [R[m][k]["chunk_pct"] for k in Ks]; d = [R[m][k]["delta"] for k in Ks]; c = [R[m][k]["delta_repo_ci"] for k in Ks]
     a.axhspan(-.02, 0, color="#e9e9e9", lw=0, zorder=0); a.axhline(0, color=MUTED, lw=.7, zorder=1)
     a.vlines(x, [q[0] for q in c], [q[1] for q in c], color=BLUE, lw=.8, zorder=2)

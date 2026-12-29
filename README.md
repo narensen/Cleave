@@ -71,7 +71,7 @@ MRR is the mean of 1 / rank of the first right file, counted to rank 10. The thr
 - **Cleave ranks better than semble on these issues.** The MRR gap is 0.073, with a 95% interval of 0.044 to 0.090 when whole repositories are resampled.
 - **Not on every language.** On the 150 Go, Rust and TypeScript issues the gap (0.557 against 0.511) is within chance.
 - **Some of the issues were used for tuning.** Cleave's weights were tuned on the 300 SWE-bench Lite issues. On the 407 SWE-bench Verified issues outside that set, from the same 12 Python projects, it is 0.672 against 0.603.
-- **GPU encoders score higher.** CodeRankEmbed leads by 0.043 MRR. SweRankEmbed-Small, run on 450 of the issues, scores 0.695 where Cleave scores 0.606.
+- **GPU encoders score higher.** With a full index, CodeRankEmbed leads by 0.043 MRR and SweRankEmbed-Small by 0.092 (0.729). Encoding only Cleave's top 30 files, 15% of the code, keeps both within 0.02 MRR of their full index.
 - **The query matters.** With the raw issue text in place of picked terms, Cleave drops to 0.592 and semble to 0.524.
 - **This is about finding files for issues.** We did not test code search in general.
 
